@@ -8,8 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="U·49" />
-  <title>U·49 v1.1.0 — 유니클로 공홈 vs 4910 직구 비교</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <title>U·49 v1.2.0 — 유니클로 공홈 vs 4910 직구 비교</title>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -359,6 +358,46 @@
     input[type="range"] {
       accent-color: #0f766e;
     }
+
+    /* v1.2.0 A+B Tabbed Comparison Chart (Zero-CDN) */
+    .u49-chart-tabs { display: inline-flex; background: #efece6; border-radius: 10px; padding: 3px; gap: 3px; }
+    .u49-chart-tab { border: 0; background: transparent; color: #57534e; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .u49-chart-tab.is-active { background: #1c1917; color: #fffdf9; box-shadow: 0 1px 2px rgba(28,25,23,0.12); }
+    .u49-chart-list { display: flex; flex-direction: column; gap: 8px; }
+    .u49-chart-row { display: grid; grid-template-columns: minmax(104px, 160px) 1fr auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; cursor: pointer; transition: background 0.15s ease; }
+    .u49-chart-row:hover, .u49-chart-row.is-selected { background: #f5f3ef; }
+    .u49-chart-name { font-size: 12px; font-weight: 600; color: #1c1917; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .u49-bar-track { height: 11px; border-radius: 999px; background: #efece6; overflow: hidden; }
+    .u49-bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .u49-bar-fill.save { background: #0f766e; }
+    .u49-bar-fill.rev { background: #b91c1c; }
+    .u49-chart-val { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; min-width: 96px; }
+    .u49-chart-val.save { color: #0f766e; }
+    .u49-chart-val.rev { color: #b91c1c; }
+    .u49-db-track { position: relative; height: 18px; display: flex; align-items: center; }
+    .u49-db-axis { position: absolute; left: 0; right: 0; height: 2px; background: #e4dfd5; border-radius: 2px; }
+    .u49-db-range { position: absolute; height: 4px; border-radius: 4px; }
+    .u49-db-range.save { background: #0f766e; }
+    .u49-db-range.rev { background: #b91c1c; }
+    .u49-db-dot { position: absolute; width: 11px; height: 11px; border-radius: 50%; transform: translateX(-50%); border: 2px solid #fffdf9; box-shadow: 0 0 0 1px rgba(28,25,23,0.08); }
+    .u49-db-dot.u { background: #b91c1c; }
+    .u49-db-dot.p { background: #0f766e; }
+    .u49-db-scale { display: grid; grid-template-columns: minmax(104px, 160px) 1fr auto; gap: 10px; padding: 4px 8px 0; font-size: 11px; color: #8c857b; font-variant-numeric: tabular-nums; }
+    .u49-db-ticks { display: flex; justify-content: space-between; }
+    .u49-chart-detail { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f5f3ef; border: 1px solid #e4dfd5; font-size: 12px; color: #1c1917; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; font-variant-numeric: tabular-nums; }
+    @media (max-width: 480px) {
+      .u49-chart-row, .u49-db-scale { grid-template-columns: minmax(88px, 118px) 1fr auto; gap: 6px; }
+      .u49-chart-val { min-width: 78px; font-size: 11px; }
+    }
+    .u49-swatch-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+    .u49-swatch-btn { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid rgba(28,25,23,0.22); cursor: pointer; padding: 0; flex-shrink: 0; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .u49-swatch-btn:hover { transform: scale(1.1); }
+    .u49-swatch-btn.is-active { border-color: #1c1917; box-shadow: 0 0 0 2px #fffdf9, 0 0 0 3.5px #1c1917; transform: scale(1.06); }
+    .u49-color-label { font-size: 11px; font-weight: 700; color: #57534e; white-space: nowrap; }
+    .u49-offers-box { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e4dfd5; display: flex; flex-direction: column; gap: 4px; }
+    .u49-offer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; border-radius: 8px; background: #f5f3ef; color: #57534e; font-size: 11px; text-decoration: none; transition: background 0.15s ease, color 0.15s ease; }
+    .u49-offer-row:hover { background: #efece6; color: #1c1917; }
+    .u49-offer-price { font-weight: 700; color: #0f766e; font-variant-numeric: tabular-nums; white-space: nowrap; }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased sm:pb-12">
@@ -371,8 +410,8 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="truncate text-sm font-extrabold tracking-tight text-[#1c1917] sm:text-base">UNIQLO MEN × 4910</h1>
-            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.1.0</span>
+            <h1 class="truncate text-sm font-extrabold tracking-tight text-[#1c1917] sm:text-base">UNIQLO × 4910</h1>
+            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.2.0</span>
           </div>
           <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">매일 10:00 갱신 · 2026-12-14 10:05</p>
         </div>
@@ -540,21 +579,28 @@
         <p class="mt-1 text-xs text-[#8c857b]">사이즈 필터나 숨긴 판매자 설정을 확인해 보세요.</p>
       </div>
 
-      <!-- 하단 통합 비교 차트 -->
+      <!-- 하단 통합 비교 차트 (v1.2.0: A안 가로 막대 + B안 덤벨 차트 탭 전환) -->
       <div class="card-warm rounded-2xl p-5">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-extrabold text-[#1c1917]">실구매가 비교 차트</h2>
-            <p class="text-xs text-[#8c857b]">공홈(39,900원↑ 무배) vs 4910 직구 최종 결제 예상가</p>
+            <p id="chartSubLabel" class="text-xs text-[#8c857b]">현재 필터 기준 절약 금액 TOP 10 (줄을 눌러 상세 확인)</p>
           </div>
-          <div class="flex items-center gap-3 text-xs font-semibold">
-            <span class="flex items-center gap-1.5 text-[#57534e]"><span class="h-2.5 w-2.5 rounded-sm bg-[#b91c1c]"></span>공홈</span>
-            <span class="flex items-center gap-1.5 text-[#57534e]"><span class="h-2.5 w-2.5 rounded-sm bg-[#0f766e]"></span>4910 직구</span>
+          <div class="u49-chart-tabs" role="tablist" aria-label="차트 보기 전환">
+            <button type="button" id="chartTabBar" data-chart-mode="bar" class="u49-chart-tab is-active" role="tab" aria-selected="true">절약 TOP 10</button>
+            <button type="button" id="chartTabDumbbell" data-chart-mode="dumbbell" class="u49-chart-tab" role="tab" aria-selected="false">덤벨 비교</button>
           </div>
         </div>
-        <div class="relative h-64 w-full sm:h-72">
-          <canvas id="comparisonChart"></canvas>
+
+        <div id="chartDumbbellLegend" class="mb-3 hidden flex-wrap items-center gap-4 text-xs font-semibold text-[#57534e]">
+          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#0f766e]"></span>4910 직구</span>
+          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#b91c1c]"></span>유니클로 공홈</span>
+          <span class="text-[11px] font-normal text-[#8c857b]">두 점의 거리가 곧 가격 차이</span>
         </div>
+
+        <div id="comparisonChartBody" class="u49-chart-list"></div>
+        <div id="comparisonChartScale" class="u49-db-scale hidden"></div>
+        <div id="comparisonChartDetail" class="u49-chart-detail hidden"></div>
       </div>
     </section>
 
@@ -717,14 +763,22 @@
           <input id="onlyMySizeToggle" type="checkbox" class="h-4 w-4 rounded accent-[#0f766e]" />
         </label>
 
-        <div>
-          <p class="mb-2 text-xs font-bold text-[#57534e]">상의 · 아우터 · 히트텍</p>
-          <div id="topSizeChips" class="flex flex-wrap gap-2"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-[#8c857b]">빠른 선택</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="sizePresetDefaultBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">내 기본 (XL~4XL)</button>
+            <button type="button" id="sizePresetAllBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">전체 선택</button>
+          </div>
         </div>
 
         <div>
-          <p class="mb-2 text-xs font-bold text-[#57534e]">하의 (팬츠 cm / 빅사이즈)</p>
-          <div id="bottomSizeChips" class="flex flex-wrap gap-2"></div>
+          <p class="mb-2 text-xs font-bold text-[#57534e]">상의 · 아우터 · 히트텍 (XS~4XL)</p>
+          <div id="topSizeChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div>
+          <p class="mb-2 text-xs font-bold text-[#57534e]">하의 (XS~4XL / 팬츠 cm)</p>
+          <div id="bottomSizeChips" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
@@ -914,8 +968,8 @@
     const STORAGE_KEY = 'uniqlo_4910_men_v040';
     const HIDDEN_SELLERS_KEY = 'uniqlo_4910_hidden_sellers_v040';
 
-    const ALL_TOP_SIZES = ['XL', 'XXL', '3XL', '4XL'];
-    const ALL_BOTTOM_SIZES = ['95', '100', '105', 'XL', 'XXL', '3XL', '4XL'];
+    const ALL_TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
+    const ALL_BOTTOM_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '73', '76', '79', '82', '85', '88', '91', '95', '100', '105'];
 
     const CATEGORY_IMAGES = {
       '아우터': "data:image/jpeg;base64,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",
@@ -992,6 +1046,16 @@
         uniqloStock: { XL: true, XXL: true, '3XL': false, '4XL': false },
         stock4910: { XL: true, XXL: true, '3XL': true, '4XL': true },
         seller: { name: '도쿄셀렉트', avgDays: 7, salesCount: 1480 },
+        colorVariants: [
+          { code: '09', name: 'BLACK', hex: '#1c1917', imageUrl: '', uniqloStock: { XL: true, XXL: true, '3XL': false, '4XL': false } },
+          { code: '57', name: 'OLIVE', hex: '#4b5548', imageUrl: '', uniqloStock: { XL: true, XXL: false, '3XL': false, '4XL': false } },
+          { code: '32', name: 'BEIGE', hex: '#c8b8a6', imageUrl: '', uniqloStock: { XL: true, XXL: true, '3XL': true, '4XL': false } }
+        ],
+        offers4910: [
+          { sellerName: '도쿄셀렉트', price4910: 112000, ship4910: 0, reviewCount: 1480, url4910: 'https://www.4910.kr/search?keyword=470091' },
+          { sellerName: '모에모에', price4910: 115900, ship4910: 0, reviewCount: 312, url4910: 'https://www.4910.kr/search?keyword=470091' },
+          { sellerName: '일본쵸루상', price4910: 118500, ship4910: 0, reviewCount: 95, url4910: 'https://www.4910.kr/search?keyword=470091' }
+        ],
         note: '공홈 3XL·4XL 품절 · 4910 일본재고 보유'
       },
       {
@@ -1101,7 +1165,10 @@
       quickFilter: 'none',
       onlyMySize: false,
       myTopSizes: ['XL', 'XXL', '3XL', '4XL'],
-      myBottomSizes: ['95', '100', '105'],
+      myBottomSizes: ['XL', 'XXL', '3XL', '4XL', '95', '100', '105'],
+      chartMode: 'bar',
+      chartSelectedCode: null,
+      selectedColorByItem: {},
       uniqloShipMode: 'delivery',
       couponPct: 10,
       points4910: 0,
@@ -1113,7 +1180,7 @@
       lastUpdated: '2026-12-14 10:05'
     };
 
-    let chartInstance = null;
+    let lastChartList = [];
     let toastTimer = null;
 
     function cloneItem(item) {
@@ -1183,7 +1250,6 @@
     }
 
     function getMySizesForItem(item) {
-      if (getItemGender(item) === 'WOMEN') return ['XS', 'S', 'M', 'L', 'XL'];
       return item.category === '팬츠' ? state.myBottomSizes : state.myTopSizes;
     }
 
@@ -1341,32 +1407,97 @@
         return `<button type="button" data-size-group="bottom" data-size="${sz}" class="rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#1c1917] text-[#fffdf9]' : 'border border-[#e4dfd5] bg-[#f5f3ef] text-[#57534e] hover:border-[#1c1917]'}">${sz}</button>`;
       }).join('');
 
-      const topText = state.myTopSizes.length ? `${state.myTopSizes[0]}~${state.myTopSizes[state.myTopSizes.length - 1]}` : '미선택';
-      const botText = state.myBottomSizes.length ? `${state.myBottomSizes[0]}~${state.myBottomSizes[state.myBottomSizes.length - 1]}` : '미선택';
+      const fmtSizeSummary = (sel, all) => {
+        if (!sel.length) return '미선택';
+        if (sel.length === all.length) return '전체';
+        if (sel.length === 1) return sel[0];
+        return `${sel[0]}~${sel[sel.length - 1]}(${sel.length})`;
+      };
+      const topText = fmtSizeSummary(state.myTopSizes, ALL_TOP_SIZES);
+      const botText = fmtSizeSummary(state.myBottomSizes, ALL_BOTTOM_SIZES);
       document.getElementById('sizePillLabel').textContent = `${state.onlyMySize ? '재고만 · ' : ''}${topText} / ${botText}`;
     }
 
+    function resolveEffectiveItem(item) {
+      const rawOffers = Array.isArray(item.offers4910) && item.offers4910.length > 0 ? item.offers4910 : null;
+      let effItem = item;
+      let otherOffers = [];
+      let allSellersHidden = false;
+
+      if (rawOffers) {
+        const visible = rawOffers
+          .filter(o => o && o.sellerName && !state.hiddenSellers.includes(o.sellerName))
+          .sort((a, b) => ((Number(a.price4910) || 0) + (Number(a.ship4910) || 0)) - ((Number(b.price4910) || 0) + (Number(b.ship4910) || 0)) || (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0));
+        if (visible.length === 0) {
+          allSellersHidden = true;
+        } else {
+          const best = visible[0];
+          otherOffers = visible.slice(1);
+          effItem = {
+            ...item,
+            price4910: Number(best.price4910) || item.price4910,
+            ship4910: Number(best.ship4910) || 0,
+            url4910: best.url4910 || item.url4910 || '',
+            seller: {
+              name: best.sellerName,
+              avgDays: (item.seller && item.seller.name === best.sellerName) ? (item.seller.avgDays || 0) : 0,
+              salesCount: Number(best.reviewCount) || 0
+            }
+          };
+        }
+      } else {
+        const sellerName = (item.seller && item.seller.name) || '';
+        if (sellerName && state.hiddenSellers.includes(sellerName)) {
+          allSellersHidden = true;
+        }
+      }
+
+      const variants = Array.isArray(item.colorVariants) && item.colorVariants.length > 0 ? item.colorVariants : null;
+      let activeColorIdx = 0;
+      let activeColor = null;
+      if (variants) {
+        const savedIdx = state.selectedColorByItem[item.id];
+        activeColorIdx = (Number.isInteger(savedIdx) && savedIdx >= 0 && savedIdx < variants.length) ? savedIdx : 0;
+        activeColor = variants[activeColorIdx];
+        effItem = {
+          ...effItem,
+          imageUrl: (activeColor.imageUrl && activeColor.imageUrl.startsWith('http')) ? activeColor.imageUrl : effItem.imageUrl,
+          uniqloStock: (activeColor.uniqloStock && Object.keys(activeColor.uniqloStock).length > 0) ? activeColor.uniqloStock : effItem.uniqloStock
+        };
+      }
+
+      return { effItem, otherOffers, allSellersHidden, variants, activeColorIdx, activeColor };
+    }
+
     function getEnrichedItems() {
-      return state.items.map(item => ({
-        item,
-        metrics: calculateMetrics(item, {
-          uniqloShipMode: state.uniqloShipMode,
-          couponPct: state.couponPct,
-          points4910: state.points4910,
-          exchangeRate: state.exchangeRate
-        }),
-        stock: analyzeStock(item),
-        trend: analyzePriceTrend(item)
-      }));
+      return state.items.map(rawItem => {
+        const { effItem, otherOffers, allSellersHidden, variants, activeColorIdx, activeColor } = resolveEffectiveItem(rawItem);
+        return {
+          item: effItem,
+          otherOffers,
+          allSellersHidden,
+          variants,
+          activeColorIdx,
+          activeColor,
+          metrics: calculateMetrics(effItem, {
+            uniqloShipMode: state.uniqloShipMode,
+            couponPct: state.couponPct,
+            points4910: state.points4910,
+            exchangeRate: state.exchangeRate
+          }),
+          stock: analyzeStock(effItem),
+          trend: analyzePriceTrend(effItem)
+        };
+      });
     }
 
     function getFilteredAndSorted() {
       const q = state.search.trim().toLowerCase();
       const all = getEnrichedItems();
 
-      const filtered = all.filter(({ item, metrics, stock, trend }) => {
+      const filtered = all.filter(({ item, allSellersHidden, metrics, stock, trend }) => {
+        if (allSellersHidden) return false;
         const sellerName = (item.seller && item.seller.name) || '';
-        if (sellerName && state.hiddenSellers.includes(sellerName)) return false;
 
         if (!matchesGenderFilter(item, state.gender)) return false;
         if (state.section === 'favorite' && !item.favorite) return false;
@@ -1506,7 +1637,7 @@
         emptyEl.classList.remove('hidden');
       } else {
         emptyEl.classList.add('hidden');
-        container.innerHTML = list.map(({ item, metrics, stock, trend }) => {
+        container.innerHTML = list.map(({ item, otherOffers, variants, activeColorIdx, activeColor, metrics, stock, trend }) => {
           const thumbSrc = getThumbSrc(item);
           const fallbackThumb = getFallbackThumb(item.category);
           const swatches = CATEGORY_SWATCHES[item.category] || CATEGORY_SWATCHES['기타'];
@@ -1603,10 +1734,15 @@
                       ${buildSparklineSvg(trend.hist)}
                     </div>
 
-                    <div class="mt-1 flex items-center justify-between gap-2">
+                    <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
                       <span class="text-xs font-bold ${bestColor}">${bestLabel}</span>
-                      <div class="flex items-center gap-1" aria-label="대표 컬러">
-                        ${swatches.map(hex => `<span class="h-2.5 w-2.5 rounded-full border border-[#d6d0c4]" style="background-color:${hex}"></span>`).join('')}
+                      <div class="u49-swatch-group" aria-label="색상 선택">
+                        ${variants ? `
+                          ${activeColor && activeColor.name ? `<span class="u49-color-label">${escapeHtml(activeColor.name)}</span>` : ''}
+                          ${variants.map((v, idx) => `
+                            <button type="button" data-action="select-color" data-id="${escapeHtml(item.id)}" data-color-idx="${idx}" class="u49-swatch-btn ${idx === activeColorIdx ? 'is-active' : ''}" style="background-color:${escapeHtml(v.hex || '#8c857b')}" title="${escapeHtml((v.code ? v.code + ' ' : '') + (v.name || '색상'))}" aria-label="${escapeHtml(v.name || '색상 선택')}"></button>
+                          `).join('')}
+                        ` : swatches.map(hex => `<span class="u49-swatch-btn" style="background-color:${hex};cursor:default"></span>`).join('')}
                       </div>
                     </div>
                   </div>
@@ -1649,6 +1785,20 @@
                       숨기기
                     </button>
                   </div>
+                  ${otherOffers && otherOffers.length > 0 ? `
+                    <div class="u49-offers-box" aria-label="4910 다른 판매자">
+                      ${otherOffers.slice(0, 4).map(of => {
+                        const offerEffPrice = Math.max(0, Math.round((Number(of.price4910) || 0) * (1 - state.couponPct / 100) - state.points4910)) + (Number(of.ship4910) || 0);
+                        const offerUrl = (of.url4910 && of.url4910.startsWith('http')) ? of.url4910 : p4910SearchUrl;
+                        return `
+                          <a href="${escapeHtml(offerUrl)}" target="_blank" rel="noopener noreferrer" class="u49-offer-row">
+                            <span class="truncate font-semibold">${escapeHtml(of.sellerName)} <span class="font-normal text-[#8c857b]">· 리뷰 ${Number(of.reviewCount || 0).toLocaleString('ko-KR')}건</span></span>
+                            <span class="u49-offer-price">${formatWon(offerEffPrice)} ↗</span>
+                          </a>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : ''}
                 </div>
               </div>
 
@@ -1673,64 +1823,117 @@
     }
 
     function renderChart(list) {
-      const canvas = document.getElementById('comparisonChart');
-      if (!canvas || typeof Chart === 'undefined') return;
+      lastChartList = Array.isArray(list) ? list : [];
+      const bodyEl = document.getElementById('comparisonChartBody');
+      const scaleEl = document.getElementById('comparisonChartScale');
+      const detailEl = document.getElementById('comparisonChartDetail');
+      const legendEl = document.getElementById('chartDumbbellLegend');
+      const subEl = document.getElementById('chartSubLabel');
+      const tabBar = document.getElementById('chartTabBar');
+      const tabDb = document.getElementById('chartTabDumbbell');
+      if (!bodyEl) return;
 
-      const labels = list.map(({ item }) => item.name.replace(/^MEN\s+/, '').slice(0, 12));
-      const uniqloData = list.map(({ metrics }) => metrics.uniqloTotal);
-      const p4910Data = list.map(({ metrics }) => metrics.total4910);
+      const isBar = state.chartMode !== 'dumbbell';
+      if (tabBar && tabDb) {
+        tabBar.classList.toggle('is-active', isBar);
+        tabBar.setAttribute('aria-selected', String(isBar));
+        tabDb.classList.toggle('is-active', !isBar);
+        tabDb.setAttribute('aria-selected', String(!isBar));
+      }
+      if (legendEl) {
+        legendEl.classList.toggle('hidden', isBar);
+        legendEl.classList.toggle('flex', !isBar);
+      }
 
-      if (chartInstance) chartInstance.destroy();
+      if (!lastChartList.length) {
+        bodyEl.innerHTML = '<div class="py-8 text-center text-xs text-[#8c857b]">표시할 비교 상품이 없습니다.</div>';
+        scaleEl.classList.add('hidden');
+        detailEl.classList.add('hidden');
+        return;
+      }
 
-      chartInstance = new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [
-            {
-              label: '유니클로 공홈',
-              data: uniqloData,
-              backgroundColor: '#b91c1c',
-              borderRadius: 5,
-              barPercentage: 0.68
-            },
-            {
-              label: '4910 직구',
-              data: p4910Data,
-              backgroundColor: '#0f766e',
-              borderRadius: 5,
-              barPercentage: 0.68
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.dataset.label}: ${formatWon(ctx.parsed.y)}`
-              }
-            }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { font: { size: 11 }, color: '#57534e' }
-            },
-            y: {
-              beginAtZero: true,
-              grid: { color: '#efece6' },
-              ticks: {
-                font: { size: 11 },
-                color: '#8c857b',
-                callback: v => (v / 10000).toFixed(0) + '만'
-              }
-            }
-          }
-        }
-      });
+      let rows;
+      if (isBar) {
+        if (subEl) subEl.textContent = '현재 필터 기준 절약 금액 TOP 10 (줄을 눌러 상세 확인)';
+        const savingOnly = lastChartList.filter(x => x.metrics.diff > 0);
+        const pool = savingOnly.length ? savingOnly : lastChartList;
+        rows = [...pool].sort((a, b) => b.metrics.diff - a.metrics.diff).slice(0, 10);
+      } else {
+        if (subEl) subEl.textContent = '가격 차이 큰 TOP 10 · 공홈 역전 품목 포함 (줄을 눌러 상세 확인)';
+        rows = [...lastChartList].sort((a, b) => Math.abs(b.metrics.diff) - Math.abs(a.metrics.diff)).slice(0, 10);
+      }
+
+      if (!rows.some(r => String(r.item.code) === String(state.chartSelectedCode))) {
+        state.chartSelectedCode = rows[0].item.code;
+      }
+
+      const cleanName = item => String(item.name || '').replace(/^(MEN|WOMEN|UNISEX)\s+/i, '').trim();
+
+      if (isBar) {
+        scaleEl.classList.add('hidden');
+        const maxAbs = Math.max(1, ...rows.map(r => Math.abs(r.metrics.diff)));
+        bodyEl.innerHTML = rows.map(r => {
+          const diff = r.metrics.diff;
+          const isSave = diff >= 0;
+          const pct = r.metrics.uniqloTotal > 0 ? Math.round((Math.abs(diff) / r.metrics.uniqloTotal) * 100) : 0;
+          const w = Math.max(6, Math.round((Math.abs(diff) / maxAbs) * 100));
+          const selected = String(r.item.code) === String(state.chartSelectedCode);
+          return `
+            <div class="u49-chart-row ${selected ? 'is-selected' : ''}" data-chart-code="${escapeHtml(String(r.item.code))}">
+              <span class="u49-chart-name" title="${escapeHtml(r.item.name)}">${escapeHtml(cleanName(r.item))}</span>
+              <div class="u49-bar-track">
+                <div class="u49-bar-fill ${isSave ? 'save' : 'rev'}" style="width:${w}%"></div>
+              </div>
+              <span class="u49-chart-val ${isSave ? 'save' : 'rev'}">${isSave ? '+' : '-'}${formatWon(Math.abs(diff))} (${isSave ? '-' : '+'}${pct}%)</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const rawMax = Math.max(40000, ...rows.map(r => Math.max(r.metrics.uniqloTotal, r.metrics.total4910)));
+        const maxPrice = Math.ceil(rawMax / 20000) * 20000;
+        bodyEl.innerHTML = rows.map(r => {
+          const diff = r.metrics.diff;
+          const isSave = diff >= 0;
+          const pU = Math.min(100, Math.max(0, (r.metrics.uniqloTotal / maxPrice) * 100));
+          const p4 = Math.min(100, Math.max(0, (r.metrics.total4910 / maxPrice) * 100));
+          const left = Math.min(pU, p4);
+          const width = Math.abs(pU - p4);
+          const selected = String(r.item.code) === String(state.chartSelectedCode);
+          return `
+            <div class="u49-chart-row ${selected ? 'is-selected' : ''}" data-chart-code="${escapeHtml(String(r.item.code))}">
+              <span class="u49-chart-name" title="${escapeHtml(r.item.name)}">${escapeHtml(cleanName(r.item))}</span>
+              <div class="u49-db-track">
+                <div class="u49-db-axis"></div>
+                <div class="u49-db-range ${isSave ? 'save' : 'rev'}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></div>
+                <div class="u49-db-dot p" style="left:${p4.toFixed(1)}%"></div>
+                <div class="u49-db-dot u" style="left:${pU.toFixed(1)}%"></div>
+              </div>
+              <span class="u49-chart-val ${isSave ? 'save' : 'rev'}">${isSave ? '+' : '-'}${formatWon(Math.abs(diff))}</span>
+            </div>
+          `;
+        }).join('');
+
+        const step = maxPrice / 4;
+        const ticks = [0, 1, 2, 3, 4].map(i => {
+          const v = Math.round(step * i);
+          return v === 0 ? '0원' : `${Math.round(v / 10000)}만`;
+        });
+        scaleEl.innerHTML = `<span></span><div class="u49-db-ticks">${ticks.map(t => `<span>${t}</span>`).join('')}</div><span style="min-width:96px"></span>`;
+        scaleEl.classList.remove('hidden');
+      }
+
+      const selRow = rows.find(r => String(r.item.code) === String(state.chartSelectedCode)) || rows[0];
+      if (selRow) {
+        const diff = selRow.metrics.diff;
+        const isSave = diff >= 0;
+        const pct = selRow.metrics.uniqloTotal > 0 ? Math.round((Math.abs(diff) / selRow.metrics.uniqloTotal) * 100) : 0;
+        const sellerName = (selRow.item.seller && selRow.item.seller.name) || '4910';
+        detailEl.innerHTML = `
+          <span class="font-bold text-[#1c1917]">${escapeHtml(cleanName(selRow.item))} <span class="font-normal text-[#8c857b]">(#${escapeHtml(String(selRow.item.code))})</span> · 공홈 ${formatWon(selRow.metrics.uniqloTotal)} → 4910 ${formatWon(selRow.metrics.total4910)}</span>
+          <span class="font-bold ${isSave ? 'text-[#0f766e]' : 'text-[#b91c1c]'}">${isSave ? `4910 ${formatWon(diff)} 절약 (-${pct}%)` : `공홈 ${formatWon(Math.abs(diff))} 유리 (+${pct}%)`} · <span class="font-medium text-[#57534e]">${escapeHtml(sellerName)}</span></span>
+        `;
+        detailEl.classList.remove('hidden');
+      }
     }
 
     function updateQuickCalc() {
@@ -1981,15 +2184,48 @@
     function handleSizeChipClick(e) {
       const btn = e.target.closest('button[data-size]');
       if (!btn) return;
-      const arr = btn.dataset.sizeGroup === 'top' ? state.myTopSizes : state.myBottomSizes;
+      const isTop = btn.dataset.sizeGroup === 'top';
+      const arr = isTop ? state.myTopSizes : state.myBottomSizes;
+      const order = isTop ? ALL_TOP_SIZES : ALL_BOTTOM_SIZES;
       const idx = arr.indexOf(btn.dataset.size);
       if (idx >= 0) arr.splice(idx, 1);
       else arr.push(btn.dataset.size);
+      arr.sort((a, b) => order.indexOf(a) - order.indexOf(b));
       renderSizeChips();
       renderCompareView();
     }
     document.getElementById('topSizeChips').addEventListener('click', handleSizeChipClick);
     document.getElementById('bottomSizeChips').addEventListener('click', handleSizeChipClick);
+
+    document.getElementById('sizePresetDefaultBtn').addEventListener('click', () => {
+      state.myTopSizes = ['XL', 'XXL', '3XL', '4XL'];
+      state.myBottomSizes = ['XL', 'XXL', '3XL', '4XL', '95', '100', '105'];
+      renderSizeChips();
+      renderCompareView();
+      showToast('내 기본 사이즈(XL~4XL / 95~105)로 설정됨');
+    });
+
+    document.getElementById('sizePresetAllBtn').addEventListener('click', () => {
+      state.myTopSizes = [...ALL_TOP_SIZES];
+      state.myBottomSizes = [...ALL_BOTTOM_SIZES];
+      renderSizeChips();
+      renderCompareView();
+      showToast('XS~4XL 전체 사이즈 선택됨');
+    });
+
+    document.querySelectorAll('button[data-chart-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.chartMode = btn.dataset.chartMode === 'dumbbell' ? 'dumbbell' : 'bar';
+        renderChart(lastChartList);
+      });
+    });
+
+    document.getElementById('comparisonChartBody').addEventListener('click', e => {
+      const row = e.target.closest('[data-chart-code]');
+      if (!row) return;
+      state.chartSelectedCode = row.dataset.chartCode;
+      renderChart(lastChartList);
+    });
 
     document.getElementById('globalUniqloShip').addEventListener('change', e => {
       state.uniqloShipMode = e.target.value;
@@ -2043,6 +2279,13 @@
         saveItems();
         renderCompareView();
         showToast('상품이 삭제되었습니다.');
+      } else if (action === 'select-color') {
+        const id = btn.dataset.id;
+        const cIdx = Number(btn.dataset.colorIdx);
+        if (id && Number.isInteger(cIdx) && cIdx >= 0) {
+          state.selectedColorByItem[id] = cIdx;
+          renderCompareView();
+        }
       } else if (action === 'hide-seller') {
         const sName = btn.dataset.seller;
         if (sName && !state.hiddenSellers.includes(sName)) {
