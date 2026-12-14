@@ -22,6 +22,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Playwright 및 Chromium 설치
+        run: |
+          pip install playwright
+          playwright install chromium
+
       - name: 가격 수집 스크립트 실행
         run: python scripts/update_prices.py
 
