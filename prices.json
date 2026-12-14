@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updatedAt": "2026-12-14 13:20",
+  "version": "1.0.1",
+  "updatedAt": "2026-12-14 13:40",
   "items": [
     {
       "id": "item-1",
@@ -40,7 +40,7 @@
     },
     {
       "id": "item-2",
-      "name": "MEN PUFFTECH 파카",
+      "name": "MEN PUFFTECH파카",
       "code": "470118",
       "category": "아우터",
       "favorite": true,
@@ -56,9 +56,9 @@
         69900
       ],
       "uniqloStock": {
-        "XL": true,
-        "XXL": true,
-        "3XL": true,
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
         "4XL": false
       },
       "stock4910": {
@@ -72,14 +72,15 @@
         "avgDays": 8,
         "salesCount": 920
       },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/470118/item/goods_69_470118_3x4.jpg",
       "note": "경량 아우터 · 무료배송 판매자"
     },
     {
       "id": "item-3",
-      "name": "MEN 웜 이지 팬츠",
+      "name": "MEN 와이드치노팬츠(다리길이72.5~74.5cm)",
       "code": "470549",
       "category": "팬츠",
-      "favorite": false,
+      "favorite": true,
       "uniqloPrice": 39900,
       "priceTag": "기간한정",
       "price4910": 48500,
@@ -94,9 +95,9 @@
       ],
       "uniqloStock": {
         "95": true,
-        "100": false,
-        "105": false,
-        "XL": true,
+        "100": true,
+        "105": true,
+        "XL": false,
         "XXL": false,
         "3XL": false,
         "4XL": false
@@ -115,6 +116,7 @@
         "avgDays": 9,
         "salesCount": 640
       },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/470549/item/krgoods_35_470549_3x4.jpg",
       "note": "허리 100·105 공홈 품절 · 4910 재고 있음"
     },
     {
@@ -266,6 +268,648 @@
         "salesCount": 640
       },
       "note": "공홈 정가 16,900원 · 1장 단품 시 4910 무료배송 유리"
+    },
+    {
+      "id": "uq-489110",
+      "name": "MEN PUFFTECH파카",
+      "code": "489110",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 69900,
+      "priceTag": "기간한정",
+      "price4910": 69900,
+      "ship4910": 0,
+      "priceHistory": [
+        69900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489110/item/krgoods_27_489110_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-488743",
+      "name": "MEN 배럴레그진(다리길이74~77cm)",
+      "code": "488743",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 49900,
+      "priceTag": "기간한정",
+      "price4910": 49900,
+      "ship4910": 0,
+      "priceHistory": [
+        49900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488743/item/krgoods_57_488743_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-487929",
+      "name": "MEN 후리스버튼업풀오버",
+      "code": "487929",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "기간한정",
+      "price4910": 29900,
+      "ship4910": 0,
+      "priceHistory": [
+        29900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487929/item/krgoods_26_487929_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-487263",
+      "name": "MEN 웜이지팬츠(다리길이70cm·짧은기장)",
+      "code": "487263",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 49900,
+      "priceTag": "기간한정",
+      "price4910": 49900,
+      "ship4910": 0,
+      "priceHistory": [
+        49900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": true,
+        "XXL": false,
+        "3XL": true,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487263/item/krgoods_33_487263_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-487261",
+      "name": "MEN 웜이지팬츠(다리길이71~77cm)",
+      "code": "487261",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 49900,
+      "priceTag": "기간한정",
+      "price4910": 49900,
+      "ship4910": 0,
+      "priceHistory": [
+        49900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487261/item/krgoods_33_487261_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-484854",
+      "name": "MEN 스웨트스트레이트팬츠(다리길이74~77cm·긴기장)",
+      "code": "484854",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
+      "price4910": 39900,
+      "ship4910": 0,
+      "priceHistory": [
+        39900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484854/item/krgoods_30_484854_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-484807",
+      "name": "MEN 배기배럴레그진(다리길이80cm·긴기장)",
+      "code": "484807",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 49900,
+      "priceTag": "기간한정",
+      "price4910": 49900,
+      "ship4910": 0,
+      "priceHistory": [
+        49900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484807001/item/krgoods_64_484807001_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-483285",
+      "name": "MEN 스웨트스트레이트팬츠(다리길이69~72cm)",
+      "code": "483285",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
+      "price4910": 39900,
+      "ship4910": 0,
+      "priceHistory": [
+        39900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_30_483285_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-479538",
+      "name": "MEN 히트텍울트라웜타이즈",
+      "code": "479538",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "기간한정",
+      "price4910": 29900,
+      "ship4910": 0,
+      "priceHistory": [
+        29900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/479538/item/goods_08_479538_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-479525",
+      "name": "MEN 히트텍울트라웜크루넥T(긴팔)",
+      "code": "479525",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "기간한정",
+      "price4910": 29900,
+      "ship4910": 0,
+      "priceHistory": [
+        29900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_18_479525_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-473715",
+      "name": "MEN 스웨트와이드팬츠(다리길이70~76cm·긴기장)",
+      "code": "473715",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
+      "price4910": 39900,
+      "ship4910": 0,
+      "priceHistory": [
+        39900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_31_473715_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-492859",
+      "name": "MEN GU트랙재킷",
+      "code": "492859",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": 19900,
+      "ship4910": 0,
+      "priceHistory": [
+        19900
+      ],
+      "uniqloStock": {
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492859/item/krgoods_69_492859_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-492857",
+      "name": "MEN GU집업재킷",
+      "code": "492857",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": 29900,
+      "ship4910": 0,
+      "priceHistory": [
+        29900
+      ],
+      "uniqloStock": {
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492857/item/krgoods_36_492857_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-492577",
+      "name": "MEN 3D니트V넥스웨터(스트라이프)",
+      "code": "492577",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": 29900,
+      "ship4910": 0,
+      "priceHistory": [
+        29900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492577/item/krgoods_37_492577_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-492561",
+      "name": "MEN 심리스다운재킷",
+      "code": "492561",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 149000,
+      "priceTag": "가격인하",
+      "price4910": 149000,
+      "ship4910": 0,
+      "priceHistory": [
+        149000
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492561/item/krgoods_19_492561_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-492239",
+      "name": "MEN GU체크와이드플레어팬츠",
+      "code": "492239",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 12900,
+      "priceTag": "가격인하",
+      "price4910": 12900,
+      "ship4910": 0,
+      "priceHistory": [
+        12900
+      ],
+      "uniqloStock": {
+        "95": false,
+        "100": false,
+        "105": false,
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492239/item/krgoods_47_492239_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-492179",
+      "name": "MEN 라이트다운볼륨재킷",
+      "code": "492179",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 99900,
+      "priceTag": "가격인하",
+      "price4910": 99900,
+      "ship4910": 0,
+      "priceHistory": [
+        99900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_26_492179_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
+    },
+    {
+      "id": "uq-491983",
+      "name": "MEN GU퍼피터치스트라이프크루넥스웨터",
+      "code": "491983",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": 19900,
+      "ship4910": 0,
+      "priceHistory": [
+        19900
+      ],
+      "uniqloStock": {
+        "XL": false,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "4910 확인 필요",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491983/item/krgoods_36_491983_3x4.jpg",
+      "note": "공홈 자동 수집 · 4910 가격 미연동"
     }
   ]
 }
