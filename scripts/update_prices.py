@@ -1,5 +1,5 @@
 """
-유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.1.0)
+유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.1.1)
 - 유니클로 한국 공홈:
   1) MEN 기간한정(limitedOffer) 및 가격인하(discount) 목록을 먼저 수집해 품번별 태그를 정확히 구분
   2) watchlist.json 즐겨찾기 6자리 품번 우선 추적 (실제 상품명·카테고리·XL~4XL/95~105 재고 동기화)
@@ -39,6 +39,9 @@ ABLY_HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9",
     "Origin": "https://www.4910.kr",
     "Referer": "https://www.4910.kr/",
+    "x-app-type": "AGLO",
+    "x-app-version": "0.1.0",
+    "x-device-type": "PCWeb",
 }
 
 TARGET_TOP_SIZES = ["XL", "XXL", "3XL", "4XL"]
@@ -215,7 +218,12 @@ def fetch_json(url: str, headers: dict) -> dict | None:
         with urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except HTTPError as exc:
-        print(f"[INFO] HTTP {exc.code} 건너뜀 ({url[:65]}...)")
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8", errors="ignore")[:120].replace("\n", " ")
+        except Exception:
+            pass
+        print(f"[INFO] HTTP {exc.code} 건너뜀 ({url[:65]}...) {err_body}")
         return None
     except (URLError, ValueError) as exc:
         print(f"[INFO] 요청 건너뜀 ({url[:65]}...): {exc}")
@@ -400,7 +408,7 @@ def merge_item(
 
 def main() -> None:
     now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
-    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.1.0) ===")
+    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.1.1) ===")
 
     # 1) 기존 prices.json 로드
     existing_by_code: dict[str, dict] = {}
