@@ -1,5 +1,5 @@
 """
-유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.2.0)
+유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.2.1)
 - 유니클로 한국 공홈:
   1) MEN 기간한정(limitedOffer) 및 가격인하(discount) 목록을 넉넉하게 수집(limit=80)해 태그 정확도 확보
   2) watchlist.json 즐겨찾기 6자리 품번 우선 추적 (실제 상품명·카테고리·XL~4XL/95~105 재고 동기화)
@@ -318,6 +318,7 @@ class Client4910:
         self._pw = None
         self._browser = None
         self._context = None
+        self._page = None
         self._headers: dict[str, str] = dict(ABLY_BASE_HEADERS)
         self._initial_goods: list[dict] = []
         self.ready = False
@@ -383,7 +384,7 @@ class Client4910:
                 f"[4910-SESSION] 비회원 세션 초기화 완료 "
                 f"(캡처된 인증 헤더 키={header_keys}, 초기 캡처 상품={len(self._initial_goods)}개)"
             )
-            page.close()
+            self._page = page
             self.ready = True
             return True
         except Exception as exc:
@@ -392,20 +393,37 @@ class Client4910:
             return False
 
     def search_goods(self, query: str, limit: int = 12) -> list[dict]:
-        """초기화된 비회원 브라우저 세션으로 4910 상품 검색 API를 호출합니다."""
-        if not self.ready or not self._context:
+        """실제 Chromium 브라우저 내부 fetch()로 4910 상품 검색 API를 호출합니다."""
+        if not self.ready or not self._page:
             return []
         url = (
             "https://api.a-bly.com/aglo/api/search/goods/"
             f"?sorting_type=RECOMMEND&query={quote(query)}&search_type=DIRECT&member_gender=ALL&limit={limit}"
         )
+        fetch_headers = {
+            k: v for k, v in self._headers.items()
+            if k.lower() not in ("origin", "referer", "user-agent", "host")
+        }
         try:
-            resp = self._context.request.get(url, headers=self._headers, timeout=15000)
-            if resp.status != 200:
-                snippet = resp.text()[:120].replace("\n", " ")
-                print(f"[4910-INFO] HTTP {resp.status} ({query}): {snippet}")
+            res = self._page.evaluate(
+                """async ({ url, headers }) => {
+                    const r = await fetch(url, {
+                        method: "GET",
+                        headers,
+                        credentials: "include",
+                    });
+                    const text = await r.text();
+                    return { status: r.status, text };
+                }""",
+                {"url": url, "headers": fetch_headers},
+            )
+            status = res.get("status", 0)
+            text = res.get("text", "")
+            if status != 200:
+                snippet = text[:120].replace("\n", " ")
+                print(f"[4910-INFO] HTTP {status} ({query}): {snippet}")
                 return []
-            data = resp.json()
+            data = json.loads(text)
             results = []
             for entry in data.get("goods_list") or []:
                 parsed = parse_4910_goods_entry(entry)
@@ -420,7 +438,7 @@ class Client4910:
         return list(self._initial_goods)
 
     def close(self) -> None:
-        for obj in (self._context, self._browser, self._pw):
+        for obj in (self._page, self._context, self._browser, self._pw):
             if obj is not None:
                 try:
                     obj.close() if hasattr(obj, "close") else obj.stop()
@@ -512,7 +530,7 @@ def merge_item(
 
 def main() -> None:
     now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
-    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.2.0) ===")
+    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.2.1) ===")
 
     # 1) 기존 prices.json 로드
     existing_by_code: dict[str, dict] = {}
