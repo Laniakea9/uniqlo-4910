@@ -1,6 +1,6 @@
 {
-  "version": "1.1.0",
-  "updatedAt": "2026-12-14 14:46",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-14 15:02",
   "items": [
     {
       "id": "item-2",
@@ -47,7 +47,7 @@
       "category": "팬츠",
       "favorite": true,
       "uniqloPrice": 39900,
-      "priceTag": "기간한정",
+      "priceTag": "정가",
       "price4910": 48500,
       "ship4910": 0,
       "priceHistory": [
