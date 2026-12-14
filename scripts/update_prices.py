@@ -1,12 +1,11 @@
 """
-유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.0.1)
-- 버그 수정:
-  1) 공홈 API의 실제 상품명(name)·카테고리·사이즈 재고(XL~4XL, 95~105)를 그대로 동기화
-  2) flags.priceFlags(limitedOffer vs discount/priceDown)를 읽어 '기간한정'과 '가격인하'를 정확히 구분
-- 기능 업그레이드:
-  1) 유니클로 공홈 MEN 기간한정(limitedOffer) 및 가격인하(discount) 상품 자동 수집
-  2) watchlist.json에 등록된 즐겨찾기 6자리 품번 자동 추적
-  3) 4910(4910.kr) 서버 접근 가능 여부 1차 진단 로그 출력
+유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.1.0)
+- 유니클로 한국 공홈:
+  1) MEN 기간한정(limitedOffer) 및 가격인하(discount) 목록을 먼저 수집해 품번별 태그를 정확히 구분
+  2) watchlist.json 즐겨찾기 6자리 품번 우선 추적 (실제 상품명·카테고리·XL~4XL/95~105 재고 동기화)
+- 4910 직구 실연동 (api.a-bly.com/aglo/api/search/goods/):
+  1) 4910 유니클로 인기 상품 6자리 품번 자동 인덱싱 + 개별 품번 검색
+  2) 최저 표시가(쿠폰가), 판매자명(MARKET_NAME), 리뷰 수/평점, 무료배송 여부, 상품 링크 자동 매칭
 """
 
 import json
@@ -24,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRICES_PATH = ROOT / "prices.json"
 WATCHLIST_PATH = ROOT / "watchlist.json"
 
-HEADERS = {
+UNIQLO_HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -34,8 +33,26 @@ HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
+ABLY_HEADERS = {
+    "User-Agent": UNIQLO_HEADERS["User-Agent"],
+    "Accept": "application/json, text/plain, */*",
+    "Accept-Language": "ko-KR,ko;q=0.9",
+    "Origin": "https://www.4910.kr",
+    "Referer": "https://www.4910.kr/",
+}
+
 TARGET_TOP_SIZES = ["XL", "XXL", "3XL", "4XL"]
 TARGET_BOTTOM_SIZES = ["95", "100", "105", "XL", "XXL", "3XL", "4XL"]
+
+
+def parse_price_int(val) -> int:
+    """'33,200' 또는 33200 같은 가격 값을 정수로 변환합니다."""
+    if isinstance(val, (int, float)):
+        return int(val)
+    if not val:
+        return 0
+    digits = re.sub(r"[^\d]", "", str(val))
+    return int(digits) if digits else 0
 
 
 def extract_6digit_code(item: dict) -> str:
@@ -62,48 +79,37 @@ def infer_category(name: str) -> str:
     return "기타"
 
 
-def detect_price_tag(item: dict, base_val: int | None, promo_val: int | None, fallback_flag: str = "") -> str:
+def detect_price_tag(
+    item: dict,
+    code: str,
+    base_val: int | None,
+    promo_val: int | None,
+    limited_codes: set[str],
+    discount_codes: set[str],
+    fallback_flag: str = "",
+) -> str:
     """
-    유니클로 API의 flags.priceFlags / productFlags를 검사해
+    목록 필터 교집합(limited_codes / discount_codes) + API flags를 함께 검사해
     '기간한정' vs '가격인하' vs '정가'를 정확히 판별합니다.
     """
+    if code in limited_codes or fallback_flag == "limitedOffer":
+        return "기간한정"
+    if code in discount_codes or fallback_flag == "discount":
+        return "가격인하"
+
     flags = item.get("flags") or {}
     all_flags = []
     if isinstance(flags, dict):
         all_flags.extend(flags.get("priceFlags") or [])
         all_flags.extend(flags.get("productFlags") or [])
 
-    codes = set()
-    names = []
-    for fl in all_flags:
-        if isinstance(fl, dict):
-            code = str(fl.get("code", "")).strip()
-            name = str(fl.get("name", "")).strip()
-            if code:
-                codes.add(code.lower())
-            if name:
-                names.append(name)
+    codes = {str(fl.get("code", "")).strip().lower() for fl in all_flags if isinstance(fl, dict)}
+    names = " ".join(str(fl.get("name", "")).strip() for fl in all_flags if isinstance(fl, dict))
 
-    joined_names = " ".join(names)
-
-    # 1) 기간한정 우선 판별
-    if "limitedoffer" in codes or "limited_offer" in codes or "기간한정" in joined_names:
+    if "limitedoffer" in codes or "기간한정" in names:
         return "기간한정"
-    # 2) 가격인하 판별 (유니클로 한국 API는 보통 code='discount' 또는 name='가격인하')
-    if (
-        "discount" in codes
-        or "pricedown" in codes
-        or "price_down" in codes
-        or "markdown" in codes
-        or "가격인하" in joined_names
-    ):
+    if any(c in codes for c in ("discount", "pricedown", "price_down", "markdown")) or "가격인하" in names:
         return "가격인하"
-    # 3) 목록 조회 시 사용한 필터 기준 보정
-    if fallback_flag == "limitedOffer":
-        return "기간한정"
-    if fallback_flag == "discount":
-        return "가격인하"
-    # 4) 할인가가 정가보다 낮으면 기본 가격인하 처리
     if promo_val and base_val and promo_val < base_val:
         return "가격인하"
     if promo_val:
@@ -124,7 +130,6 @@ def parse_uniqlo_sizes(item: dict, category: str) -> dict[str, bool]:
         if not isinstance(sz, dict):
             continue
         raw_name = str(sz.get("name", "")).strip().upper()
-        # displayFlag가 False이면 품절/미노출인 경우가 많음 (없으면 True로 간주)
         available = bool(sz.get("displayFlag", True))
         if raw_name in stock_map and available:
             stock_map[raw_name] = True
@@ -144,8 +149,8 @@ def extract_image_url(item: dict) -> str:
     return ""
 
 
-def is_men_or_unisex(item: dict) -> bool:
-    """MEN 또는 남녀공용(UNISEX) 상품인지 판별합니다."""
+def is_men_or_unisex_uniqlo(item: dict) -> bool:
+    """유니클로 MEN 또는 남녀공용(UNISEX) 상품인지 판별합니다."""
     gender = str(item.get("genderName") or item.get("genderCategory") or "").upper()
     name = str(item.get("name") or "").upper()
     if any(k in gender for k in ("WOMEN", "KIDS", "BABY", "여성", "키즈", "베이비")):
@@ -157,7 +162,12 @@ def is_men_or_unisex(item: dict) -> bool:
     return True
 
 
-def parse_uniqlo_item(it: dict, fallback_flag: str = "") -> dict | None:
+def parse_uniqlo_item(
+    it: dict,
+    limited_codes: set[str],
+    discount_codes: set[str],
+    fallback_flag: str = "",
+) -> dict | None:
     """유니클로 API 상품 객체 1건을 표준 딕셔너리로 변환합니다."""
     code = extract_6digit_code(it)
     raw_name = str(it.get("name", "")).strip()
@@ -174,11 +184,17 @@ def parse_uniqlo_item(it: dict, fallback_flag: str = "") -> dict | None:
     if current_price <= 0:
         return None
 
-    tag = detect_price_tag(it, base_val, promo_val, fallback_flag=fallback_flag)
+    tag = detect_price_tag(
+        it,
+        code,
+        base_val,
+        promo_val,
+        limited_codes=limited_codes,
+        discount_codes=discount_codes,
+        fallback_flag=fallback_flag,
+    )
     category = infer_category(raw_name)
     display_name = raw_name if raw_name.upper().startswith("MEN") else f"MEN {raw_name}"
-    uniqlo_stock = parse_uniqlo_sizes(it, category)
-    image_url = extract_image_url(it)
 
     return {
         "code": code,
@@ -187,104 +203,146 @@ def parse_uniqlo_item(it: dict, fallback_flag: str = "") -> dict | None:
         "uniqloPrice": current_price,
         "basePrice": base_val or current_price,
         "priceTag": tag,
-        "uniqloStock": uniqlo_stock,
-        "imageUrl": image_url,
-        "genderName": str(it.get("genderName") or ""),
-        "rawFlags": [
-            f"{fl.get('code')}:{fl.get('name')}"
-            for fl in ((it.get("flags") or {}).get("priceFlags") or [])
-            if isinstance(fl, dict)
-        ],
+        "uniqloStock": parse_uniqlo_sizes(it, category),
+        "imageUrl": extract_image_url(it),
     }
 
 
-def fetch_json(url: str) -> dict | None:
+def fetch_json(url: str, headers: dict) -> dict | None:
     """공통 GET JSON 호출 헬퍼."""
-    req = Request(url, headers=HEADERS)
+    req = Request(url, headers=headers)
     try:
         with urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
-    except (URLError, HTTPError, ValueError) as exc:
-        print(f"[INFO] 요청 건너뜀 ({url[:70]}...): {exc}")
+    except HTTPError as exc:
+        print(f"[INFO] HTTP {exc.code} 건너뜀 ({url[:65]}...)")
+        return None
+    except (URLError, ValueError) as exc:
+        print(f"[INFO] 요청 건너뜀 ({url[:65]}...): {exc}")
         return None
 
 
-def fetch_uniqlo_by_code(code: str) -> dict | None:
+def fetch_uniqlo_by_code(
+    code: str,
+    limited_codes: set[str],
+    discount_codes: set[str],
+) -> dict | None:
     """6자리 품번으로 유니클로 한국 공홈 단일 상품을 조회합니다."""
     url = f"https://www.uniqlo.com/kr/api/commerce/v5/ko/products?q={code}&limit=5"
-    data = fetch_json(url)
+    data = fetch_json(url, UNIQLO_HEADERS)
     if not data:
         return None
-    items = data.get("result", {}).get("items", [])
-    for it in items:
+    for it in data.get("result", {}).get("items", []):
         if extract_6digit_code(it) == code:
-            return parse_uniqlo_item(it)
+            return parse_uniqlo_item(it, limited_codes, discount_codes)
     return None
 
 
-def fetch_uniqlo_by_flag(flag_code: str, limit: int = 24) -> list[dict]:
+def fetch_uniqlo_by_flag(flag_code: str, limit: int = 36) -> list[dict]:
     """유니클로 한국 공홈에서 기간한정(limitedOffer) 또는 가격인하(discount) MEN 목록을 조회합니다."""
     url = (
         f"https://www.uniqlo.com/kr/api/commerce/v5/ko/products"
         f"?flagCodes={flag_code}&limit={limit}&offset=0"
     )
-    data = fetch_json(url)
+    data = fetch_json(url, UNIQLO_HEADERS)
     if not data:
         return []
-    raw_items = data.get("result", {}).get("items", [])
     parsed = []
-    logged_sample = False
-    for it in raw_items:
-        if not is_men_or_unisex(it):
+    for it in data.get("result", {}).get("items", []):
+        if not is_men_or_unisex_uniqlo(it):
             continue
-        p = parse_uniqlo_item(it, fallback_flag=flag_code)
+        p = parse_uniqlo_item(it, set(), set(), fallback_flag=flag_code)
         if p:
-            if not logged_sample:
-                print(
-                    f"[DIAG] {flag_code} 첫 상품 샘플 -> {p['code']} | {p['name']} | "
-                    f"gender={p['genderName']} | flags={p['rawFlags']} -> {p['priceTag']}"
-                )
-                logged_sample = True
             parsed.append(p)
     return parsed
 
 
-def probe_4910(sample_code: str) -> None:
-    """GitHub 서버에서 4910 웹페이지가 차단 없이 열리는지 1차 진단 로그를 출력합니다."""
-    test_urls = [
-        ("4910 검색", f"https://www.4910.kr/search?keyword={quote('유니클로 ' + sample_code)}"),
-        ("4910 홈", "https://www.4910.kr/"),
-    ]
-    print("--- [4910 연결 진단 테스트] ---")
-    for label, url in test_urls:
-        req = Request(
-            url,
-            headers={
-                "User-Agent": HEADERS["User-Agent"],
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                "Accept-Language": "ko-KR,ko;q=0.9",
-            },
-        )
-        try:
-            with urlopen(req, timeout=12) as resp:
-                body = resp.read().decode("utf-8", errors="ignore")
-                has_next = "__NEXT_DATA__" in body
-                has_code = sample_code in body
-                print(
-                    f"[4910-OK] {label}: HTTP {resp.status}, 길이={len(body):,}B, "
-                    f"__NEXT_DATA__={has_next}, 품번포함={has_code}"
-                )
-        except HTTPError as exc:
-            print(f"[4910-BLOCK] {label}: HTTP {exc.code} ({exc.reason})")
-        except URLError as exc:
-            print(f"[4910-ERR] {label}: {exc.reason}")
-        time.sleep(1.0)
+def parse_4910_goods_entry(entry: dict) -> dict | None:
+    """4910 검색 API(goods_list 항목 1건)를 표준 딕셔너리로 파싱합니다."""
+    item = entry.get("item") or {}
+    analytics = (entry.get("logging") or {}).get("analytics") or {}
+    render_data = (entry.get("render") or {}).get("data") or {}
+
+    sno = item.get("sno") or analytics.get("GOODS_SNO")
+    name = str(item.get("name") or analytics.get("GOODS_NAME") or render_data.get("name") or "").strip()
+    if not sno or not name:
+        return None
+
+    # 여성/키즈/베이비 전용 상품 제외
+    if any(k in name.upper() for k in ("여성", "WOMEN", "키즈", "KIDS", "베이비", "BABY")):
+        return None
+
+    brand = str(analytics.get("BRAND_NAME") or "").upper()
+    if "유니클로" not in name and "UNIQLO" not in name.upper() and "유니클로" not in brand:
+        return None
+
+    codes = re.findall(r"(?<!\d)(\d{6})(?!\d)", name)
+    display_price = parse_price_int(analytics.get("DISPLAY_PRICE") or render_data.get("price"))
+    sales_price = parse_price_int(analytics.get("SALES_PRICE") or render_data.get("extra_discount"))
+    best_price = display_price or sales_price
+    if best_price <= 0:
+        return None
+
+    chips_str = str(analytics.get("CHIPS") or "")
+    chips_list = render_data.get("chips") or []
+    free_shipping = ("FREE_SHIPPING" in chips_str) or ("FREE_SHIPPING" in chips_list)
+
+    seller_name = str(analytics.get("MARKET_NAME") or "4910 판매자").strip()
+    review_count = int(analytics.get("REVIEW_COUNT") or 0)
+    review_rating = int(analytics.get("REVIEW_RATING") or 0)
+    like_count = int(analytics.get("LIKE_COUNT") or 0)
+
+    return {
+        "sno": str(sno),
+        "name": name,
+        "codes": codes,
+        "price4910": best_price,
+        "salesPrice": sales_price or best_price,
+        "ship4910": 0 if free_shipping else 0,
+        "freeShipping": free_shipping,
+        "sellerName": seller_name,
+        "reviewCount": review_count,
+        "reviewRating": review_rating,
+        "likeCount": like_count,
+        "url4910": f"https://www.4910.kr/goods/{sno}",
+    }
 
 
-def merge_item(existing: dict | None, fresh: dict, is_favorite: bool = False) -> dict:
-    """기존 항목(4910 가격/판매자/이력)을 보존하면서 공홈 최신 정보로 병합합니다."""
+def fetch_4910_search(query: str, limit: int = 12) -> list[dict]:
+    """4910 상품 검색 API를 호출해 유니클로 상품 리스트를 반환합니다."""
+    url = (
+        "https://api.a-bly.com/aglo/api/search/goods/"
+        f"?sorting_type=RECOMMEND&query={quote(query)}&search_type=DIRECT&member_gender=ALL&limit={limit}"
+    )
+    data = fetch_json(url, ABLY_HEADERS)
+    if not data:
+        return []
+    results = []
+    for entry in data.get("goods_list") or []:
+        parsed = parse_4910_goods_entry(entry)
+        if parsed:
+            results.append(parsed)
+    return results
+
+
+def pick_best_4910_offer(offers: list[dict], target_code: str) -> dict | None:
+    """동일 6자리 품번을 파는 4910 판매자 중 최저가 상품을 고릅니다."""
+    exact = [o for o in offers if target_code in o["codes"]]
+    if not exact:
+        return None
+    exact.sort(key=lambda o: (o["price4910"], -o["reviewCount"]))
+    return exact[0]
+
+
+def merge_item(
+    existing: dict | None,
+    fresh_uq: dict,
+    offer_4910: dict | None,
+    is_favorite: bool = False,
+) -> dict:
+    """유니클로 최신 공홈 데이터 + 4910 매칭 결과 + 기존 이력을 병합합니다."""
     base = dict(existing) if existing else {}
-    new_price = fresh["uniqloPrice"]
+    new_price = fresh_uq["uniqloPrice"]
 
     hist = base.get("priceHistory", [])
     if not isinstance(hist, list):
@@ -292,47 +350,59 @@ def merge_item(existing: dict | None, fresh: dict, is_favorite: bool = False) ->
     if not hist or hist[-1] != new_price:
         hist.append(new_price)
 
-    # 4910 가격이 아직 없는 신규 자동 수집 상품은 공홈가와 동일하게 두어 0원 오판 방지
-    has_existing_4910 = existing is not None and int(base.get("price4910", 0)) > 0
-    price_4910 = int(base["price4910"]) if has_existing_4910 else new_price
-    ship_4910 = int(base.get("ship4910", 0)) if has_existing_4910 else 0
-    seller = base.get("seller") if has_existing_4910 else {
-        "name": "4910 확인 필요",
-        "avgDays": 0,
-        "salesCount": 0,
-    }
-    stock_4910 = base.get("stock4910") if has_existing_4910 else {
-        k: True for k in fresh["uniqloStock"].keys()
-    }
-
-    note = base.get("note", "")
-    if not has_existing_4910:
-        note = "공홈 자동 수집 · 4910 가격 미연동"
+    if offer_4910:
+        price_4910 = offer_4910["price4910"]
+        ship_4910 = offer_4910["ship4910"]
+        seller = {
+            "name": offer_4910["sellerName"],
+            "avgDays": base.get("seller", {}).get("avgDays", 0),
+            "salesCount": offer_4910["reviewCount"],
+        }
+        stock_4910 = base.get("stock4910") or {k: True for k in fresh_uq["uniqloStock"].keys()}
+        ship_txt = "무료배송" if offer_4910["freeShipping"] else "배송비 확인"
+        note = (
+            f"4910 쿠폰가 {price_4910:,}원 ({ship_txt}) · "
+            f"리뷰 {offer_4910['reviewCount']}개({offer_4910['reviewRating']}%)"
+        )
+        url_4910 = offer_4910["url4910"]
+    else:
+        has_prev_4910 = existing is not None and int(base.get("price4910", 0)) > 0 and base.get("seller", {}).get("name") != "4910 확인 필요"
+        price_4910 = int(base["price4910"]) if has_prev_4910 else new_price
+        ship_4910 = int(base.get("ship4910", 0)) if has_prev_4910 else 0
+        seller = base.get("seller") if has_prev_4910 else {
+            "name": "4910 미등록",
+            "avgDays": 0,
+            "salesCount": 0,
+        }
+        stock_4910 = base.get("stock4910") or {k: False for k in fresh_uq["uniqloStock"].keys()}
+        note = base.get("note") if has_prev_4910 else "공홈 자동 수집 · 4910 동일 품번 미검색"
+        url_4910 = base.get("url4910", "")
 
     return {
-        "id": base.get("id") or f"uq-{fresh['code']}",
-        "name": fresh["name"],
-        "code": fresh["code"],
-        "category": fresh["category"],
+        "id": base.get("id") or f"uq-{fresh_uq['code']}",
+        "name": fresh_uq["name"],
+        "code": fresh_uq["code"],
+        "category": fresh_uq["category"],
         "favorite": bool(base.get("favorite", False) or is_favorite),
         "uniqloPrice": new_price,
-        "priceTag": fresh["priceTag"],
+        "priceTag": fresh_uq["priceTag"],
         "price4910": price_4910,
         "ship4910": ship_4910,
         "priceHistory": hist[-14:],
-        "uniqloStock": fresh["uniqloStock"],
+        "uniqloStock": fresh_uq["uniqloStock"],
         "stock4910": stock_4910,
         "seller": seller,
-        "imageUrl": fresh.get("imageUrl") or base.get("imageUrl", ""),
+        "imageUrl": fresh_uq.get("imageUrl") or base.get("imageUrl", ""),
+        "url4910": url_4910,
         "note": note,
     }
 
 
 def main() -> None:
     now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
-    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.0.1) ===")
+    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.1.0) ===")
 
-    # 1) 기존 prices.json 로드 (기존 4910 가격/판매자 정보 보존용)
+    # 1) 기존 prices.json 로드
     existing_by_code: dict[str, dict] = {}
     if PRICES_PATH.exists():
         with open(PRICES_PATH, "r", encoding="utf-8") as f:
@@ -342,7 +412,7 @@ def main() -> None:
             if len(c) == 6 and c.isdigit():
                 existing_by_code[c] = it
 
-    # 2) watchlist.json 즐겨찾기 품번 로드
+    # 2) watchlist.json 로드
     watch_codes: list[str] = []
     if WATCHLIST_PATH.exists():
         with open(WATCHLIST_PATH, "r", encoding="utf-8") as f:
@@ -353,50 +423,97 @@ def main() -> None:
             if str(c).strip().isdigit() and len(str(c).strip()) == 6
         ]
 
-    collected: dict[str, dict] = {}
-    updated_count = 0
+    # 3) 유니클로 공홈 MEN 기간한정 / 가격인하 목록을 먼저 수집 (태그 정확도 100% 확보)
+    limited_list = fetch_uniqlo_by_flag("limitedOffer", limit=36)
+    limited_codes = {it["code"] for it in limited_list}
+    print(f"[AUTO-기간한정] 유니클로 MEN/공용 {len(limited_list)}개 수집")
+    time.sleep(random.uniform(1.2, 2.0))
 
-    # 3) 즐겨찾기(watchlist) 품번 우선 조회
+    discount_list = fetch_uniqlo_by_flag("discount", limit=36)
+    discount_codes = {it["code"] for it in discount_list}
+    print(f"[AUTO-가격인하] 유니클로 MEN/공용 {len(discount_list)}개 수집")
+    time.sleep(random.uniform(1.2, 2.0))
+
+    # 4) 4910 유니클로 인기 목록 1차 인덱싱 (실제 4910 등록 품번 확보)
+    catalog_4910: dict[str, list[dict]] = {}
+    popular_4910 = fetch_4910_search("유니클로", limit=24)
+    print(f"[4910-인기] 남성/공용 유니클로 {len(popular_4910)}개 수집")
+    for offer in popular_4910:
+        for c in offer["codes"]:
+            catalog_4910.setdefault(c, []).append(offer)
+
+    # 5) 유니클로 수집 대상 통합 (즐겨찾기 + 기간한정 상위 10 + 가격인하 상위 10 + 4910 인기 교차 6)
+    uq_map: dict[str, tuple[dict, bool]] = {}
+
     for code in watch_codes:
-        time.sleep(random.uniform(1.2, 2.2))
-        fresh = fetch_uniqlo_by_code(code)
+        time.sleep(random.uniform(0.8, 1.5))
+        fresh = fetch_uniqlo_by_code(code, limited_codes, discount_codes)
         if fresh:
-            collected[code] = merge_item(existing_by_code.get(code), fresh, is_favorite=True)
-            updated_count += 1
+            uq_map[code] = (fresh, True)
             print(f"[WATCH-OK] {fresh['name']} ({code}) -> {fresh['uniqloPrice']:,}원 ({fresh['priceTag']})")
-        elif code in existing_by_code:
-            # 공홈 미조회 시 기존 항목 보존
-            collected[code] = existing_by_code[code]
 
-    # 4) 유니클로 공홈 MEN 기간한정(limitedOffer) & 가격인하(discount) 자동 수집
-    for flag_code, label in (("limitedOffer", "기간한정"), ("discount", "가격인하")):
-        time.sleep(random.uniform(1.5, 2.5))
-        found = fetch_uniqlo_by_flag(flag_code, limit=24)
-        print(f"[AUTO-{label}] MEN/공용 {len(found)}개 수집")
-        for fresh in found[:12]:  # 섹션별 상위 12개 유지 (모바일 로딩 속도 최적화)
-            code = fresh["code"]
-            if code in collected:
-                continue
-            collected[code] = merge_item(existing_by_code.get(code), fresh, is_favorite=False)
-            updated_count += 1
+    for fresh in limited_list[:10]:
+        uq_map.setdefault(fresh["code"], (fresh, False))
 
-    # 5) 4910 접근 진단 (수집된 첫 품번 또는 470549 사용)
-    sample_code = next(iter(collected.keys()), "470549")
-    probe_4910(sample_code)
+    for fresh in discount_list[:10]:
+        uq_map.setdefault(fresh["code"], (fresh, False))
 
-    # 6) 안전 저장 (1건도 못 가져왔을 때는 기존 파일 보존)
-    if collected:
-        final_items = list(collected.values())
+    # 4910 인기 상품 중 유니클로 공홈에서도 판매 중인 품목 최대 6개 교차 추가
+    cross_added = 0
+    for c in list(catalog_4910.keys()):
+        if cross_added >= 6:
+            break
+        if c in uq_map:
+            continue
+        time.sleep(random.uniform(0.8, 1.5))
+        fresh = fetch_uniqlo_by_code(c, limited_codes, discount_codes)
+        if fresh:
+            uq_map[c] = (fresh, False)
+            cross_added += 1
+
+    # 6) 각 유니클로 상품에 대해 4910 동일 품번 최저가 매칭
+    final_items: list[dict] = []
+    matched_4910 = 0
+
+    for code, (fresh_uq, is_fav) in uq_map.items():
+        offers = catalog_4910.get(code)
+        if not offers:
+            time.sleep(random.uniform(0.6, 1.2))
+            offers = fetch_4910_search(code, limit=6)
+        best_offer = pick_best_4910_offer(offers, code) if offers else None
+        if best_offer:
+            matched_4910 += 1
+            diff = fresh_uq["uniqloPrice"] - best_offer["price4910"]
+            print(
+                f"[4910-MATCH] {fresh_uq['name']} ({code}) | "
+                f"공홈 {fresh_uq['uniqloPrice']:,}원({fresh_uq['priceTag']}) vs "
+                f"4910 {best_offer['price4910']:,}원({best_offer['sellerName']}) | 차이 {diff:+,}원"
+            )
+        final_items.append(merge_item(existing_by_code.get(code), fresh_uq, best_offer, is_favorite=is_fav))
+
+    # 7) 4910 매칭 완료 상품을 위쪽으로 정렬해 앱에서 바로 비교 가능하게 배치
+    final_items.sort(
+        key=lambda x: (
+            0 if x.get("url4910") else 1,
+            0 if x.get("favorite") else 1,
+            -(x.get("uniqloPrice", 0) - x.get("price4910", 0)),
+        )
+    )
+
+    if final_items:
         store = {
-            "version": "1.0.1",
+            "version": "1.1.0",
             "updatedAt": now_kst,
             "items": final_items,
         }
         with open(PRICES_PATH, "w", encoding="utf-8") as f:
             json.dump(store, f, ensure_ascii=False, indent=2)
-        print(f"=== 완료: 총 {len(final_items)}개 저장 (신규/갱신 {updated_count}건, {now_kst}) ===")
+        print(
+            f"=== 완료: 총 {len(final_items)}개 저장 "
+            f"(4910 실매칭 {matched_4910}건, {now_kst}) ==="
+        )
     else:
-        print("=== 경고: 수집된 상품이 없어 기존 prices.json을 그대로 유지합니다 ===")
+        print("=== 경고: 수집된 상품이 없어 기존 prices.json을 유지합니다 ===")
 
 
 if __name__ == "__main__":
