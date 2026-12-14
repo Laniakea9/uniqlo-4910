@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updatedAt": "2026-12-14 10:05",
+  "updatedAt": "2026-12-14 13:20",
   "items": [
     {
       "id": "item-1",
@@ -80,8 +80,8 @@
       "code": "470549",
       "category": "팬츠",
       "favorite": false,
-      "uniqloPrice": 59900,
-      "priceTag": "정가",
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
       "price4910": 48500,
       "ship4910": 0,
       "priceHistory": [
@@ -89,7 +89,8 @@
         59900,
         59900,
         59900,
-        59900
+        59900,
+        39900
       ],
       "uniqloStock": {
         "95": true,
