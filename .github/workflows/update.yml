@@ -1,0 +1,34 @@
+name: Daily Price Update (10:00 KST)
+
+on:
+  schedule:
+    # UTC 01:05 = 한국 시간(KST) 매일 오전 10:05
+    - cron: '5 1 * * *'
+  # GitHub Actions 탭에서 "Run workflow" 버튼으로 즉시 테스트 실행 가능
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 코드 불러오기
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 세팅
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 가격 수집 스크립트 실행
+        run: python scripts/update_prices.py
+
+      - name: 변경된 prices.json 자동 저장(커밋)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json
+          git diff --staged --quiet || git commit -m "chore: update prices.json (daily 10:00 KST)"
+          git push
