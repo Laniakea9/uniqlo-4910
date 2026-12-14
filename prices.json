@@ -1,0 +1,270 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-14 10:05",
+  "items": [
+    {
+      "id": "item-1",
+      "name": "MEN 심리스 다운 파카",
+      "code": "470091",
+      "category": "아우터",
+      "favorite": true,
+      "uniqloPrice": 129000,
+      "priceTag": "가격인하",
+      "price4910": 112000,
+      "ship4910": 0,
+      "priceHistory": [
+        149000,
+        149000,
+        139000,
+        139000,
+        129000
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "도쿄셀렉트",
+        "avgDays": 7,
+        "salesCount": 1480
+      },
+      "note": "공홈 3XL·4XL 품절 · 4910 일본재고 보유"
+    },
+    {
+      "id": "item-2",
+      "name": "MEN PUFFTECH 파카",
+      "code": "470118",
+      "category": "아우터",
+      "favorite": true,
+      "uniqloPrice": 69900,
+      "priceTag": "기간한정",
+      "price4910": 58900,
+      "ship4910": 0,
+      "priceHistory": [
+        79900,
+        79900,
+        79900,
+        69900,
+        69900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": false
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "긴자직구몰",
+        "avgDays": 8,
+        "salesCount": 920
+      },
+      "note": "경량 아우터 · 무료배송 판매자"
+    },
+    {
+      "id": "item-3",
+      "name": "MEN 웜 이지 팬츠",
+      "code": "470549",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 59900,
+      "priceTag": "정가",
+      "price4910": 48500,
+      "ship4910": 0,
+      "priceHistory": [
+        59900,
+        59900,
+        59900,
+        59900,
+        59900
+      ],
+      "uniqloStock": {
+        "95": true,
+        "100": false,
+        "105": false,
+        "XL": true,
+        "XXL": false,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": false
+      },
+      "seller": {
+        "name": "오사카맨즈",
+        "avgDays": 9,
+        "salesCount": 640
+      },
+      "note": "허리 100·105 공홈 품절 · 4910 재고 있음"
+    },
+    {
+      "id": "item-4",
+      "name": "MEN 보아 후리스 릴랙스 가디건",
+      "code": "470077",
+      "category": "니트/후리스",
+      "favorite": true,
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
+      "price4910": 34900,
+      "ship4910": 0,
+      "priceHistory": [
+        49900,
+        49900,
+        49900,
+        39900,
+        39900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": false,
+        "4XL": false
+      },
+      "seller": {
+        "name": "JP럭셔리",
+        "avgDays": 26,
+        "salesCount": 74
+      },
+      "note": "배송 지연 후기 많은 판매자 예시"
+    },
+    {
+      "id": "item-5",
+      "name": "MEN 히트텍 울트라 웜 크루넥T (긴팔)",
+      "code": "469748",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "기간한정",
+      "price4910": 25900,
+      "ship4910": 0,
+      "priceHistory": [
+        34900,
+        34900,
+        34900,
+        29900,
+        29900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": false
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "도쿄셀렉트",
+        "avgDays": 7,
+        "salesCount": 1480
+      },
+      "note": "공홈 39,900원 미만 배송비 3,000원 발생"
+    },
+    {
+      "id": "item-6",
+      "name": "MEN 코듀로이 볼륨 팬츠",
+      "code": "471102",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": 44500,
+      "ship4910": 0,
+      "priceHistory": [
+        59900,
+        49900,
+        49900,
+        44900,
+        39900
+      ],
+      "uniqloStock": {
+        "95": true,
+        "100": true,
+        "105": false,
+        "XL": true,
+        "XXL": true,
+        "3XL": false,
+        "4XL": false
+      },
+      "stock4910": {
+        "95": true,
+        "100": true,
+        "105": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": false
+      },
+      "seller": {
+        "name": "긴자직구몰",
+        "avgDays": 8,
+        "salesCount": 920
+      },
+      "note": "공홈 가격인하로 4910보다 저렴해진 역전 품목"
+    },
+    {
+      "id": "item-7",
+      "name": "MEN 히트텍 크루넥T (긴팔)",
+      "code": "469745",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 14900,
+      "priceTag": "기간한정",
+      "price4910": 13900,
+      "ship4910": 0,
+      "priceHistory": [
+        16900,
+        16900,
+        16900,
+        14900,
+        14900
+      ],
+      "uniqloStock": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "stock4910": {
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "seller": {
+        "name": "오사카맨즈",
+        "avgDays": 9,
+        "salesCount": 640
+      },
+      "note": "공홈 정가 16,900원 · 1장 단품 시 4910 무료배송 유리"
+    }
+  ]
+}
