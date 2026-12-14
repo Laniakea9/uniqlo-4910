@@ -1,11 +1,11 @@
 """
-유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.1.1)
+유니클로 한국 공홈(MEN) + 4910 직구 가격 자동 갱신 스크립트 (v1.2.0)
 - 유니클로 한국 공홈:
-  1) MEN 기간한정(limitedOffer) 및 가격인하(discount) 목록을 먼저 수집해 품번별 태그를 정확히 구분
+  1) MEN 기간한정(limitedOffer) 및 가격인하(discount) 목록을 넉넉하게 수집(limit=80)해 태그 정확도 확보
   2) watchlist.json 즐겨찾기 6자리 품번 우선 추적 (실제 상품명·카테고리·XL~4XL/95~105 재고 동기화)
-- 4910 직구 실연동 (api.a-bly.com/aglo/api/search/goods/):
-  1) 4910 유니클로 인기 상품 6자리 품번 자동 인덱싱 + 개별 품번 검색
-  2) 최저 표시가(쿠폰가), 판매자명(MARKET_NAME), 리뷰 수/평점, 무료배송 여부, 상품 링크 자동 매칭
+- 4910 직구 실연동 (Playwright 비로그인 게스트 세션 + api.a-bly.com/aglo/api/search/goods/):
+  1) 가상 크롬으로 4910.kr에 비로그인 접속해 비회원 임시 인증 헤더/쿠키를 자동 획득
+  2) 확보한 세션으로 4910 검색 API를 호출해 최저 쿠폰가·판매자명·리뷰 수/평점·무료배송·상품 링크 매칭
 """
 
 import json
@@ -33,8 +33,7 @@ UNIQLO_HEADERS = {
     "Accept-Language": "ko-KR,ko;q=0.9",
 }
 
-ABLY_HEADERS = {
-    "User-Agent": UNIQLO_HEADERS["User-Agent"],
+ABLY_BASE_HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Accept-Language": "ko-KR,ko;q=0.9",
     "Origin": "https://www.4910.kr",
@@ -113,10 +112,9 @@ def detect_price_tag(
         return "기간한정"
     if any(c in codes for c in ("discount", "pricedown", "price_down", "markdown")) or "가격인하" in names:
         return "가격인하"
-    if promo_val and base_val and promo_val < base_val:
+    # 기간한정 목록(limit=80)에 없는데 할인가가 존재하면 가격인하로 판정
+    if promo_val and (not base_val or promo_val < base_val):
         return "가격인하"
-    if promo_val:
-        return "기간한정"
     return "정가"
 
 
@@ -212,18 +210,13 @@ def parse_uniqlo_item(
 
 
 def fetch_json(url: str, headers: dict) -> dict | None:
-    """공통 GET JSON 호출 헬퍼."""
+    """유니클로 공홈용 공통 GET JSON 호출 헬퍼."""
     req = Request(url, headers=headers)
     try:
         with urlopen(req, timeout=15) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except HTTPError as exc:
-        err_body = ""
-        try:
-            err_body = exc.read().decode("utf-8", errors="ignore")[:120].replace("\n", " ")
-        except Exception:
-            pass
-        print(f"[INFO] HTTP {exc.code} 건너뜀 ({url[:65]}...) {err_body}")
+        print(f"[INFO] HTTP {exc.code} 건너뜀 ({url[:65]}...)")
         return None
     except (URLError, ValueError) as exc:
         print(f"[INFO] 요청 건너뜀 ({url[:65]}...): {exc}")
@@ -246,7 +239,7 @@ def fetch_uniqlo_by_code(
     return None
 
 
-def fetch_uniqlo_by_flag(flag_code: str, limit: int = 36) -> list[dict]:
+def fetch_uniqlo_by_flag(flag_code: str, limit: int = 80) -> list[dict]:
     """유니클로 한국 공홈에서 기간한정(limitedOffer) 또는 가격인하(discount) MEN 목록을 조회합니다."""
     url = (
         f"https://www.uniqlo.com/kr/api/commerce/v5/ko/products"
@@ -276,7 +269,6 @@ def parse_4910_goods_entry(entry: dict) -> dict | None:
     if not sno or not name:
         return None
 
-    # 여성/키즈/베이비 전용 상품 제외
     if any(k in name.upper() for k in ("여성", "WOMEN", "키즈", "KIDS", "베이비", "BABY")):
         return None
 
@@ -306,7 +298,7 @@ def parse_4910_goods_entry(entry: dict) -> dict | None:
         "codes": codes,
         "price4910": best_price,
         "salesPrice": sales_price or best_price,
-        "ship4910": 0 if free_shipping else 0,
+        "ship4910": 0,
         "freeShipping": free_shipping,
         "sellerName": seller_name,
         "reviewCount": review_count,
@@ -316,21 +308,128 @@ def parse_4910_goods_entry(entry: dict) -> dict | None:
     }
 
 
-def fetch_4910_search(query: str, limit: int = 12) -> list[dict]:
-    """4910 상품 검색 API를 호출해 유니클로 상품 리스트를 반환합니다."""
-    url = (
-        "https://api.a-bly.com/aglo/api/search/goods/"
-        f"?sorting_type=RECOMMEND&query={quote(query)}&search_type=DIRECT&member_gender=ALL&limit={limit}"
-    )
-    data = fetch_json(url, ABLY_HEADERS)
-    if not data:
-        return []
-    results = []
-    for entry in data.get("goods_list") or []:
-        parsed = parse_4910_goods_entry(entry)
-        if parsed:
-            results.append(parsed)
-    return results
+class Client4910:
+    """
+    Playwright 가상 크롬으로 4910 비회원(게스트) 세션을 자동 초기화하고,
+    확보된 쿠키·익명 인증 헤더로 4910 검색 API를 안전하게 호출하는 클라이언트.
+    """
+
+    def __init__(self) -> None:
+        self._pw = None
+        self._browser = None
+        self._context = None
+        self._headers: dict[str, str] = dict(ABLY_BASE_HEADERS)
+        self._initial_goods: list[dict] = []
+        self.ready = False
+
+    def start(self) -> bool:
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            print("[4910-SKIP] playwright 미설치 환경이라 4910 조회를 건너뜁니다.")
+            return False
+
+        try:
+            self._pw = sync_playwright().start()
+            self._browser = self._pw.chromium.launch(headless=True)
+            self._context = self._browser.new_context(
+                user_agent=UNIQLO_HEADERS["User-Agent"],
+                locale="ko-KR",
+                timezone_id="Asia/Seoul",
+                viewport={"width": 1280, "height": 800},
+            )
+            page = self._context.new_page()
+
+            captured_headers: dict[str, str] = {}
+            captured_payloads: list[dict] = []
+
+            def on_request(req) -> None:
+                if "api.a-bly.com/aglo/api/" in req.url:
+                    for k, v in req.headers.items():
+                        kl = k.lower()
+                        if kl.startswith(":") or kl in ("host", "content-length", "connection"):
+                            continue
+                        if kl.startswith("x-") or kl in ("authorization", "accept", "origin", "referer"):
+                            captured_headers[k] = v
+
+            def on_response(resp) -> None:
+                if "api.a-bly.com/aglo/api/search/goods/" in resp.url and resp.status == 200:
+                    try:
+                        captured_payloads.append(resp.json())
+                    except Exception:
+                        pass
+
+            page.on("request", on_request)
+            page.on("response", on_response)
+
+            # 비로그인 상태로 4910 유니클로 검색 페이지 접속 → 비회원 임시 토큰 자동 발급 유도
+            search_url = f"https://www.4910.kr/search?keyword={quote('유니클로')}"
+            page.goto(search_url, wait_until="domcontentloaded", timeout=30000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=12000)
+            except Exception:
+                pass
+            page.wait_for_timeout(2000)
+
+            self._headers.update(captured_headers)
+            for payload in captured_payloads:
+                for entry in payload.get("goods_list") or []:
+                    parsed = parse_4910_goods_entry(entry)
+                    if parsed:
+                        self._initial_goods.append(parsed)
+
+            header_keys = sorted(k for k in self._headers.keys() if k.lower().startswith("x-") or k.lower() == "authorization")
+            print(
+                f"[4910-SESSION] 비회원 세션 초기화 완료 "
+                f"(캡처된 인증 헤더 키={header_keys}, 초기 캡처 상품={len(self._initial_goods)}개)"
+            )
+            page.close()
+            self.ready = True
+            return True
+        except Exception as exc:
+            print(f"[4910-ERR] Playwright 세션 초기화 실패: {exc}")
+            self.close()
+            return False
+
+    def search_goods(self, query: str, limit: int = 12) -> list[dict]:
+        """초기화된 비회원 브라우저 세션으로 4910 상품 검색 API를 호출합니다."""
+        if not self.ready or not self._context:
+            return []
+        url = (
+            "https://api.a-bly.com/aglo/api/search/goods/"
+            f"?sorting_type=RECOMMEND&query={quote(query)}&search_type=DIRECT&member_gender=ALL&limit={limit}"
+        )
+        try:
+            resp = self._context.request.get(url, headers=self._headers, timeout=15000)
+            if resp.status != 200:
+                snippet = resp.text()[:120].replace("\n", " ")
+                print(f"[4910-INFO] HTTP {resp.status} ({query}): {snippet}")
+                return []
+            data = resp.json()
+            results = []
+            for entry in data.get("goods_list") or []:
+                parsed = parse_4910_goods_entry(entry)
+                if parsed:
+                    results.append(parsed)
+            return results
+        except Exception as exc:
+            print(f"[4910-INFO] 검색 건너뜀 ({query}): {exc}")
+            return []
+
+    def get_initial_goods(self) -> list[dict]:
+        return list(self._initial_goods)
+
+    def close(self) -> None:
+        for obj in (self._context, self._browser, self._pw):
+            if obj is not None:
+                try:
+                    obj.close() if hasattr(obj, "close") else obj.stop()
+                except Exception:
+                    pass
+        self._context = None
+        self._browser = None
+        self._pw = None
+        self.ready = False
 
 
 def pick_best_4910_offer(offers: list[dict], target_code: str) -> dict | None:
@@ -374,7 +473,12 @@ def merge_item(
         )
         url_4910 = offer_4910["url4910"]
     else:
-        has_prev_4910 = existing is not None and int(base.get("price4910", 0)) > 0 and base.get("seller", {}).get("name") != "4910 확인 필요"
+        prev_seller = base.get("seller", {}).get("name", "")
+        has_prev_4910 = (
+            existing is not None
+            and int(base.get("price4910", 0)) > 0
+            and prev_seller not in ("", "4910 확인 필요", "4910 미등록")
+        )
         price_4910 = int(base["price4910"]) if has_prev_4910 else new_price
         ship_4910 = int(base.get("ship4910", 0)) if has_prev_4910 else 0
         seller = base.get("seller") if has_prev_4910 else {
@@ -408,7 +512,7 @@ def merge_item(
 
 def main() -> None:
     now_kst = datetime.now(KST).strftime("%Y-%m-%d %H:%M")
-    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.1.1) ===")
+    print(f"=== U·49 가격 갱신 시작 ({now_kst} KST, v1.2.0) ===")
 
     # 1) 기존 prices.json 로드
     existing_by_code: dict[str, dict] = {}
@@ -431,75 +535,82 @@ def main() -> None:
             if str(c).strip().isdigit() and len(str(c).strip()) == 6
         ]
 
-    # 3) 유니클로 공홈 MEN 기간한정 / 가격인하 목록을 먼저 수집 (태그 정확도 100% 확보)
-    limited_list = fetch_uniqlo_by_flag("limitedOffer", limit=36)
+    # 3) 유니클로 공홈 MEN 기간한정 / 가격인하 목록 수집 (limit=80으로 태그 정확도 확보)
+    limited_list = fetch_uniqlo_by_flag("limitedOffer", limit=80)
     limited_codes = {it["code"] for it in limited_list}
     print(f"[AUTO-기간한정] 유니클로 MEN/공용 {len(limited_list)}개 수집")
-    time.sleep(random.uniform(1.2, 2.0))
+    time.sleep(random.uniform(1.0, 1.8))
 
-    discount_list = fetch_uniqlo_by_flag("discount", limit=36)
+    discount_list = fetch_uniqlo_by_flag("discount", limit=80)
     discount_codes = {it["code"] for it in discount_list}
     print(f"[AUTO-가격인하] 유니클로 MEN/공용 {len(discount_list)}개 수집")
-    time.sleep(random.uniform(1.2, 2.0))
+    time.sleep(random.uniform(1.0, 1.8))
 
-    # 4) 4910 유니클로 인기 목록 1차 인덱싱 (실제 4910 등록 품번 확보)
+    # 4) 4910 비회원 세션 초기화 + 유니클로 인기 상품 1차 인덱싱
+    client_4910 = Client4910()
     catalog_4910: dict[str, list[dict]] = {}
-    popular_4910 = fetch_4910_search("유니클로", limit=24)
-    print(f"[4910-인기] 남성/공용 유니클로 {len(popular_4910)}개 수집")
-    for offer in popular_4910:
-        for c in offer["codes"]:
-            catalog_4910.setdefault(c, []).append(offer)
+    try:
+        if client_4910.start():
+            popular_4910 = client_4910.search_goods("유니클로", limit=24)
+            if not popular_4910:
+                popular_4910 = client_4910.get_initial_goods()
+            print(f"[4910-인기] 남성/공용 유니클로 {len(popular_4910)}개 수집")
+            for offer in popular_4910:
+                for c in offer["codes"]:
+                    catalog_4910.setdefault(c, []).append(offer)
 
-    # 5) 유니클로 수집 대상 통합 (즐겨찾기 + 기간한정 상위 10 + 가격인하 상위 10 + 4910 인기 교차 6)
-    uq_map: dict[str, tuple[dict, bool]] = {}
+        # 5) 유니클로 수집 대상 통합 (즐겨찾기 + 기간한정 상위 10 + 가격인하 상위 10 + 4910 인기 교차 8)
+        uq_map: dict[str, tuple[dict, bool]] = {}
 
-    for code in watch_codes:
-        time.sleep(random.uniform(0.8, 1.5))
-        fresh = fetch_uniqlo_by_code(code, limited_codes, discount_codes)
-        if fresh:
-            uq_map[code] = (fresh, True)
-            print(f"[WATCH-OK] {fresh['name']} ({code}) -> {fresh['uniqloPrice']:,}원 ({fresh['priceTag']})")
+        for code in watch_codes:
+            time.sleep(random.uniform(0.7, 1.3))
+            fresh = fetch_uniqlo_by_code(code, limited_codes, discount_codes)
+            if fresh:
+                uq_map[code] = (fresh, True)
+                print(f"[WATCH-OK] {fresh['name']} ({code}) -> {fresh['uniqloPrice']:,}원 ({fresh['priceTag']})")
 
-    for fresh in limited_list[:10]:
-        uq_map.setdefault(fresh["code"], (fresh, False))
+        for fresh in limited_list[:10]:
+            uq_map.setdefault(fresh["code"], (fresh, False))
 
-    for fresh in discount_list[:10]:
-        uq_map.setdefault(fresh["code"], (fresh, False))
+        for fresh in discount_list[:10]:
+            uq_map.setdefault(fresh["code"], (fresh, False))
 
-    # 4910 인기 상품 중 유니클로 공홈에서도 판매 중인 품목 최대 6개 교차 추가
-    cross_added = 0
-    for c in list(catalog_4910.keys()):
-        if cross_added >= 6:
-            break
-        if c in uq_map:
-            continue
-        time.sleep(random.uniform(0.8, 1.5))
-        fresh = fetch_uniqlo_by_code(c, limited_codes, discount_codes)
-        if fresh:
-            uq_map[c] = (fresh, False)
-            cross_added += 1
+        # 4910 인기 상품 중 유니클로 공홈에서도 판매 중인 품목 최대 8개 교차 추가
+        cross_added = 0
+        for c in list(catalog_4910.keys()):
+            if cross_added >= 8:
+                break
+            if c in uq_map:
+                continue
+            time.sleep(random.uniform(0.7, 1.3))
+            fresh = fetch_uniqlo_by_code(c, limited_codes, discount_codes)
+            if fresh:
+                uq_map[c] = (fresh, False)
+                cross_added += 1
 
-    # 6) 각 유니클로 상품에 대해 4910 동일 품번 최저가 매칭
-    final_items: list[dict] = []
-    matched_4910 = 0
+        # 6) 각 유니클로 상품에 대해 4910 동일 품번 최저가 매칭
+        final_items: list[dict] = []
+        matched_4910 = 0
 
-    for code, (fresh_uq, is_fav) in uq_map.items():
-        offers = catalog_4910.get(code)
-        if not offers:
-            time.sleep(random.uniform(0.6, 1.2))
-            offers = fetch_4910_search(code, limit=6)
-        best_offer = pick_best_4910_offer(offers, code) if offers else None
-        if best_offer:
-            matched_4910 += 1
-            diff = fresh_uq["uniqloPrice"] - best_offer["price4910"]
-            print(
-                f"[4910-MATCH] {fresh_uq['name']} ({code}) | "
-                f"공홈 {fresh_uq['uniqloPrice']:,}원({fresh_uq['priceTag']}) vs "
-                f"4910 {best_offer['price4910']:,}원({best_offer['sellerName']}) | 차이 {diff:+,}원"
-            )
-        final_items.append(merge_item(existing_by_code.get(code), fresh_uq, best_offer, is_favorite=is_fav))
+        for code, (fresh_uq, is_fav) in uq_map.items():
+            offers = catalog_4910.get(code)
+            if not offers and client_4910.ready:
+                time.sleep(random.uniform(0.5, 1.0))
+                offers = client_4910.search_goods(code, limit=6)
+            best_offer = pick_best_4910_offer(offers, code) if offers else None
+            if best_offer:
+                matched_4910 += 1
+                diff = fresh_uq["uniqloPrice"] - best_offer["price4910"]
+                print(
+                    f"[4910-MATCH] {fresh_uq['name']} ({code}) | "
+                    f"공홈 {fresh_uq['uniqloPrice']:,}원({fresh_uq['priceTag']}) vs "
+                    f"4910 {best_offer['price4910']:,}원({best_offer['sellerName']}) | 차이 {diff:+,}원"
+                )
+            final_items.append(merge_item(existing_by_code.get(code), fresh_uq, best_offer, is_favorite=is_fav))
+    finally:
+        client_4910.close()
 
-    # 7) 4910 매칭 완료 상품을 위쪽으로 정렬해 앱에서 바로 비교 가능하게 배치
+    # 7) 4910 실매칭 완료 상품을 상단에 배치
     final_items.sort(
         key=lambda x: (
             0 if x.get("url4910") else 1,
@@ -510,7 +621,7 @@ def main() -> None:
 
     if final_items:
         store = {
-            "version": "1.1.0",
+            "version": "1.2.0",
             "updatedAt": now_kst,
             "items": final_items,
         }
