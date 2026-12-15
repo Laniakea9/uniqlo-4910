@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="U·49" />
-  <title>U·49 v1.3.0 — 유니클로 공홈 vs 4910 직구 비교</title>
+  <title>U·49 v1.4.0 — 유니클로 공홈 vs 4910 직구 비교</title>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -428,6 +428,16 @@
     .u49-hist-table th:first-child, .u49-hist-table td:first-child { text-align: left; }
     .u49-hist-table td { padding: 6px 8px; border-bottom: 1px solid #efece6; text-align: right; color: #1c1917; }
     .u49-wl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f5f3ef; border: 1px solid #e4dfd5; font-size: 12px; }
+    .u49-partial-pill { display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid rgba(146, 64, 14, 0.25); padding: 1px 7px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .u49-partial-pill.hidden { display: none; }
+    .u49-opt-badge { display: inline-flex; align-items: center; border-radius: 5px; background: rgba(185, 28, 28, 0.1); color: #b91c1c; padding: 1px 5px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .u49-ref-badge { display: inline-flex; align-items: center; border-radius: 5px; background: #efece6; color: #57534e; border: 1px solid #d6d0c4; padding: 1px 5px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .u49-stale-badge { display: inline-flex; align-items: center; border-radius: 5px; background: #fef3c7; color: #92400e; border: 1px solid rgba(146, 64, 14, 0.28); padding: 1px 5px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .u49-sibling-wrap { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .u49-sibling-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 9px; border: 1px solid #d6d0c4; background: #fffdf9; padding: 4px 9px; font-size: 11px; font-weight: 700; color: #1c1917; transition: all 0.15s ease; }
+    .u49-sibling-chip:hover { border-color: #1c1917; background: #f5f3ef; }
+    .u49-compare-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-radius: 14px; border: 1px solid rgba(15, 118, 110, 0.3); background: rgba(15, 118, 110, 0.08); padding: 10px 14px; font-size: 12px; color: #1c1917; }
+    .u49-compare-banner.hidden { display: none; }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased sm:pb-12">
@@ -441,11 +451,12 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="truncate text-sm font-extrabold tracking-tight text-[#1c1917] sm:text-base">UNIQLO × 4910</h1>
-            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.3.0</span>
+            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.4.0</span>
           </div>
-          <div class="mt-0.5 flex items-center gap-1.5">
+          <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
             <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">갱신 · 2026-12-14 10:05</p>
             <span id="lastUpdatedAgo" class="u49-ago-pill">방금 갱신</span>
+            <span id="partialSyncBadge" class="u49-partial-pill hidden">부분 갱신 · 이전 가격 유지</span>
           </div>
         </div>
       </div>
@@ -542,7 +553,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5" id="sectionTabs">
             <button type="button" data-section="all" class="section-tab rounded-full bg-[#1c1917] px-3.5 py-1.5 text-xs font-bold text-[#fffdf9] transition">전체</button>
-            <button type="button" data-section="favorite" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">★ 즐겨찾기</button>
+            <button type="button" data-section="favorite" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">★ 관심 상품</button>
             <button type="button" data-section="기간한정" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">기간한정</button>
             <button type="button" data-section="가격인하" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">가격인하</button>
             </div>
@@ -552,7 +563,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" id="openSizeSheetBtn" class="inline-flex items-center gap-1.5 rounded-full border border-[#d6d0c4] bg-[#fffdf9] px-3 py-1.5 text-xs font-semibold text-[#1c1917] transition hover:border-[#1c1917]">
               <i data-lucide="ruler" class="h-3.5 w-3.5 text-[#0f766e]"></i>
-              <span id="sizePillLabel">사이즈: XL~4XL · 95~105</span>
+              <span id="sizePillLabel">전체 사이즈</span>
             </button>
             <button type="button" id="openSimSheetBtn" class="inline-flex items-center gap-1.5 rounded-full border border-[#d6d0c4] bg-[#fffdf9] px-3 py-1.5 text-xs font-semibold text-[#1c1917] transition hover:border-[#1c1917]">
               <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
@@ -597,7 +608,7 @@
               <option value="customs">관세($150↑)</option>
             </select>
             <select id="sortSelect" class="rounded-xl border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-xs font-medium text-[#57534e] focus:border-[#1c1917] focus:outline-none">
-              <option value="diffDesc">절약액 순</option>
+              <option value="diffDesc">절약액 순 (예상 포함)</option>
               <option value="pctDesc">절약률 순</option>
               <option value="fastShip">배송 빠른 순</option>
               <option value="uniqloAsc">공홈 낮은 순</option>
@@ -613,12 +624,21 @@
         </div>
       </div>
 
+      <!-- 옵션할인 임시 비교 배너 (필터 임시 우회) -->
+      <div id="optionCompareBanner" class="u49-compare-banner hidden">
+        <div class="flex min-w-0 items-center gap-2">
+          <span class="rounded-md bg-[#0f766e] px-2 py-0.5 text-[10px] font-extrabold text-[#fffdf9]">옵션 비교</span>
+          <span id="optionCompareText" class="truncate font-bold">같은 품번의 옵션 가격을 나란히 비교 중입니다.</span>
+        </div>
+        <button type="button" id="exitOptionCompareBtn" class="shrink-0 rounded-lg bg-[#1c1917] px-3 py-1.5 text-xs font-bold text-[#fffdf9] transition hover:bg-[#292524]">← 목록으로</button>
+      </div>
+
       <!-- 상품 비교 카드 그리드 (바로 눈에 들어오는 메인 영역) -->
       <div id="productList" class="grid grid-cols-1 gap-4 lg:grid-cols-2"></div>
 
       <!-- 빈 상태 -->
       <div id="emptyState" class="hidden rounded-2xl border border-dashed border-[#d6d0c4] bg-[#fffdf9] p-10 text-center">
-        <p class="text-sm font-bold text-[#1c1917]">조건에 맞는 MEN 상품이 없습니다.</p>
+        <p class="text-sm font-bold text-[#1c1917]">조건에 맞는 상품이 없습니다.</p>
         <p class="mt-1 text-xs text-[#8c857b]">사이즈 필터나 숨긴 판매자 설정을 확인해 보세요.</p>
       </div>
 
@@ -721,8 +741,8 @@
 
           <div class="flex justify-end pt-2">
             <button type="button" id="addCalcToListBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c1917] px-4 py-2.5 text-sm font-bold text-[#fffdf9] transition hover:bg-[#292524]">
-              <i data-lucide="list-plus" class="h-4 w-4"></i>
-              <span>비교 리스트에 추가</span>
+              <i data-lucide="star" class="h-4 w-4"></i>
+              <span>★ 관심 품번에 등록</span>
             </button>
           </div>
         </div>
@@ -809,8 +829,8 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-semibold text-[#8c857b]">빠른 선택</span>
           <div class="flex items-center gap-1.5">
-            <button type="button" id="sizePresetDefaultBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">내 기본 (XL~4XL · 34~38 · 95~105)</button>
             <button type="button" id="sizePresetAllBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">전체 선택</button>
+            <button type="button" id="sizePresetClearBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#b91c1c] hover:text-[#b91c1c]">선택 해제</button>
           </div>
         </div>
 
@@ -886,7 +906,7 @@
       </button>
       <button type="button" id="mNavFav" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#8c857b]">
         <i data-lucide="star" class="h-5 w-5"></i>
-        <span>즐겨찾기</span>
+        <span>관심 상품</span>
       </button>
       <button type="button" id="mNavCalc" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#8c857b]">
         <i data-lucide="calculator" class="h-5 w-5"></i>
@@ -1093,9 +1113,12 @@
   <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#1c1917] px-4 py-2.5 text-xs font-semibold text-[#fffdf9] opacity-0 shadow-lg transition-opacity duration-200 sm:bottom-6"></div>
 
   <script>
-    const STORAGE_KEY = 'uniqlo_4910_v130';
+    const STORAGE_KEY = 'uniqlo_4910_v140';
     const HIDDEN_SELLERS_KEY = 'uniqlo_4910_hidden_sellers_v040';
-    const WATCHLIST_KEY = 'uniqlo_4910_watchlist_v130';
+    const WATCHLIST_KEY = 'uniqlo_4910_watchlist_v140';
+    const WATCHLIST_OPS_KEY = 'uniqlo_4910_watchlist_ops_v140';
+    const LEGACY_WATCHLIST_KEY = 'uniqlo_4910_watchlist_v130';
+    const SIZE_PREFS_KEY = 'uniqlo_4910_size_prefs_v140';
     const GH_TOKEN_KEY = 'uniqlo_4910_gh_token_v130';
     const GH_REPO = 'Laniakea9/uniqlo-4910';
 
@@ -1330,17 +1353,22 @@
       }
     ];
 
+    const initialSizePrefs = loadSizePrefs();
     let state = {
       items: loadItems(),
       hiddenSellers: loadHiddenSellers(),
       watchlist: loadWatchlist(),
+      watchlistOps: loadWatchlistOps(),
       activeTab: 'compare',
       gender: 'all',
       section: 'all',
       quickFilter: 'none',
-      onlyMySize: false,
-      myTopSizes: ['XL', 'XXL', '3XL', '4XL'],
-      myBottomSizes: ['XL', 'XXL', '3XL', '4XL', '34', '36', '38', '95', '100', '105'],
+      onlyMySize: initialSizePrefs.onlyMySize,
+      myTopSizes: initialSizePrefs.myTopSizes,
+      myBottomSizes: initialSizePrefs.myBottomSizes,
+      optionCompare: null,
+      partialSync: false,
+      partialSyncReason: '',
       chartMode: 'bar',
       chartSelectedCode: null,
       selectedColorByItem: {},
@@ -1371,21 +1399,220 @@
       };
     }
 
+    function parseWatchlistPayload(data) {
+      const normalizeArr = (arr) => {
+        const seen = new Set();
+        const out = [];
+        for (const entry of arr) {
+          let rawCode = '';
+          let memo = '';
+          if (typeof entry === 'string' || typeof entry === 'number') {
+            rawCode = String(entry);
+          } else if (entry && typeof entry === 'object') {
+            rawCode = String(entry.code || '');
+            memo = String(entry.memo || '');
+          }
+          const code = extractProductCode(rawCode).code;
+          if (/^\d{6}$/.test(code) && !seen.has(code)) {
+            seen.add(code);
+            out.push({ code, memo });
+          }
+        }
+        return out;
+      };
+
+      if (Array.isArray(data)) {
+        return { recognized: true, items: normalizeArr(data) };
+      }
+      if (data && typeof data === 'object') {
+        if (Array.isArray(data.items)) {
+          return { recognized: true, items: normalizeArr(data.items) };
+        }
+        if (Array.isArray(data.codes)) {
+          return { recognized: true, items: normalizeArr(data.codes) };
+        }
+        if (Array.isArray(data.product_codes)) {
+          return { recognized: true, items: normalizeArr(data.product_codes) };
+        }
+      }
+      return { recognized: false, items: [] };
+    }
+
+    function mergeWatchlistWithOps(remoteItems, ops) {
+      const safeOps = ops && typeof ops === 'object' ? ops : { added: {}, removed: {} };
+      const added = safeOps.added && typeof safeOps.added === 'object' ? safeOps.added : {};
+      const removed = safeOps.removed && typeof safeOps.removed === 'object' ? safeOps.removed : {};
+      const byCode = new Map();
+
+      (Array.isArray(remoteItems) ? remoteItems : []).forEach(entry => {
+        const code = extractProductCode(entry && entry.code ? entry.code : '').code;
+        if (!/^\d{6}$/.test(code) || removed[code]) return;
+        if (!byCode.has(code)) byCode.set(code, { code, memo: String((entry && entry.memo) || '') });
+      });
+
+      const prepended = [];
+      Object.keys(added).forEach(code => {
+        if (!/^\d{6}$/.test(code) || removed[code]) return;
+        const localEntry = added[code];
+        const memo = String((localEntry && localEntry.memo) || '');
+        if (byCode.has(code)) {
+          if (memo && !byCode.get(code).memo) byCode.get(code).memo = memo;
+        } else {
+          prepended.push({ code, memo });
+        }
+      });
+
+      return [...prepended, ...Array.from(byCode.values())];
+    }
+
+    function loadWatchlistOps() {
+      try {
+        const raw = localStorage.getItem(WATCHLIST_OPS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            return {
+              added: parsed.added && typeof parsed.added === 'object' ? parsed.added : {},
+              removed: parsed.removed && typeof parsed.removed === 'object' ? parsed.removed : {}
+            };
+          }
+        }
+      } catch (e) {}
+      return { added: {}, removed: {} };
+    }
+
+    function saveWatchlistOps() {
+      try {
+        localStorage.setItem(WATCHLIST_OPS_KEY, JSON.stringify(state.watchlistOps));
+      } catch (e) {}
+    }
+
+    function clearWatchlistOps() {
+      state.watchlistOps = { added: {}, removed: {} };
+      saveWatchlistOps();
+    }
+
+    function loadSizePrefs() {
+      try {
+        const raw = localStorage.getItem(SIZE_PREFS_KEY);
+        if (raw !== null) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.myTopSizes) && Array.isArray(parsed.myBottomSizes)) {
+            return {
+              myTopSizes: parsed.myTopSizes.filter(s => ALL_TOP_SIZES.includes(s)),
+              myBottomSizes: parsed.myBottomSizes.filter(s => ALL_BOTTOM_SIZES.includes(s)),
+              onlyMySize: Boolean(parsed.onlyMySize)
+            };
+          }
+        }
+      } catch (e) {}
+      return {
+        myTopSizes: [...ALL_TOP_SIZES],
+        myBottomSizes: [...ALL_BOTTOM_SIZES],
+        onlyMySize: false
+      };
+    }
+
+    function saveSizePrefs() {
+      try {
+        localStorage.setItem(SIZE_PREFS_KEY, JSON.stringify({
+          myTopSizes: state.myTopSizes,
+          myBottomSizes: state.myBottomSizes,
+          onlyMySize: state.onlyMySize
+        }));
+      } catch (e) {}
+    }
+
     function loadWatchlist() {
       try {
         const raw = localStorage.getItem(WATCHLIST_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) return parsed;
+        if (raw !== null) {
+          const parsed = parseWatchlistPayload(JSON.parse(raw));
+          if (parsed.recognized) return parsed.items;
+        }
+        const legacyRaw = localStorage.getItem(LEGACY_WATCHLIST_KEY);
+        if (legacyRaw !== null) {
+          const parsed = parseWatchlistPayload(JSON.parse(legacyRaw));
+          if (parsed.recognized) return parsed.items;
         }
       } catch (e) {}
-      return [{ code: '470091', memo: '심리스 다운 파카' }];
+      return [];
     }
 
     function saveWatchlist() {
       try {
         localStorage.setItem(WATCHLIST_KEY, JSON.stringify(state.watchlist));
       } catch (e) {}
+    }
+
+    function isCodeInWatchlist(code) {
+      const c = extractProductCode(code || '').code;
+      return /^\d{6}$/.test(c) && state.watchlist.some(w => w.code === c);
+    }
+
+    function applyWatchlistToItems() {
+      const codeSet = new Set(state.watchlist.map(w => w.code));
+      state.items = state.items.map(item => {
+        const c = extractProductCode(item.code || '').code;
+        if (/^\d{6}$/.test(c)) {
+          return { ...item, favorite: codeSet.has(c) };
+        }
+        return item;
+      });
+    }
+
+    function registerWatchlistCode(rawCode, memo = '', opts = {}) {
+      const parsed = extractProductCode(rawCode);
+      if (!/^\d{6}$/.test(parsed.code)) {
+        showToast('6자리 숫자 품번을 입력해 주세요.');
+        return { ok: false, reason: 'invalid' };
+      }
+      if (state.watchlist.some(w => w.code === parsed.code)) {
+        showToast(`#${parsed.code} 품번은 이미 관심 상품에 등록되어 있습니다.`);
+        return { ok: false, reason: 'duplicate', code: parsed.code };
+      }
+      const cleanMemo = String(memo || '').trim();
+      state.watchlist.unshift({ code: parsed.code, memo: cleanMemo });
+      state.watchlistOps.added[parsed.code] = { code: parsed.code, memo: cleanMemo };
+      delete state.watchlistOps.removed[parsed.code];
+      saveWatchlist();
+      saveWatchlistOps();
+      applyWatchlistToItems();
+      saveItems();
+      renderWatchlistModal();
+      renderCompareView();
+
+      const hasToken = Boolean(loadGhToken());
+      if (hasToken && !opts.skipRemoteSync) {
+        showToast(`#${parsed.code} 관심 상품 등록됨 · GitHub 동기화 중...`);
+        syncWatchlistToGithub({ silentFeedback: true });
+      } else {
+        showToast(`#${parsed.code} 이 기기에 저장됨 (관심 품번에서 GitHub 저장 시 다음 수집 반영)`);
+      }
+      return { ok: true, code: parsed.code };
+    }
+
+    function removeWatchlistCode(rawCode, opts = {}) {
+      const code = extractProductCode(rawCode).code;
+      if (!/^\d{6}$/.test(code)) return false;
+      state.watchlist = state.watchlist.filter(w => w.code !== code);
+      delete state.watchlistOps.added[code];
+      state.watchlistOps.removed[code] = true;
+      saveWatchlist();
+      saveWatchlistOps();
+      applyWatchlistToItems();
+      saveItems();
+      renderWatchlistModal();
+      renderCompareView();
+
+      const hasToken = Boolean(loadGhToken());
+      if (hasToken && !opts.skipRemoteSync) {
+        showToast(`#${code} 관심 상품 해제됨 · GitHub 동기화 중...`);
+        syncWatchlistToGithub({ silentFeedback: true });
+      } else {
+        showToast(`#${code} 이 기기에서 해제됨 (GitHub 저장 시 다음 수집에 반영)`);
+      }
+      return true;
     }
 
     function loadGhToken() {
@@ -1422,6 +1649,15 @@
         const rel = formatRelativeUpdated(state.lastUpdated);
         agoEl.textContent = rel.text;
         agoEl.className = `u49-ago-pill${rel.stale ? ' is-stale' : ''}`;
+      }
+      const partialEl = document.getElementById('partialSyncBadge');
+      if (partialEl) {
+        if (state.partialSync) {
+          partialEl.classList.remove('hidden');
+          partialEl.title = state.partialSyncReason || '4910 일시 장애로 이전 가격을 유지 중입니다.';
+        } else {
+          partialEl.classList.add('hidden');
+        }
       }
     }
 
@@ -1500,6 +1736,14 @@
       const targetSizes = getMySizesForItem(item);
       const uStock = item.uniqloStock || {};
       const actualKeys = sortSizeKeys(Object.keys(uStock));
+      if (targetSizes.length === 0) {
+        return {
+          displaySizes: actualKeys,
+          actualKeys,
+          availableUniqlo: actualKeys.filter(sz => uStock[sz] === true),
+          hasAnyMySize: false
+        };
+      }
       const matchedTarget = actualKeys.filter(sz => targetSizes.includes(sz));
       const displaySizes = matchedTarget.length > 0 ? matchedTarget : actualKeys;
       const availableUniqlo = displaySizes.filter(sz => uStock[sz] === true);
@@ -1697,9 +1941,15 @@
         if (sel.length === 1) return sel[0];
         return `${sel[0]} 외 ${sel.length - 1}`;
       };
-      const topText = fmtSizeSummary(state.myTopSizes, ALL_TOP_SIZES);
-      const botText = fmtSizeSummary(state.myBottomSizes, ALL_BOTTOM_SIZES);
-      document.getElementById('sizePillLabel').textContent = `${state.onlyMySize ? '재고만 · ' : ''}${topText} / ${botText}`;
+      const isAllTop = state.myTopSizes.length === ALL_TOP_SIZES.length;
+      const isAllBot = state.myBottomSizes.length === ALL_BOTTOM_SIZES.length;
+      const isNone = state.myTopSizes.length === 0 && state.myBottomSizes.length === 0;
+      const prefix = state.onlyMySize ? '재고만 · ' : '';
+      let summaryText;
+      if (isAllTop && isAllBot) summaryText = '전체 사이즈';
+      else if (isNone) summaryText = '사이즈 미선택';
+      else summaryText = `${fmtSizeSummary(state.myTopSizes, ALL_TOP_SIZES)} / ${fmtSizeSummary(state.myBottomSizes, ALL_BOTTOM_SIZES)}`;
+      document.getElementById('sizePillLabel').textContent = `${prefix}${summaryText}`;
     }
 
     function resolveEffectiveItem(item) {
@@ -1763,8 +2013,29 @@
     }
 
     function getEnrichedItems() {
+      const codeGroups = new Map();
+      state.items.forEach(it => {
+        const c = extractProductCode(it.code || '').code;
+        if (/^\d{6}$/.test(c)) {
+          if (!codeGroups.has(c)) codeGroups.set(c, []);
+          codeGroups.get(c).push(it);
+        }
+      });
+
       return state.items.map(rawItem => {
         const { effItem, visibleOffers, allSellersHidden, variants, activeColorIdx, activeColor } = resolveEffectiveItem(rawItem);
+        const c = extractProductCode(effItem.code || '').code;
+        const groupPeers = /^\d{6}$/.test(c) ? (codeGroups.get(c) || []) : [];
+        const siblings = groupPeers.filter(p => p.id !== effItem.id);
+        const isMultiOptionCode = groupPeers.length >= 2;
+        const isStale4910 = Boolean(effItem.price4910Stale);
+        const isOptionShared = Boolean(isMultiOptionCode || effItem.price4910Reference);
+        const metrics = calculateMetrics(effItem, {
+          couponPct: state.couponPct,
+          points4910: state.points4910,
+          exchangeRate: state.exchangeRate
+        });
+        const isConfirmed4910 = Boolean(metrics.has4910 && !isStale4910 && !isOptionShared);
         return {
           item: effItem,
           visibleOffers,
@@ -1772,22 +2043,91 @@
           variants,
           activeColorIdx,
           activeColor,
-          metrics: calculateMetrics(effItem, {
-            couponPct: state.couponPct,
-            points4910: state.points4910,
-            exchangeRate: state.exchangeRate
-          }),
+          siblings,
+          isMultiOptionCode,
+          isStale4910,
+          isOptionShared,
+          isConfirmed4910,
+          metrics,
           stock: analyzeStock(effItem),
           trend: analyzePriceTrend(effItem)
         };
       });
     }
 
+    function enterOptionCompare(code, focusId) {
+      if (!code) return;
+      if (!state.optionCompare) {
+        state.optionCompare = {
+          code,
+          focusId: focusId || null,
+          saved: {
+            search: state.search,
+            gender: state.gender,
+            section: state.section,
+            quickFilter: state.quickFilter,
+            category: state.category,
+            winner: state.winner,
+            onlyMySize: state.onlyMySize,
+            sort: state.sort,
+            scrollY: typeof window !== 'undefined' ? (window.scrollY || 0) : 0
+          }
+        };
+      } else {
+        state.optionCompare.code = code;
+        state.optionCompare.focusId = focusId || null;
+      }
+      renderCompareView();
+      if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+        const banner = document.getElementById('optionCompareBanner');
+        if (banner && banner.scrollIntoView) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function exitOptionCompare() {
+      if (!state.optionCompare) return;
+      const saved = state.optionCompare.saved || {};
+      state.optionCompare = null;
+      state.search = saved.search || '';
+      state.gender = saved.gender || 'all';
+      state.section = saved.section || 'all';
+      state.quickFilter = saved.quickFilter || 'none';
+      state.category = saved.category || 'all';
+      state.winner = saved.winner || 'all';
+      state.onlyMySize = Boolean(saved.onlyMySize);
+      state.sort = saved.sort || 'diffDesc';
+
+      const searchEl = document.getElementById('searchInput');
+      const catEl = document.getElementById('categoryFilter');
+      const winEl = document.getElementById('winnerFilter');
+      const sortEl = document.getElementById('sortSelect');
+      const onlyMyEl = document.getElementById('onlyMySizeToggle');
+      if (searchEl) searchEl.value = state.search;
+      if (catEl) catEl.value = state.category;
+      if (winEl) winEl.value = state.winner;
+      if (sortEl) sortEl.value = state.sort;
+      if (onlyMyEl) onlyMyEl.checked = state.onlyMySize;
+
+      renderSizeChips();
+      renderCompareView();
+      updateMobileNavState();
+      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+        window.scrollTo(0, Number(saved.scrollY) || 0);
+      }
+    }
+
     function getFilteredAndSorted() {
       const q = state.search.trim().toLowerCase();
       const all = getEnrichedItems();
 
-      const filtered = all.filter(({ item, visibleOffers, allSellersHidden, metrics, stock, trend }) => {
+      if (state.optionCompare && state.optionCompare.code) {
+        const targetCode = String(state.optionCompare.code);
+        const compareList = all.filter(x => String(x.item.code || '') === targetCode);
+        compareList.sort((a, b) => (a.metrics.uniqloTotal - b.metrics.uniqloTotal) || String(a.item.priceGroup || '').localeCompare(String(b.item.priceGroup || '')));
+        return compareList;
+      }
+
+      const filtered = all.filter(({ item, visibleOffers, allSellersHidden, isStale4910, metrics, stock, trend }) => {
         if (allSellersHidden) return false;
         const sellerNames = visibleOffers.map(o => o.sellerName).join(' ');
 
@@ -1798,18 +2138,18 @@
 
         if (state.onlyMySize && !stock.hasAnyMySize) return false;
 
-        if (state.quickFilter === 'save10k' && !(stock.hasAnyMySize && metrics.has4910 && metrics.diff >= 10000)) return false;
+        if (state.quickFilter === 'save10k' && !(stock.hasAnyMySize && metrics.has4910 && !isStale4910 && metrics.diff >= 10000)) return false;
         if (state.quickFilter === 'matched4910' && !metrics.has4910) return false;
         if (state.quickFilter === 'priceDrop' && !trend.isDropped) return false;
-        if (state.quickFilter === 'uniqloWin' && metrics.winner !== 'uniqlo') return false;
+        if (state.quickFilter === 'uniqloWin' && !(metrics.winner === 'uniqlo' && !isStale4910)) return false;
 
         if (q) {
           const hay = `${item.name} ${item.code} ${item.category} ${sellerNames} ${item.note || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         if (state.category !== 'all' && item.category !== state.category) return false;
-        if (state.winner === '4910' && metrics.winner !== '4910') return false;
-        if (state.winner === 'uniqlo' && metrics.winner !== 'uniqlo') return false;
+        if (state.winner === '4910' && !(metrics.winner === '4910' && !isStale4910)) return false;
+        if (state.winner === 'uniqlo' && !(metrics.winner === 'uniqlo' && !isStale4910)) return false;
         if (state.winner === 'customs' && !metrics.isTaxed) return false;
         return true;
       });
@@ -1818,11 +2158,15 @@
         if (state.section === 'all' && a.item.favorite !== b.item.favorite) {
           return a.item.favorite ? -1 : 1;
         }
+        const aLive = a.metrics.has4910 && !a.isStale4910;
+        const bLive = b.metrics.has4910 && !b.isStale4910;
         if (state.sort === 'diffDesc') {
+          if (aLive !== bLive) return aLive ? -1 : 1;
           if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
           return (b.metrics.diff ?? -1e12) - (a.metrics.diff ?? -1e12);
         }
         if (state.sort === 'pctDesc') {
+          if (aLive !== bLive) return aLive ? -1 : 1;
           if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
           return (b.metrics.pct ?? -1e12) - (a.metrics.pct ?? -1e12);
         }
@@ -1831,6 +2175,7 @@
         }
         if (state.sort === 'uniqloAsc') return a.metrics.uniqloTotal - b.metrics.uniqloTotal;
         if (state.sort === 'p4910Asc') {
+          if (aLive !== bLive) return aLive ? -1 : 1;
           if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
           return (a.metrics.total4910 ?? 1e12) - (b.metrics.total4910 ?? 1e12);
         }
@@ -1841,10 +2186,15 @@
     }
 
     function renderTodayPick(allEnriched) {
-      const genderScoped = allEnriched.filter(x => matchesGenderFilter(x.item, state.gender) && !x.allSellersHidden && x.metrics.has4910);
+      const genderScoped = allEnriched.filter(x => matchesGenderFilter(x.item, state.gender) && !x.allSellersHidden && x.isConfirmed4910);
       const visible = genderScoped.filter(x => x.stock.hasAnyMySize);
-      const pool = visible.length > 0 ? visible : (genderScoped.length > 0 ? genderScoped : allEnriched.filter(x => x.metrics.has4910));
-      if (pool.length === 0) return;
+      const pool = visible.length > 0 ? visible : (genderScoped.length > 0 ? genderScoped : allEnriched.filter(x => !x.allSellersHidden && x.isConfirmed4910));
+      if (pool.length === 0) {
+        document.getElementById('todayPickTitle').textContent = '확정 비교 가능한 오늘의 추천 상품이 없습니다';
+        document.getElementById('todayPickBadge').textContent = state.partialSync ? '부분 갱신 · 이전 가격 제외' : '대기 중';
+        document.getElementById('todayPickSub').textContent = '옵션할인 참고가와 이전 가격은 확정 추천에서 제외됩니다.';
+        return;
+      }
 
       const sorted = [...pool].sort((a, b) => (b.metrics.diff ?? -1e12) - (a.metrics.diff ?? -1e12));
       const best = sorted[0];
@@ -1898,11 +2248,23 @@
         }
       }
 
+      const compareBanner = document.getElementById('optionCompareBanner');
+      if (compareBanner) {
+        if (state.optionCompare && state.optionCompare.code) {
+          compareBanner.classList.remove('hidden');
+          const txtEl = document.getElementById('optionCompareText');
+          if (txtEl) txtEl.textContent = `품번 #${state.optionCompare.code} 옵션 비교 중 (${list.length}개 옵션 · 필터 임시 해제)`;
+        } else {
+          compareBanner.classList.add('hidden');
+        }
+      }
+
       const matchedList = list.filter(x => x.metrics.has4910);
-      const win4910Count = matchedList.filter(x => x.metrics.winner === '4910').length;
-      const winUniqloCount = matchedList.filter(x => x.metrics.winner === 'uniqlo').length;
+      const confirmedList = list.filter(x => x.isConfirmed4910);
+      const win4910Count = confirmedList.filter(x => x.metrics.winner === '4910').length;
+      const winUniqloCount = confirmedList.filter(x => x.metrics.winner === 'uniqlo').length;
       let maxSave = 0, maxSaveName = '-';
-      matchedList.forEach(({ item, metrics }) => {
+      confirmedList.forEach(({ item, metrics }) => {
         if (metrics.diff > maxSave) {
           maxSave = metrics.diff;
           maxSaveName = item.name;
@@ -1948,7 +2310,7 @@
         emptyEl.classList.remove('hidden');
       } else {
         emptyEl.classList.add('hidden');
-        container.innerHTML = list.map(({ item, visibleOffers, variants, activeColorIdx, activeColor, metrics, stock, trend }) => {
+        container.innerHTML = list.map(({ item, visibleOffers, variants, activeColorIdx, activeColor, siblings, isStale4910, isOptionShared, metrics, stock, trend }) => {
           const thumbSrc = getThumbSrc(item);
           const fallbackThumb = getFallbackThumb(item.category);
           const swatches = CATEGORY_SWATCHES[item.category] || CATEGORY_SWATCHES['기타'];
@@ -1958,21 +2320,59 @@
           const uniqloPctBar = Math.max(14, Math.round((metrics.uniqloTotal / maxPrice) * 100));
           const p4910PctBar = metrics.has4910 ? Math.max(14, Math.round((metrics.total4910 / maxPrice) * 100)) : 0;
 
-          const bestPrice = metrics.has4910 ? Math.min(metrics.uniqloTotal, metrics.total4910) : metrics.uniqloTotal;
-          const bestLabel = !metrics.has4910
-            ? '4910 미등록 · 공홈 기준'
-            : metrics.winner === '4910'
+          const bestPrice = (metrics.has4910 && !isStale4910) ? Math.min(metrics.uniqloTotal, metrics.total4910) : metrics.uniqloTotal;
+          let bestLabel;
+          let bestColor;
+          if (!metrics.has4910) {
+            bestLabel = '4910 미등록 · 공홈 기준';
+            bestColor = 'text-[#8c857b]';
+          } else if (isStale4910) {
+            bestLabel = `이전 4910가(${formatWon(metrics.total4910)}) 유지 · 일시 장애로 보존`;
+            bestColor = 'text-[#92400e]';
+          } else if (isOptionShared) {
+            if (metrics.winner === '4910') {
+              bestLabel = `표시가 기준 4910이 ${formatWon(metrics.diff)} 저렴 (예상)`;
+              bestColor = 'text-[#0f766e]';
+            } else if (metrics.winner === 'uniqlo') {
+              bestLabel = `표시가 기준 공홈이 ${formatWon(Math.abs(metrics.diff))} 저렴 (예상)`;
+              bestColor = 'text-[#b91c1c]';
+            } else {
+              bestLabel = '표시가 기준 가격 비슷 (예상)';
+              bestColor = 'text-[#57534e]';
+            }
+          } else {
+            bestLabel = metrics.winner === '4910'
               ? `4910 최저 · ${formatWon(metrics.diff)} 절약 (-${metrics.pct.toFixed(1)}%)`
               : metrics.winner === 'uniqlo'
                 ? `공홈 최저 · ${formatWon(Math.abs(metrics.diff))} 절약`
                 : '가격 비슷 · 공홈 추천';
-          const bestColor = !metrics.has4910
-            ? 'text-[#8c857b]'
-            : metrics.winner === '4910'
+            bestColor = metrics.winner === '4910'
               ? 'text-[#0f766e]'
               : metrics.winner === 'uniqlo'
                 ? 'text-[#b91c1c]'
                 : 'text-[#57534e]';
+          }
+
+          const priceStatusBadgeHtml = metrics.has4910
+            ? (isStale4910
+              ? '<span class="u49-stale-badge" title="4910 일시 장애로 직전 가격을 유지 중입니다">이전 가격</span>'
+              : (isOptionShared
+                ? '<span class="u49-ref-badge" title="옵션별 4910 가격·재고는 품번 단위 참고가입니다">참고가</span>'
+                : ''))
+            : '';
+
+          const optionDiscountBadgeHtml = item.isOptionDiscount
+            ? '<span class="u49-opt-badge">옵션할인</span>'
+            : '';
+
+          const siblingChipsHtml = (!state.optionCompare && siblings.length > 0) ? `
+            <div class="u49-sibling-wrap">
+              ${siblings.map(sib => {
+                const sibLabel = sib.optionSizeLabel || (sib.priceGroup ? `옵션 ${sib.priceGroup}` : '다른 옵션');
+                return `<button type="button" data-action="compare-option" data-code="${escapeHtml(item.code || '')}" data-target-id="${escapeHtml(sib.id)}" class="u49-sibling-chip">다른 옵션: ${escapeHtml(sibLabel)} ${formatWon(sib.uniqloPrice)} →</button>`;
+              }).join('')}
+            </div>
+          ` : '';
 
           const histBadges = [];
           if (trend.uDrop > 0) {
@@ -2052,6 +2452,7 @@
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex min-w-0 items-center gap-1.5 overflow-hidden">
                         ${renderGenderBadge(getItemGender(item))}
+                        ${optionDiscountBadgeHtml}
                         <span class="truncate text-[11px] font-bold text-[#8c857b]">${escapeHtml(item.category)}</span>
                         ${item.code ? `<span class="shrink-0 font-mono text-[10px] text-[#8c857b]">#${escapeHtml(item.code)}</span>` : ''}
                       </div>
@@ -2073,6 +2474,7 @@
 
                     <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <span class="text-lg font-extrabold tabular-nums text-[#1c1917]">${formatWon(bestPrice)}</span>
+                      ${priceStatusBadgeHtml}
                       ${histBadges.join('')}
                     </div>
 
@@ -2098,13 +2500,14 @@
                     <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums text-[#1c1917]">${formatWon(metrics.uniqloTotal)}</span>
                   </div>
                   <div class="flex items-center gap-3">
-                    <span class="w-10 shrink-0 text-[11px] font-bold ${metrics.has4910 ? 'text-[#0f766e]' : 'text-[#8c857b]'}">4910</span>
+                    <span class="w-10 shrink-0 text-[11px] font-bold ${metrics.has4910 ? (isStale4910 ? 'text-[#92400e]' : 'text-[#0f766e]') : 'text-[#8c857b]'}">4910</span>
                     <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e4dfd5]">
-                      ${metrics.has4910 ? `<div class="bar-fill h-full rounded-full bg-[#0f766e]" style="width: ${p4910PctBar}%"></div>` : ''}
+                      ${metrics.has4910 ? `<div class="bar-fill h-full rounded-full ${isStale4910 ? 'bg-[#d6d0c4]' : 'bg-[#0f766e]'}" style="width: ${p4910PctBar}%"></div>` : ''}
                     </div>
-                    <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums ${metrics.has4910 ? 'text-[#0f766e]' : 'text-[#8c857b]'}">${metrics.has4910 ? formatWon(metrics.total4910) : '미등록'}</span>
+                    <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums ${metrics.has4910 ? (isStale4910 ? 'text-[#92400e]' : 'text-[#0f766e]') : 'text-[#8c857b]'}">${metrics.has4910 ? formatWon(metrics.total4910) : '미등록'}</span>
                   </div>
                 </div>
+                ${siblingChipsHtml}
 
                 <div class="mt-3 text-[11px]">
                   <div class="flex flex-wrap items-center gap-1">
@@ -2131,7 +2534,7 @@
       }
 
       if (window.lucide) window.lucide.createIcons();
-      renderChart(list.filter(x => x.metrics.has4910));
+      renderChart(list.filter(x => x.isConfirmed4910));
     }
 
     function openPriceHistoryModal(itemId) {
@@ -2140,7 +2543,8 @@
       const trend = analyzePriceTrend(target);
       const log = trend.log;
 
-      document.getElementById('histModalCode').textContent = target.code ? `#${target.code}` : '';
+      const codeLabel = target.code ? `#${target.code}${target.priceGroup ? `-${target.priceGroup}` : ''}` : '';
+      document.getElementById('histModalCode').textContent = codeLabel;
       document.getElementById('histModalTitle').textContent = target.name;
       document.getElementById('histModalPeriod').textContent = `최근 ${log.length}일 기록`;
 
@@ -2155,7 +2559,7 @@
           <p class="text-[10px] text-[#8c857b]">${trend.uDrop > 0 ? `최고 대비 ↓${formatWon(trend.uDrop)}` : '변동 없음'}</p>
         </div>
         <div class="rounded-xl border border-[#0f766e]/20 bg-[#0f766e]/[0.04] p-2.5">
-          <p class="text-[10px] font-bold text-[#0f766e]">4910 최저가</p>
+          <p class="text-[10px] font-bold text-[#0f766e]">${target.price4910Stale ? '4910 이전 가격' : '4910 최저가'}</p>
           <p class="mt-0.5 text-sm font-extrabold tabular-nums text-[#1c1917]">${curP != null ? formatWon(curP) : '미등록'}</p>
           <p class="text-[10px] text-[#8c857b]">${trend.pDrop > 0 ? `최고 대비 ↓${formatWon(trend.pDrop)}` : (curP != null ? '변동 없음' : '매칭 없음')}</p>
         </div>
@@ -2269,45 +2673,73 @@
       }
     }
 
-    async function syncWatchlistToGithub() {
+    function decodeGithubContent(b64Str) {
+      const cleaned = String(b64Str || '').replace(/\s+/g, '');
+      if (!cleaned) return '';
+      return decodeURIComponent(escape(atob(cleaned)));
+    }
+
+    async function syncWatchlistToGithub(opts = {}) {
       const tok = loadGhToken();
       const fb = document.getElementById('wlSyncFeedback');
       if (!tok) {
-        fb.textContent = '먼저 GitHub PAT 토큰을 입력하고 [저장]을 눌러 주세요. (또는 우측 직접 편집 사용)';
-        fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
-        return;
+        if (fb) {
+          fb.textContent = '이 기기에만 저장됨 · GitHub PAT 토큰을 저장하면 다음 수집 대상에 자동 반영됩니다.';
+          fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
+        }
+        return false;
       }
       const btn = document.getElementById('wlSyncGithubBtn');
-      btn.disabled = true;
-      btn.textContent = 'GitHub에 저장 중...';
-      fb.textContent = 'watchlist.json 최신 버전을 확인하고 있습니다...';
-      fb.className = 'text-[11px] text-[#57534e]';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'GitHub에 저장 중...';
+      }
+      if (fb) {
+        fb.textContent = '원격 watchlist.json과 변경 사항을 병합하고 있습니다...';
+        fb.className = 'text-[11px] text-[#57534e]';
+      }
 
-      try {
-        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/watchlist.json`;
-        const headers = {
-          'Authorization': `Bearer ${tok}`,
-          'Accept': 'application/vnd.github+json',
-          'Content-Type': 'application/json'
-        };
+      const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/watchlist.json`;
+      const headers = {
+        'Authorization': `Bearer ${tok}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      const attemptPut = async () => {
         let sha = null;
+        let remoteItems = [];
+        let hasRemote = false;
         const getRes = await fetch(apiUrl, { headers, cache: 'no-store' });
         if (getRes.ok) {
           const info = await getRes.json();
           sha = info.sha || null;
+          if (info.content) {
+            try {
+              const parsed = parseWatchlistPayload(JSON.parse(decodeGithubContent(info.content)));
+              if (parsed.recognized) {
+                remoteItems = parsed.items;
+                hasRemote = true;
+              }
+            } catch (e) {}
+          }
         } else if (getRes.status !== 404) {
           throw new Error(`조회 실패 (HTTP ${getRes.status})`);
         }
 
+        const hasOps = Object.keys(state.watchlistOps.added || {}).length > 0 || Object.keys(state.watchlistOps.removed || {}).length > 0;
+        const merged = (hasRemote && hasOps)
+          ? mergeWatchlistWithOps(remoteItems, state.watchlistOps)
+          : state.watchlist;
+
         const payloadObj = {
           updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-          codes: state.watchlist.map(w => w.code),
-          items: state.watchlist
+          items: merged
         };
         const jsonStr = JSON.stringify(payloadObj, null, 2) + '\n';
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
         const putBody = {
-          message: `chore: update watchlist.json (${state.watchlist.length} codes)`,
+          message: `chore: update watchlist.json (${merged.length} codes)`,
           content: b64,
           branch: 'main'
         };
@@ -2318,18 +2750,42 @@
           headers,
           body: JSON.stringify(putBody)
         });
+        return { putRes, merged };
+      };
+
+      try {
+        let { putRes, merged } = await attemptPut();
+        if (putRes.status === 409) {
+          ({ putRes, merged } = await attemptPut());
+        }
         if (!putRes.ok) {
           throw new Error(`저장 실패 (HTTP ${putRes.status})`);
         }
-        fb.textContent = `저장 완료! (${state.watchlist.length}개 품번 · 다음 PC/폰 갱신부터 자동 반영)`;
-        fb.className = 'text-[11px] font-bold text-[#0f766e]';
-        showToast('GitHub watchlist.json 저장 완료!');
+        state.watchlist = merged;
+        clearWatchlistOps();
+        saveWatchlist();
+        applyWatchlistToItems();
+        saveItems();
+        renderWatchlistModal();
+        renderCompareView();
+        if (fb) {
+          fb.textContent = `다음 수집 대상에 반영됨 (${merged.length}개 품번 · 원격 병합 완료)`;
+          fb.className = 'text-[11px] font-bold text-[#0f766e]';
+        }
+        showToast(`다음 수집 대상에 반영됨 (${merged.length}개 품번)`);
+        return true;
       } catch (err) {
-        fb.textContent = `저장 실패: ${err.message}. 토큰 권한(Contents: Read & Write)을 확인해 주세요.`;
-        fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
+        if (fb) {
+          fb.textContent = `이 기기에만 저장됨 · 원격 저장 실패(${err.message}). 토큰 권한이나 네트워크를 확인해 주세요.`;
+          fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
+        }
+        if (!opts.silentFeedback) showToast(`원격 저장 실패: ${err.message}`);
+        return false;
       } finally {
-        btn.disabled = false;
-        btn.textContent = 'GitHub watchlist.json에 저장';
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'GitHub watchlist.json에 저장';
+        }
       }
     }
 
@@ -2340,20 +2796,14 @@
         const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
-        let list = [];
-        if (Array.isArray(data.items) && data.items.length > 0) {
-          list = data.items.map(x => ({ code: extractProductCode(x.code || '').code, memo: String(x.memo || '') })).filter(x => /^\d{6}$/.test(x.code));
-        } else if (Array.isArray(data.codes)) {
-          list = data.codes.map(c => ({ code: extractProductCode(c).code, memo: '' })).filter(x => /^\d{6}$/.test(x.code));
-        } else if (Array.isArray(data)) {
-          list = data.map(c => typeof c === 'string' ? { code: extractProductCode(c).code, memo: '' } : { code: extractProductCode(c.code || '').code, memo: String(c.memo || '') }).filter(x => /^\d{6}$/.test(x.code));
-        }
-        if (list.length > 0) {
-          state.watchlist = list;
-          saveWatchlist();
-          const wlCountEl = document.getElementById('watchlistCountPill');
-          if (wlCountEl) wlCountEl.textContent = String(state.watchlist.length);
-        }
+        const parsed = parseWatchlistPayload(data);
+        if (!parsed.recognized) return;
+        const merged = mergeWatchlistWithOps(parsed.items, state.watchlistOps);
+        state.watchlist = merged;
+        saveWatchlist();
+        applyWatchlistToItems();
+        saveItems();
+        renderCompareView();
       } catch (e) {}
     }
 
@@ -2619,7 +3069,7 @@
     }
 
     function exportJsonFile() {
-      const payload = { version: '1.3.0', updatedAt: state.lastUpdated, items: state.items };
+      const payload = { version: '1.4.0', updatedAt: state.lastUpdated, items: state.items };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2642,10 +3092,13 @@
         const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : null);
         if (rows && rows.length > 0) {
           state.items = rows.map(cloneItem);
+          state.partialSync = Boolean(data && data.partialSync);
+          state.partialSyncReason = String((data && data.partialSyncReason) || '');
+          applyWatchlistToItems();
           if (data.updatedAt) {
             state.lastUpdated = data.updatedAt;
-            updateHeaderTimestamp();
           }
+          updateHeaderTimestamp();
           renderCompareView();
         }
       } catch (e) {}
@@ -2677,6 +3130,7 @@
 
     function focusTodayPick(e) {
       const code = e.currentTarget.dataset.code || '';
+      state.optionCompare = null;
       state.section = 'all';
       state.quickFilter = 'none';
       state.search = code;
@@ -2710,8 +3164,11 @@
       renderCompareView();
     });
 
+    document.getElementById('exitOptionCompareBtn').addEventListener('click', exitOptionCompare);
+
     document.getElementById('onlyMySizeToggle').addEventListener('change', e => {
       state.onlyMySize = e.target.checked;
+      saveSizePrefs();
       renderSizeChips();
       renderCompareView();
     });
@@ -2726,26 +3183,29 @@
       if (idx >= 0) arr.splice(idx, 1);
       else arr.push(btn.dataset.size);
       arr.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      saveSizePrefs();
       renderSizeChips();
       renderCompareView();
     }
     document.getElementById('topSizeChips').addEventListener('click', handleSizeChipClick);
     document.getElementById('bottomSizeChips').addEventListener('click', handleSizeChipClick);
 
-    document.getElementById('sizePresetDefaultBtn').addEventListener('click', () => {
-      state.myTopSizes = ['XL', 'XXL', '3XL', '4XL'];
-      state.myBottomSizes = ['XL', 'XXL', '3XL', '4XL', '34', '36', '38', '95', '100', '105'];
-      renderSizeChips();
-      renderCompareView();
-      showToast('내 기본 사이즈(XL~4XL · 34~38 · 95~105)로 설정됨');
-    });
-
     document.getElementById('sizePresetAllBtn').addEventListener('click', () => {
       state.myTopSizes = [...ALL_TOP_SIZES];
       state.myBottomSizes = [...ALL_BOTTOM_SIZES];
+      saveSizePrefs();
       renderSizeChips();
       renderCompareView();
-      showToast('XS~4XL 전체 사이즈 선택됨');
+      showToast('전체 사이즈가 선택되었습니다.');
+    });
+
+    document.getElementById('sizePresetClearBtn').addEventListener('click', () => {
+      state.myTopSizes = [];
+      state.myBottomSizes = [];
+      saveSizePrefs();
+      renderSizeChips();
+      renderCompareView();
+      showToast('사이즈 선택이 해제되었습니다.');
     });
 
     document.querySelectorAll('button[data-chart-mode]').forEach(btn => {
@@ -2771,31 +3231,17 @@
       e.preventDefault();
       const raw = document.getElementById('wlCodeInput').value;
       const memo = document.getElementById('wlMemoInput').value.trim();
-      const parsed = extractProductCode(raw);
-      if (!/^\d{6}$/.test(parsed.code)) {
-        showToast('6자리 숫자 품번을 입력해 주세요.');
-        return;
+      const res = registerWatchlistCode(raw, memo);
+      if (res.ok) {
+        document.getElementById('wlCodeInput').value = '';
+        document.getElementById('wlMemoInput').value = '';
       }
-      if (state.watchlist.some(w => w.code === parsed.code)) {
-        showToast(`#${parsed.code} 품번은 이미 등록되어 있습니다.`);
-        return;
-      }
-      state.watchlist.unshift({ code: parsed.code, memo });
-      saveWatchlist();
-      document.getElementById('wlCodeInput').value = '';
-      document.getElementById('wlMemoInput').value = '';
-      renderWatchlistModal();
-      showToast(`#${parsed.code} 관심 품번에 추가됨`);
     });
 
     document.getElementById('watchlistItemsBox').addEventListener('click', e => {
       const btn = e.target.closest('button[data-wl-remove]');
       if (!btn) return;
-      const code = btn.dataset.wlRemove;
-      state.watchlist = state.watchlist.filter(w => w.code !== code);
-      saveWatchlist();
-      renderWatchlistModal();
-      showToast(`#${code} 관심 품번에서 삭제됨`);
+      removeWatchlistCode(btn.dataset.wlRemove);
     });
 
     document.getElementById('wlSaveTokenBtn').addEventListener('click', () => {
@@ -2855,28 +3301,22 @@
         copyText(btn.dataset.code);
       } else if (action === 'toggle-fav') {
         const id = btn.dataset.id;
-        let toggledItem = null;
-        state.items = state.items.map(x => {
-          if (x.id === id) {
-            toggledItem = { ...x, favorite: !x.favorite };
-            return toggledItem;
+        const target = state.items.find(x => x.id === id);
+        if (!target) return;
+        const code = extractProductCode(target.code || '').code;
+        if (/^\d{6}$/.test(code)) {
+          if (isCodeInWatchlist(code)) {
+            removeWatchlistCode(code);
+          } else {
+            registerWatchlistCode(code, String(target.name || '').slice(0, 24));
           }
-          return x;
-        });
-        if (toggledItem && /^\d{6}$/.test(String(toggledItem.code || ''))) {
-          const code = String(toggledItem.code);
-          if (toggledItem.favorite && !state.watchlist.some(w => w.code === code)) {
-            state.watchlist.unshift({ code, memo: toggledItem.name.slice(0, 24) });
-            saveWatchlist();
-            showToast(`#${code} 관심 품번에 추가됨 (관심 품번에서 GitHub 저장)`);
-          } else if (!toggledItem.favorite) {
-            state.watchlist = state.watchlist.filter(w => w.code !== code);
-            saveWatchlist();
-            showToast(`#${code} 관심 품번에서 해제됨`);
-          }
+        } else {
+          state.items = state.items.map(x => x.id === id ? { ...x, favorite: !x.favorite } : x);
+          saveItems();
+          renderCompareView();
         }
-        saveItems();
-        renderCompareView();
+      } else if (action === 'compare-option') {
+        enterOptionCompare(btn.dataset.code, btn.dataset.targetId);
       } else if (action === 'open-history') {
         openPriceHistoryModal(btn.dataset.id);
       } else if (action === 'toggle-offers') {
@@ -2959,29 +3399,9 @@
     });
 
     document.getElementById('addCalcToListBtn').addEventListener('click', () => {
-      const name = document.getElementById('calcName').value.trim() || 'MEN 새 상품';
-      const parsed = extractProductCode(document.getElementById('calcRawCode').value);
-      const uPrice = Math.max(0, Number(document.getElementById('calcUniqloPrice').value) || 0);
-      const record = {
-        id: `item-${Date.now()}`,
-        name,
-        code: parsed.code,
-        category: '기타',
-        favorite: true,
-        uniqloPrice: uPrice,
-        priceTag: '정가',
-        price4910: Math.max(0, Number(document.getElementById('calc4910Price').value) || 0),
-        ship4910: Math.max(0, Number(document.getElementById('calc4910Ship').value) || 0),
-        priceHistory: [uPrice],
-        uniqloStock: { XL: true, XXL: true, '3XL': false, '4XL': false },
-        stock4910: { XL: true, XXL: true, '3XL': true, '4XL': true },
-        seller: { name: '직접 입력 셀러', avgDays: 8, salesCount: 300 },
-        note: '빠른 계산기에서 추가됨'
-      };
-      state.items.unshift(record);
-      saveItems();
-      showToast('비교 리스트에 추가했습니다.');
-      switchTab('compare');
+      const name = document.getElementById('calcName').value.trim();
+      const rawCode = document.getElementById('calcRawCode').value;
+      registerWatchlistCode(rawCode, name);
     });
 
     document.getElementById('openImportModalBtn').addEventListener('click', () => toggleModal('importModal', true));
@@ -3035,15 +3455,22 @@
       state.hiddenSellers = [];
       state.section = 'all';
       state.quickFilter = 'none';
+      state.optionCompare = null;
       state.onlyMySize = false;
+      state.myTopSizes = [...ALL_TOP_SIZES];
+      state.myBottomSizes = [...ALL_BOTTOM_SIZES];
       document.getElementById('onlyMySizeToggle').checked = false;
+      applyWatchlistToItems();
       saveItems();
       saveHiddenSellers();
+      saveSizePrefs();
       renderSizeChips();
       renderCompareView();
-      showToast('v1.3.0 기본 데이터로 초기화했습니다.');
+      showToast('v1.4.0 기본 데이터로 초기화했습니다.');
     });
 
+    applyWatchlistToItems();
+    document.getElementById('onlyMySizeToggle').checked = state.onlyMySize;
     renderSizeChips();
     renderCompareView();
     updateQuickCalc();
