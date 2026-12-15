@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="U·49" />
-  <title>U·49 v1.2.0 — 유니클로 공홈 vs 4910 직구 비교</title>
+  <title>U·49 v1.3.0 — 유니클로 공홈 vs 4910 직구 비교</title>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -318,7 +318,6 @@
       background-color: var(--bg-stone);
       color: var(--ink-primary);
     }
-    .hidden { display: none !important; }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -389,15 +388,46 @@
       .u49-chart-row, .u49-db-scale { grid-template-columns: minmax(88px, 118px) 1fr auto; gap: 6px; }
       .u49-chart-val { min-width: 78px; font-size: 11px; }
     }
-    .u49-swatch-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
-    .u49-swatch-btn { width: 20px; height: 20px; border-radius: 999px; border: 1.5px solid rgba(28,25,23,0.22); cursor: pointer; padding: 0; flex-shrink: 0; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .max-h-\[65vh\] { max-height: 65vh; }
+    .max-h-48 { max-height: 12rem; }
+    .max-h-56 { max-height: 14rem; }
+    .w-36 { width: 9rem; }
+    .pr-1 { padding-right: 0.25rem; }
+    .h-auto { height: auto; }
+    .opacity-100 { opacity: 1; }
+    .u49-swatch-strip { height: 28px; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .u49-swatch-strip::-webkit-scrollbar { display: none; }
+    .u49-swatch-group { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+    .u49-swatch-btn { width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid rgba(28,25,23,0.22); cursor: pointer; padding: 0; flex-shrink: 0; transition: transform 0.12s ease, box-shadow 0.12s ease; }
     .u49-swatch-btn:hover { transform: scale(1.1); }
-    .u49-swatch-btn.is-active { border-color: #1c1917; box-shadow: 0 0 0 2px #fffdf9, 0 0 0 3.5px #1c1917; transform: scale(1.06); }
-    .u49-color-label { font-size: 11px; font-weight: 700; color: #57534e; white-space: nowrap; }
-    .u49-offers-box { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #e4dfd5; display: flex; flex-direction: column; gap: 4px; }
-    .u49-offer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px; border-radius: 8px; background: #f5f3ef; color: #57534e; font-size: 11px; text-decoration: none; transition: background 0.15s ease, color 0.15s ease; }
+    .u49-swatch-btn.is-active { border-color: #1c1917; box-shadow: 0 0 0 2px #fffdf9, 0 0 0 3.2px #1c1917; transform: scale(1.04); }
+    .u49-color-label { font-size: 11px; font-weight: 700; color: #57534e; white-space: nowrap; flex-shrink: 0; }
+    .u49-offers-box { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e4dfd5; display: flex; flex-direction: column; gap: 5px; }
+    .u49-offer-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 9px; border-radius: 10px; background: #f5f3ef; border: 1px solid transparent; color: #57534e; font-size: 11px; transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
     .u49-offer-row:hover { background: #efece6; color: #1c1917; }
-    .u49-offer-price { font-weight: 700; color: #0f766e; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .u49-offer-row.is-best { background: rgba(15, 118, 110, 0.08); border-color: rgba(15, 118, 110, 0.25); color: #1c1917; }
+    .u49-offer-row.is-best:hover { background: rgba(15, 118, 110, 0.12); }
+    .u49-offer-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+    .u49-offer-badge-best { flex-shrink: 0; border-radius: 5px; background: #0f766e; color: #fffdf9; font-size: 9px; font-weight: 800; padding: 1px 5px; letter-spacing: 0.02em; }
+    .u49-offer-ship-warn { flex-shrink: 0; border-radius: 5px; background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 700; padding: 1px 5px; }
+    .u49-offer-price { font-weight: 800; color: #0f766e; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+    .u49-offer-hide-btn { flex-shrink: 0; border-radius: 6px; padding: 2px 5px; font-size: 10px; font-weight: 600; color: #8c857b; transition: background 0.12s ease, color 0.12s ease; }
+    .u49-offer-hide-btn:hover { background: rgba(185, 28, 28, 0.1); color: #b91c1c; }
+    .u49-offers-more-btn { width: 100%; border-radius: 9px; border: 1px dashed #d6d0c4; background: #fffdf9; padding: 5px 8px; font-size: 11px; font-weight: 700; color: #57534e; transition: all 0.15s ease; }
+    .u49-offers-more-btn:hover { border-color: #1c1917; color: #1c1917; background: #f5f3ef; }
+    .u49-hist-pill { display: inline-flex; align-items: center; gap: 3px; border-radius: 6px; padding: 2px 7px; font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; transition: transform 0.12s ease, filter 0.12s ease; white-space: nowrap; }
+    .u49-hist-pill:hover { filter: brightness(0.95); transform: translateY(-0.5px); }
+    .u49-hist-pill.is-u { background: rgba(185, 28, 28, 0.1); color: #b91c1c; }
+    .u49-hist-pill.is-p { background: rgba(15, 118, 110, 0.11); color: #0f766e; }
+    .u49-hist-pill.is-new { background: #efece6; color: #57534e; }
+    .u49-ago-pill { display: inline-flex; align-items: center; border-radius: 999px; background: rgba(15, 118, 110, 0.1); color: #0f766e; padding: 1px 6px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .u49-ago-pill.is-stale { background: #fef3c7; color: #92400e; }
+    .u49-hist-table { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+    .u49-hist-table th { position: sticky; top: 0; background: #f5f3ef; color: #57534e; font-weight: 700; text-align: right; padding: 7px 8px; border-bottom: 1px solid #e4dfd5; }
+    .u49-hist-table th:first-child, .u49-hist-table td:first-child { text-align: left; }
+    .u49-hist-table td { padding: 6px 8px; border-bottom: 1px solid #efece6; text-align: right; color: #1c1917; }
+    .u49-wl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f5f3ef; border: 1px solid #e4dfd5; font-size: 12px; }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased sm:pb-12">
@@ -411,9 +441,12 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="truncate text-sm font-extrabold tracking-tight text-[#1c1917] sm:text-base">UNIQLO × 4910</h1>
-            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.2.0</span>
+            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.3.0</span>
           </div>
-          <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">매일 10:00 갱신 · 2026-12-14 10:05</p>
+          <div class="mt-0.5 flex items-center gap-1.5">
+            <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">갱신 · 2026-12-14 10:05</p>
+            <span id="lastUpdatedAgo" class="u49-ago-pill">방금 갱신</span>
+          </div>
         </div>
       </div>
 
@@ -423,6 +456,11 @@
           <button type="button" id="tabBtnCompare" class="tab-active rounded-lg px-3 py-1.5 transition">비교 리스트</button>
           <button type="button" id="tabBtnCalc" class="tab-inactive rounded-lg px-3 py-1.5 transition">빠른 계산기</button>
         </nav>
+        <button type="button" id="openWatchlistBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-3 py-2 text-xs font-bold text-[#1c1917] transition hover:border-[#1c1917]">
+          <i data-lucide="bookmark" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
+          <span>관심 품번</span>
+          <span id="watchlistCountPill" class="rounded-full bg-[#efece6] px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#57534e]">0</span>
+        </button>
         <button type="button" id="openAddModalBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c1917] px-3.5 py-2 text-xs font-bold text-[#fffdf9] transition hover:bg-[#292524]">
           <i data-lucide="plus" class="h-3.5 w-3.5"></i>
           <span>상품 추가</span>
@@ -431,6 +469,10 @@
 
       <!-- 모바일 상단 우측 간편 도구 -->
       <div class="flex items-center gap-1.5 sm:hidden">
+        <button type="button" id="mobileWatchlistBtn" class="inline-flex items-center gap-1 rounded-lg border border-[#d6d0c4] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-bold text-[#1c1917]" title="관심 품번 관리">
+          <i data-lucide="bookmark" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
+          <span>품번</span>
+        </button>
         <button type="button" id="mobileImportBtn" class="rounded-lg border border-[#e4dfd5] bg-[#fffdf9] p-2 text-[#57534e]" title="JSON 가져오기">
           <i data-lucide="upload" class="h-4 w-4"></i>
         </button>
@@ -479,7 +521,7 @@
           <span class="text-[#57534e]">4910 유리 <strong id="kpi4910Win" class="tabular-nums text-[#0f766e]">0개</strong></span>
           <span class="text-[#57534e]">공홈 유리 <strong id="kpiUniqloWin" class="tabular-nums text-[#b91c1c]">0개</strong></span>
           <span class="text-[#d6d0c4]">|</span>
-          <span class="text-[#57534e]">4910 단독재고 <strong id="kpiOnly4910Stock" class="tabular-nums text-[#92400e]">0개</strong></span>
+          <span class="text-[#57534e]">4910 매칭 <strong id="kpiMatched4910" class="tabular-nums text-[#0f766e]">0개</strong></span>
         </div>
         <div class="flex items-center gap-1.5 text-[11px] text-[#57534e]">
           <span>최대 절약</span>
@@ -514,7 +556,7 @@
             </button>
             <button type="button" id="openSimSheetBtn" class="inline-flex items-center gap-1.5 rounded-full border border-[#d6d0c4] bg-[#fffdf9] px-3 py-1.5 text-xs font-semibold text-[#1c1917] transition hover:border-[#1c1917]">
               <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
-              <span id="simSummaryText">쿠폰 10% · 일반배송</span>
+              <span id="simSummaryText">추가 쿠폰 0%</span>
             </button>
             <div class="hidden items-center gap-1 sm:flex">
               <button type="button" id="openImportModalBtn" class="rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-medium text-[#57534e] hover:bg-[#efece6]" title="JSON 가져오기">가져오기</button>
@@ -529,9 +571,10 @@
           <div class="flex flex-wrap items-center gap-1.5" id="quickChips">
             <button type="button" data-quick="none" class="quick-chip rounded-full bg-[#e7e2d9] px-2.5 py-1 text-[11px] font-bold text-[#1c1917] transition">전체</button>
             <button type="button" data-quick="save10k" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">내 사이즈 + 1만원↑</button>
-            <button type="button" data-quick="only4910" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#92400e]">4910 단독 재고</button>
-            <button type="button" data-quick="priceDrop" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">▼ 추가 인하</button>
+            <button type="button" data-quick="matched4910" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">4910 매칭만</button>
+            <button type="button" data-quick="priceDrop" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">▼ 가격 인하</button>
             <button type="button" data-quick="uniqloWin" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#b91c1c]">공홈 역전</button>
+            <button type="button" id="quickRestoreSellersBtn" class="hidden items-center gap-1 rounded-full border border-[#b91c1c]/25 bg-[#b91c1c]/[0.05] px-2.5 py-1 text-[11px] font-bold text-[#b91c1c] transition hover:border-[#b91c1c]">숨긴 판매자 0곳 복원</button>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
@@ -610,7 +653,7 @@
         <div class="card-warm space-y-4 rounded-2xl p-5 lg:col-span-7">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-extrabold text-[#1c1917]">단품 실구매가 · 품번 빠른 계산기</h2>
-            <span class="rounded-full bg-[#efece6] px-2.5 py-1 text-[11px] font-semibold text-[#57534e]">면세 $150 · 공홈 39,900↑ 무배</span>
+            <span class="rounded-full bg-[#efece6] px-2.5 py-1 text-[11px] font-semibold text-[#57534e]">면세 $150 · 공홈 상품가 기준</span>
           </div>
 
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -637,7 +680,7 @@
                 <input id="calcUniqloCoupon" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#b91c1c] focus:outline-none" />
               </div>
               <div>
-                <label for="calcUniqloShip" class="block text-xs text-[#57534e]">배송비 (39,900원↑ 무료)</label>
+                <label for="calcUniqloShip" class="block text-xs text-[#57534e]">공홈 배송비 (기본 0원)</label>
                 <input id="calcUniqloShip" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#b91c1c] focus:outline-none" />
               </div>
             </div>
@@ -655,7 +698,7 @@
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label for="calc4910CouponPct" class="block text-xs text-[#57534e]">쿠폰 (%)</label>
-                  <input id="calc4910CouponPct" type="number" min="0" max="50" step="1" value="15" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-2 text-sm tabular-nums focus:border-[#0f766e] focus:outline-none" />
+                  <input id="calc4910CouponPct" type="number" min="0" max="50" step="1" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-2 text-sm tabular-nums focus:border-[#0f766e] focus:outline-none" />
                 </div>
                 <div>
                   <label for="calc4910Points" class="block text-xs text-[#57534e]">적립금 (원)</label>
@@ -750,23 +793,23 @@
       <div class="mb-4 flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-[#1c1917]">내 사이즈 재고 필터</h3>
-          <p class="text-xs text-[#8c857b]">선택한 사이즈 기준으로 재고와 4910 단독 재고를 표시합니다</p>
+          <p class="text-xs text-[#8c857b]">공홈 실재고 기준 · 상품별 실제 사이즈 체계(알파벳/인치/cm)만 표시합니다</p>
         </div>
         <button type="button" id="closeSizeSheetBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
 
-      <div class="space-y-4">
+      <div class="max-h-[65vh] space-y-4 overflow-y-auto pr-1">
         <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/70 px-3.5 py-3 text-xs font-bold text-[#1c1917]">
-          <span>내 사이즈 재고 있는 상품만 보기</span>
+          <span>내 사이즈 공홈 재고 있는 상품만 보기</span>
           <input id="onlyMySizeToggle" type="checkbox" class="h-4 w-4 rounded accent-[#0f766e]" />
         </label>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-semibold text-[#8c857b]">빠른 선택</span>
           <div class="flex items-center gap-1.5">
-            <button type="button" id="sizePresetDefaultBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">내 기본 (XL~4XL)</button>
+            <button type="button" id="sizePresetDefaultBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">내 기본 (XL~4XL · 34~38 · 95~105)</button>
             <button type="button" id="sizePresetAllBtn" class="rounded-lg border border-[#e4dfd5] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">전체 선택</button>
           </div>
         </div>
@@ -777,8 +820,8 @@
         </div>
 
         <div>
-          <p class="mb-2 text-xs font-bold text-[#57534e]">하의 (XS~4XL / 팬츠 cm)</p>
-          <div id="bottomSizeChips" class="flex flex-wrap gap-1.5"></div>
+          <p class="mb-2 text-xs font-bold text-[#57534e]">하의 (XS~4XL · 인치 22~42 · 허리 cm 73~105)</p>
+          <div id="bottomSizeChips" class="space-y-2.5"></div>
         </div>
       </div>
 
@@ -795,7 +838,7 @@
       <div class="mb-4 flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-[#1c1917]">실구매가 조건 설정</h3>
-          <p class="text-xs text-[#8c857b]">공홈 39,900원↑ 무배 · 4910 무료배송 기본</p>
+          <p class="text-xs text-[#8c857b]">공홈 순수 상품가 기준(합배송/픽업) · 4910은 기본 할인가 반영됨</p>
         </div>
         <button type="button" id="closeSimSheetBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
           <i data-lucide="x" class="h-5 w-5"></i>
@@ -804,19 +847,11 @@
 
       <div class="space-y-4">
         <div>
-          <label for="globalUniqloShip" class="block text-xs font-bold text-[#57534e]">유니클로 공홈 배송</label>
-          <select id="globalUniqloShip" class="mt-1.5 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2.5 text-sm text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none">
-            <option value="pickup">매장 픽업 (무료 0원)</option>
-            <option value="delivery" selected>일반 배송 (39,900원 미만 3,000원)</option>
-          </select>
-        </div>
-
-        <div>
           <div class="flex items-center justify-between">
-            <label for="globalCouponPct" class="text-xs font-bold text-[#57534e]">4910 쿠폰 할인율</label>
-            <span id="globalCouponPctLabel" class="rounded-md bg-[#0f766e]/10 px-2 py-0.5 text-xs font-extrabold tabular-nums text-[#0f766e]">10%</span>
+            <label for="globalCouponPct" class="text-xs font-bold text-[#57534e]">4910 내 추가 쿠폰 할인율</label>
+            <span id="globalCouponPctLabel" class="rounded-md bg-[#0f766e]/10 px-2 py-0.5 text-xs font-extrabold tabular-nums text-[#0f766e]">0%</span>
           </div>
-          <input id="globalCouponPct" type="range" min="0" max="30" step="1" value="10" class="mt-2.5 w-full cursor-pointer" />
+          <input id="globalCouponPct" type="range" min="0" max="30" step="1" value="0" class="mt-2.5 w-full cursor-pointer" />
           <div class="mt-0.5 flex justify-between text-[10px] text-[#8c857b]">
             <span>0%</span>
             <span>15%</span>
@@ -961,15 +996,115 @@
     </div>
   </div>
 
+  <!-- ==================== 가격 변동 이력 모달 (최대 90일) ==================== -->
+  <div id="priceHistoryModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#1c1917]/50 backdrop-blur-xs sm:items-center sm:p-4">
+    <div class="sheet-up max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#e4dfd5] bg-[#fffdf9] p-5 shadow-2xl sm:rounded-2xl sm:p-6">
+      <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d6d0c4] sm:hidden"></div>
+      <div class="mb-3 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="rounded bg-[#efece6] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">가격 추이</span>
+            <span id="histModalCode" class="font-mono text-[11px] font-semibold text-[#8c857b]">#000000</span>
+            <span id="histModalPeriod" class="text-[11px] text-[#8c857b]">최근 기록</span>
+          </div>
+          <h3 id="histModalTitle" class="mt-1 truncate text-base font-extrabold text-[#1c1917]">상품명</h3>
+        </div>
+        <button type="button" id="closeHistModalBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div id="histModalSummary" class="mb-3 grid grid-cols-3 gap-2"></div>
+
+      <div class="rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 p-3">
+        <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-[#57534e]">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#b91c1c]"></span>공홈</span>
+            <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#0f766e]"></span>4910 최저가</span>
+          </div>
+          <span class="text-[10px] text-[#8c857b]">일별 최저가 기준 (최대 90일)</span>
+        </div>
+        <div id="histModalChart" class="w-full"></div>
+      </div>
+
+      <div class="mt-3 max-h-56 overflow-y-auto rounded-xl border border-[#e4dfd5]">
+        <table class="u49-hist-table">
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>공홈</th>
+              <th>4910</th>
+              <th>차이</th>
+            </tr>
+          </thead>
+          <tbody id="histModalTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 관심 품번 관리 모달 (watchlist.json 연동) ==================== -->
+  <div id="watchlistModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#1c1917]/50 backdrop-blur-xs sm:items-center sm:p-4">
+    <div class="sheet-up max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#e4dfd5] bg-[#fffdf9] p-5 shadow-2xl sm:rounded-2xl sm:p-6">
+      <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d6d0c4] sm:hidden"></div>
+      <div class="mb-3 flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-base font-extrabold text-[#1c1917]">관심 품번 관리 (6자리)</h3>
+          <p class="text-xs text-[#8c857b]">등록한 품번은 세일 여부와 관계없이 PC·폰 갱신 시 항상 함께 수집됩니다</p>
+        </div>
+        <button type="button" id="closeWatchlistBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <form id="watchlistAddForm" class="flex gap-2">
+        <input id="wlCodeInput" type="text" inputmode="numeric" placeholder="6자리 품번 (예: 470091)" class="w-36 shrink-0 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 font-mono text-xs text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
+        <input id="wlMemoInput" type="text" placeholder="메모 (선택, 예: 네이비 XL)" class="min-w-0 flex-1 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 text-xs text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
+        <button type="submit" class="shrink-0 rounded-xl bg-[#1c1917] px-3.5 py-2 text-xs font-bold text-[#fffdf9] hover:bg-[#292524]">추가</button>
+      </form>
+
+      <div id="watchlistItemsBox" class="mt-3 max-h-48 space-y-1.5 overflow-y-auto"></div>
+
+      <!-- GitHub 직접 저장 영역 -->
+      <div class="mt-4 space-y-2.5 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/70 p-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-[#1c1917]">GitHub watchlist.json 자동 저장</span>
+          <span id="wlTokenStatus" class="rounded-full bg-[#efece6] px-2 py-0.5 text-[10px] font-bold text-[#8c857b]">토큰 미설정</span>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="wlGhTokenInput" type="password" placeholder="GitHub PAT 토큰 (브라우저에만 저장)" class="min-w-0 flex-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 font-mono text-[11px] focus:border-[#1c1917] focus:outline-none" />
+          <button type="button" id="wlSaveTokenBtn" class="shrink-0 rounded-lg border border-[#d6d0c4] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-bold text-[#1c1917] hover:border-[#1c1917]">저장</button>
+          <button type="button" id="wlClearTokenBtn" class="shrink-0 rounded-lg border border-[#e4dfd5] px-2 py-1.5 text-[11px] font-medium text-[#8c857b] hover:text-[#b91c1c]">삭제</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="button" id="wlSyncGithubBtn" class="flex-1 rounded-xl bg-[#0f766e] px-3.5 py-2 text-xs font-bold text-[#fffdf9] transition hover:bg-[#115e59]">
+            GitHub watchlist.json에 저장
+          </button>
+          <a href="https://github.com/Laniakea9/uniqlo-4910/edit/main/watchlist.json" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-3 py-2 text-xs font-semibold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">
+            GitHub 직접 편집 ↗
+          </a>
+        </div>
+        <p id="wlSyncFeedback" class="text-[11px] text-[#8c857b]">토큰을 저장하면 앱에서 버튼 한 번으로 GitHub watchlist.json이 업데이트됩니다.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 -->
   <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#1c1917] px-4 py-2.5 text-xs font-semibold text-[#fffdf9] opacity-0 shadow-lg transition-opacity duration-200 sm:bottom-6"></div>
 
   <script>
-    const STORAGE_KEY = 'uniqlo_4910_men_v040';
+    const STORAGE_KEY = 'uniqlo_4910_v130';
     const HIDDEN_SELLERS_KEY = 'uniqlo_4910_hidden_sellers_v040';
+    const WATCHLIST_KEY = 'uniqlo_4910_watchlist_v130';
+    const GH_TOKEN_KEY = 'uniqlo_4910_gh_token_v130';
+    const GH_REPO = 'Laniakea9/uniqlo-4910';
 
     const ALL_TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
-    const ALL_BOTTOM_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL', '73', '76', '79', '82', '85', '88', '91', '95', '100', '105'];
+    const BOTTOM_ALPHA_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
+    const BOTTOM_INCH_SIZES = ['22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','41','42'];
+    const BOTTOM_CM_SIZES = ['73', '76', '79', '82', '85', '88', '91', '95', '100', '105'];
+    const ALL_BOTTOM_SIZES = [...BOTTOM_ALPHA_SIZES, ...BOTTOM_INCH_SIZES, ...BOTTOM_CM_SIZES];
+    const ALL_CANONICAL_SIZES = [...ALL_TOP_SIZES, ...BOTTOM_INCH_SIZES, ...BOTTOM_CM_SIZES];
 
     const CATEGORY_IMAGES = {
       '아우터': "data:image/jpeg;base64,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",
@@ -1042,21 +1177,33 @@
         priceTag: '가격인하',
         price4910: 112000,
         ship4910: 0,
+        firstSeenAt: '2026-12-01',
         priceHistory: [149000, 149000, 139000, 139000, 129000],
-        uniqloStock: { XL: true, XXL: true, '3XL': false, '4XL': false },
-        stock4910: { XL: true, XXL: true, '3XL': true, '4XL': true },
+        priceLog: [
+          { d: '2026-12-01', u: 149000, p: 119000 },
+          { d: '2026-12-05', u: 149000, p: 116500 },
+          { d: '2026-12-08', u: 139000, p: 115000 },
+          { d: '2026-12-11', u: 139000, p: 113500 },
+          { d: '2026-12-14', u: 129000, p: 112000 }
+        ],
+        uniqloStock: { S: true, M: true, L: true, XL: true, XXL: true, '3XL': false, '4XL': false },
+        stock4910: null,
         seller: { name: '도쿄셀렉트', avgDays: 7, salesCount: 1480 },
         colorVariants: [
-          { code: '09', name: 'BLACK', hex: '#1c1917', imageUrl: '', uniqloStock: { XL: true, XXL: true, '3XL': false, '4XL': false } },
-          { code: '57', name: 'OLIVE', hex: '#4b5548', imageUrl: '', uniqloStock: { XL: true, XXL: false, '3XL': false, '4XL': false } },
-          { code: '32', name: 'BEIGE', hex: '#c8b8a6', imageUrl: '', uniqloStock: { XL: true, XXL: true, '3XL': true, '4XL': false } }
+          { code: '09', name: 'BLACK', hex: '#1c1917', imageUrl: '', uniqloStock: { S: true, M: true, L: true, XL: true, XXL: true, '3XL': false, '4XL': false } },
+          { code: '57', name: 'OLIVE', hex: '#4b5548', imageUrl: '', uniqloStock: { S: true, M: true, L: true, XL: true, XXL: false, '3XL': false, '4XL': false } },
+          { code: '32', name: 'BEIGE', hex: '#c8b8a6', imageUrl: '', uniqloStock: { S: true, M: true, L: true, XL: true, XXL: true, '3XL': true, '4XL': false } },
+          { code: '69', name: 'NAVY', hex: '#1e293b', imageUrl: '', uniqloStock: { S: true, M: true, L: false, XL: true, XXL: false, '3XL': false, '4XL': false } },
+          { code: '08', name: 'DARK GRAY', hex: '#52525b', imageUrl: '', uniqloStock: { S: false, M: true, L: true, XL: true, XXL: true, '3XL': false, '4XL': false } }
         ],
         offers4910: [
-          { sellerName: '도쿄셀렉트', price4910: 112000, ship4910: 0, reviewCount: 1480, url4910: 'https://www.4910.kr/search?keyword=470091' },
-          { sellerName: '모에모에', price4910: 115900, ship4910: 0, reviewCount: 312, url4910: 'https://www.4910.kr/search?keyword=470091' },
-          { sellerName: '일본쵸루상', price4910: 118500, ship4910: 0, reviewCount: 95, url4910: 'https://www.4910.kr/search?keyword=470091' }
+          { sellerName: '도쿄셀렉트', price4910: 112000, ship4910: 0, freeShipping: true, reviewCount: 1480, url4910: 'https://www.4910.kr/search?keyword=470091' },
+          { sellerName: '모에모에', price4910: 115900, ship4910: 0, freeShipping: true, reviewCount: 312, url4910: 'https://www.4910.kr/search?keyword=470091' },
+          { sellerName: '일본쵸루상', price4910: 118500, ship4910: 0, freeShipping: false, reviewCount: 95, url4910: 'https://www.4910.kr/search?keyword=470091' },
+          { sellerName: '오사카마켓', price4910: 121000, ship4910: 0, freeShipping: true, reviewCount: 210, url4910: 'https://www.4910.kr/search?keyword=470091' },
+          { sellerName: '시부야편집샵', price4910: 124500, ship4910: 0, freeShipping: false, reviewCount: 44, url4910: 'https://www.4910.kr/search?keyword=470091' }
         ],
-        note: '공홈 3XL·4XL 품절 · 4910 일본재고 보유'
+        note: '공홈 3XL·4XL 품절'
       },
       {
         id: 'item-2',
@@ -1068,27 +1215,47 @@
         priceTag: '기간한정',
         price4910: 58900,
         ship4910: 0,
+        firstSeenAt: '2026-12-04',
         priceHistory: [79900, 79900, 79900, 69900, 69900],
-        uniqloStock: { XL: true, XXL: true, '3XL': true, '4XL': false },
-        stock4910: { XL: true, XXL: true, '3XL': true, '4XL': true },
+        priceLog: [
+          { d: '2026-12-04', u: 79900, p: 62900 },
+          { d: '2026-12-08', u: 79900, p: 60900 },
+          { d: '2026-12-11', u: 69900, p: 59900 },
+          { d: '2026-12-14', u: 69900, p: 58900 }
+        ],
+        uniqloStock: { M: true, L: true, XL: true, XXL: true, '3XL': true, '4XL': false },
+        stock4910: null,
         seller: { name: '긴자직구몰', avgDays: 8, salesCount: 920 },
-        note: '경량 아우터 · 무료배송 판매자'
+        offers4910: [
+          { sellerName: '긴자직구몰', price4910: 58900, ship4910: 0, freeShipping: true, reviewCount: 920, url4910: 'https://www.4910.kr/search?keyword=470118' },
+          { sellerName: '도쿄셀렉트', price4910: 61200, ship4910: 0, freeShipping: true, reviewCount: 410, url4910: 'https://www.4910.kr/search?keyword=470118' }
+        ],
+        note: '경량 아우터'
       },
       {
         id: 'item-3',
-        name: 'MEN 웜 이지 팬츠',
-        code: '470549',
+        name: 'MEN 배럴진(코듀로이)',
+        code: '479812',
         category: '팬츠',
         favorite: false,
-        uniqloPrice: 59900,
-        priceTag: '정가',
-        price4910: 48500,
+        uniqloPrice: 49900,
+        priceTag: '기간한정',
+        price4910: 41500,
         ship4910: 0,
-        priceHistory: [59900, 59900, 59900, 59900, 59900],
-        uniqloStock: { '95': true, '100': false, '105': false, XL: true, XXL: false, '3XL': false, '4XL': false },
-        stock4910: { '95': true, '100': true, '105': true, XL: true, XXL: true, '3XL': true, '4XL': false },
+        firstSeenAt: '2026-12-13',
+        priceHistory: [59900, 49900],
+        priceLog: [
+          { d: '2026-12-13', u: 59900, p: 43000 },
+          { d: '2026-12-14', u: 49900, p: 41500 }
+        ],
+        uniqloStock: { '28': true, '30': true, '32': true, '34': true, '36': true, '38': false },
+        stock4910: null,
         seller: { name: '오사카맨즈', avgDays: 9, salesCount: 640 },
-        note: '허리 100·105 공홈 품절 · 4910 재고 있음'
+        offers4910: [
+          { sellerName: '오사카맨즈', price4910: 41500, ship4910: 0, freeShipping: true, reviewCount: 640, url4910: 'https://www.4910.kr/search?keyword=479812' },
+          { sellerName: '도쿄데님', price4910: 43900, ship4910: 0, freeShipping: false, reviewCount: 88, url4910: 'https://www.4910.kr/search?keyword=479812' }
+        ],
+        note: '인치 사이즈(28~38) 전용 하의 예시'
       },
       {
         id: 'item-4',
@@ -1100,30 +1267,23 @@
         priceTag: '기간한정',
         price4910: 34900,
         ship4910: 0,
-        priceHistory: [49900, 49900, 49900, 39900, 39900],
+        firstSeenAt: '2026-12-06',
+        priceHistory: [49900, 49900, 39900],
+        priceLog: [
+          { d: '2026-12-06', u: 49900, p: 36900 },
+          { d: '2026-12-10', u: 39900, p: 35500 },
+          { d: '2026-12-14', u: 39900, p: 34900 }
+        ],
         uniqloStock: { XL: true, XXL: true, '3XL': true, '4XL': true },
-        stock4910: { XL: true, XXL: true, '3XL': false, '4XL': false },
+        stock4910: null,
         seller: { name: 'JP럭셔리', avgDays: 26, salesCount: 74 },
+        offers4910: [
+          { sellerName: 'JP럭셔리', price4910: 34900, ship4910: 0, freeShipping: false, reviewCount: 74, url4910: 'https://www.4910.kr/search?keyword=470077' }
+        ],
         note: '배송 지연 후기 많은 판매자 예시'
       },
       {
         id: 'item-5',
-        name: 'MEN 히트텍 울트라 웜 크루넥T (긴팔)',
-        code: '469748',
-        category: '히트텍',
-        favorite: false,
-        uniqloPrice: 29900,
-        priceTag: '기간한정',
-        price4910: 25900,
-        ship4910: 0,
-        priceHistory: [34900, 34900, 34900, 29900, 29900],
-        uniqloStock: { XL: true, XXL: true, '3XL': true, '4XL': false },
-        stock4910: { XL: true, XXL: true, '3XL': true, '4XL': true },
-        seller: { name: '도쿄셀렉트', avgDays: 7, salesCount: 1480 },
-        note: '공홈 39,900원 미만 배송비 3,000원 발생'
-      },
-      {
-        id: 'item-6',
         name: 'MEN 코듀로이 볼륨 팬츠',
         code: '471102',
         category: '팬츠',
@@ -1132,45 +1292,60 @@
         priceTag: '가격인하',
         price4910: 44500,
         ship4910: 0,
-        priceHistory: [59900, 49900, 49900, 44900, 39900],
-        uniqloStock: { '95': true, '100': true, '105': false, XL: true, XXL: true, '3XL': false, '4XL': false },
-        stock4910: { '95': true, '100': true, '105': true, XL: true, XXL: true, '3XL': true, '4XL': false },
+        firstSeenAt: '2026-12-02',
+        priceHistory: [59900, 49900, 44900, 39900],
+        priceLog: [
+          { d: '2026-12-02', u: 59900, p: 46000 },
+          { d: '2026-12-07', u: 49900, p: 45000 },
+          { d: '2026-12-14', u: 39900, p: 44500 }
+        ],
+        uniqloStock: { '85': true, '91': true, '95': true, '100': true, '105': false },
+        stock4910: null,
         seller: { name: '긴자직구몰', avgDays: 8, salesCount: 920 },
+        offers4910: [
+          { sellerName: '긴자직구몰', price4910: 44500, ship4910: 0, freeShipping: true, reviewCount: 920, url4910: 'https://www.4910.kr/search?keyword=471102' }
+        ],
         note: '공홈 가격인하로 4910보다 저렴해진 역전 품목'
       },
       {
-        id: 'item-7',
-        name: 'MEN 히트텍 크루넥T (긴팔)',
-        code: '469745',
-        category: '히트텍',
+        id: 'item-6',
+        name: 'WOMEN 캐시미어 크루넥 스웨터',
+        code: '469412',
+        category: '니트/후리스',
         favorite: false,
-        uniqloPrice: 14900,
+        uniqloPrice: 89900,
         priceTag: '기간한정',
-        price4910: 13900,
+        price4910: null,
         ship4910: 0,
-        priceHistory: [16900, 16900, 16900, 14900, 14900],
-        uniqloStock: { XL: true, XXL: true, '3XL': true, '4XL': true },
-        stock4910: { XL: true, XXL: true, '3XL': true, '4XL': true },
-        seller: { name: '오사카맨즈', avgDays: 9, salesCount: 640 },
-        note: '공홈 정가 16,900원 · 1장 단품 시 4910 무료배송 유리'
+        firstSeenAt: '2026-12-14',
+        priceHistory: [89900],
+        priceLog: [
+          { d: '2026-12-14', u: 89900, p: null }
+        ],
+        uniqloStock: { S: true, M: true, L: true, XL: true },
+        stock4910: null,
+        seller: null,
+        offers4910: [],
+        note: '4910 미등록 예시'
       }
     ];
 
     let state = {
       items: loadItems(),
       hiddenSellers: loadHiddenSellers(),
+      watchlist: loadWatchlist(),
       activeTab: 'compare',
       gender: 'all',
       section: 'all',
       quickFilter: 'none',
       onlyMySize: false,
       myTopSizes: ['XL', 'XXL', '3XL', '4XL'],
-      myBottomSizes: ['XL', 'XXL', '3XL', '4XL', '95', '100', '105'],
+      myBottomSizes: ['XL', 'XXL', '3XL', '4XL', '34', '36', '38', '95', '100', '105'],
       chartMode: 'bar',
       chartSelectedCode: null,
       selectedColorByItem: {},
-      uniqloShipMode: 'delivery',
-      couponPct: 10,
+      expandedOffersByItem: {},
+      couponPct: 0,
       points4910: 0,
       exchangeRate: 1342.82,
       search: '',
@@ -1186,11 +1361,68 @@
     function cloneItem(item) {
       return {
         ...item,
-        priceHistory: Array.isArray(item.priceHistory) ? [...item.priceHistory] : [item.uniqloPrice],
+        price4910: (item.price4910 != null && Number(item.price4910) > 0) ? Number(item.price4910) : null,
+        priceHistory: Array.isArray(item.priceHistory) ? [...item.priceHistory] : [Number(item.uniqloPrice) || 0],
+        priceLog: Array.isArray(item.priceLog) ? item.priceLog.map(x => ({ ...x })) : [],
+        offers4910: Array.isArray(item.offers4910) ? item.offers4910.map(x => ({ ...x })) : [],
         uniqloStock: { ...(item.uniqloStock || {}) },
-        stock4910: { ...(item.stock4910 || {}) },
-        seller: { ...(item.seller || { name: '미지정', avgDays: 10, salesCount: 100 }) }
+        stock4910: null,
+        seller: item.seller ? { ...item.seller } : null
       };
+    }
+
+    function loadWatchlist() {
+      try {
+        const raw = localStorage.getItem(WATCHLIST_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [{ code: '470091', memo: '심리스 다운 파카' }];
+    }
+
+    function saveWatchlist() {
+      try {
+        localStorage.setItem(WATCHLIST_KEY, JSON.stringify(state.watchlist));
+      } catch (e) {}
+    }
+
+    function loadGhToken() {
+      try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveGhToken(tok) {
+      try {
+        if (tok) localStorage.setItem(GH_TOKEN_KEY, tok);
+        else localStorage.removeItem(GH_TOKEN_KEY);
+      } catch (e) {}
+    }
+
+    function formatRelativeUpdated(updatedStr) {
+      if (!updatedStr) return { text: '갱신 전', stale: false };
+      const m = String(updatedStr).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+      if (!m) return { text: '갱신됨', stale: false };
+      const dt = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`);
+      if (Number.isNaN(dt.getTime())) return { text: '갱신됨', stale: false };
+      const diffMin = Math.floor((Date.now() - dt.getTime()) / 60000);
+      if (diffMin < 10) return { text: '방금 갱신', stale: false };
+      if (diffMin < 60) return { text: `${diffMin}분 전`, stale: false };
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return { text: `${diffHr}시간 전`, stale: diffHr >= 18 };
+      const diffDay = Math.floor(diffHr / 24);
+      return { text: `${diffDay}일 전`, stale: diffDay >= 2 };
+    }
+
+    function updateHeaderTimestamp() {
+      const badge = document.getElementById('lastUpdatedBadge');
+      const agoEl = document.getElementById('lastUpdatedAgo');
+      if (badge) badge.textContent = `갱신 · ${state.lastUpdated}`;
+      if (agoEl) {
+        const rel = formatRelativeUpdated(state.lastUpdated);
+        agoEl.textContent = rel.text;
+        agoEl.className = `u49-ago-pill${rel.stale ? ' is-stale' : ''}`;
+      }
     }
 
     function loadItems() {
@@ -1253,53 +1485,77 @@
       return item.category === '팬츠' ? state.myBottomSizes : state.myTopSizes;
     }
 
+    function sortSizeKeys(keys) {
+      return [...keys].sort((a, b) => {
+        const ia = ALL_CANONICAL_SIZES.indexOf(a);
+        const ib = ALL_CANONICAL_SIZES.indexOf(b);
+        if (ia >= 0 && ib >= 0) return ia - ib;
+        if (ia >= 0) return -1;
+        if (ib >= 0) return 1;
+        return String(a).localeCompare(String(b), undefined, { numeric: true });
+      });
+    }
+
     function analyzeStock(item) {
       const targetSizes = getMySizesForItem(item);
       const uStock = item.uniqloStock || {};
-      const pStock = item.stock4910 || {};
-      const availableUniqlo = targetSizes.filter(sz => uStock[sz] === true);
-      const available4910 = targetSizes.filter(sz => pStock[sz] === true);
-      const only4910Sizes = targetSizes.filter(sz => uStock[sz] !== true && pStock[sz] === true);
+      const actualKeys = sortSizeKeys(Object.keys(uStock));
+      const matchedTarget = actualKeys.filter(sz => targetSizes.includes(sz));
+      const displaySizes = matchedTarget.length > 0 ? matchedTarget : actualKeys;
+      const availableUniqlo = displaySizes.filter(sz => uStock[sz] === true);
+      const hasAnyMySize = matchedTarget.length > 0
+        ? matchedTarget.some(sz => uStock[sz] === true)
+        : actualKeys.some(sz => uStock[sz] === true);
       return {
-        targetSizes,
+        displaySizes,
+        actualKeys,
         availableUniqlo,
-        available4910,
-        hasAnyMySize: availableUniqlo.length > 0 || available4910.length > 0,
-        hasOnly4910Stock: only4910Sizes.length > 0,
-        only4910Sizes
+        hasAnyMySize
       };
+    }
+
+    function getNormalizedPriceLog(item) {
+      if (Array.isArray(item.priceLog) && item.priceLog.length > 0) {
+        return item.priceLog.slice(-90).map(e => ({
+          d: String(e.d || ''),
+          u: Number(e.u) || 0,
+          p: (e.p != null && Number(e.p) > 0) ? Number(e.p) : null
+        }));
+      }
+      const hist = Array.isArray(item.priceHistory) && item.priceHistory.length > 0
+        ? item.priceHistory
+        : [Number(item.uniqloPrice) || 0];
+      const today = (state.lastUpdated || '2026-12-14').slice(0, 10);
+      return hist.map((u, idx) => ({
+        d: idx === hist.length - 1 ? today : `기록 ${idx + 1}`,
+        u: Number(u) || 0,
+        p: (idx === hist.length - 1 && item.price4910 != null && Number(item.price4910) > 0) ? Number(item.price4910) : null
+      }));
     }
 
     function analyzePriceTrend(item) {
-      const hist = Array.isArray(item.priceHistory) && item.priceHistory.length > 0
-        ? item.priceHistory
-        : [item.uniqloPrice];
-      const current = Number(item.uniqloPrice) || hist[hist.length - 1] || 0;
-      const maxP = Math.max(...hist, current);
-      const minP = Math.min(...hist, current);
-      const dropFromMax = maxP - current;
+      const log = getNormalizedPriceLog(item);
+      const uVals = log.map(x => x.u).filter(v => v > 0);
+      const pVals = log.map(x => x.p).filter(v => v != null && v > 0);
+      const curU = Number(item.uniqloPrice) || (uVals.length ? uVals[uVals.length - 1] : 0);
+      const curP = (item.price4910 != null && Number(item.price4910) > 0) ? Number(item.price4910) : null;
+      const maxU = uVals.length ? Math.max(...uVals, curU) : curU;
+      const maxP = pVals.length && curP ? Math.max(...pVals, curP) : (curP || 0);
+      const uDrop = maxU > curU ? (maxU - curU) : 0;
+      const pDrop = (curP && maxP > curP) ? (maxP - curP) : 0;
+      let isNew = log.length <= 1;
+      if (!isNew && item.firstSeenAt) {
+        const fs = new Date(`${item.firstSeenAt}T00:00:00+09:00`);
+        if (!Number.isNaN(fs.getTime()) && (Date.now() - fs.getTime()) <= 3 * 86400000) isNew = true;
+      }
       return {
-        hist,
-        dropFromMax,
-        isDropped: dropFromMax > 0,
-        isLowest: hist.length >= 2 && current <= minP && dropFromMax > 0
+        log,
+        daysCount: log.length,
+        uDrop,
+        pDrop,
+        isDropped: uDrop > 0 || pDrop > 0,
+        isNew
       };
-    }
-
-    function buildSparklineSvg(hist) {
-      if (!Array.isArray(hist) || hist.length < 2) return '';
-      const w = 56, h = 18, pad = 2;
-      const min = Math.min(...hist);
-      const max = Math.max(...hist);
-      const span = max - min || 1;
-      const pts = hist.map((v, i) => {
-        const x = pad + (i / (hist.length - 1)) * (w - pad * 2);
-        const y = h - pad - ((v - min) / span) * (h - pad * 2);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(' ');
-      const down = hist[hist.length - 1] < hist[0];
-      const stroke = down ? '#0f766e' : '#a8a29e';
-      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="shrink-0" aria-hidden="true"><polyline fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}" /></svg>`;
     }
 
     function calculateMetrics(item, opts) {
@@ -1310,15 +1566,30 @@
       const uniqloCoupon = Math.max(0, Number(opts.uniqloCoupon) || 0);
 
       const uniqloGoods = (Number(item.uniqloPrice) || 0) * qty;
-      let uniqloShip = 0;
-      if (typeof opts.uniqloShipOverride === 'number') {
-        uniqloShip = Math.max(0, opts.uniqloShipOverride);
-      } else if (opts.uniqloShipMode === 'delivery') {
-        uniqloShip = uniqloGoods >= 39900 ? 0 : 3000;
-      }
+      const uniqloShip = typeof opts.uniqloShipOverride === 'number' ? Math.max(0, opts.uniqloShipOverride) : 0;
       const uniqloTotal = Math.max(0, uniqloGoods + uniqloShip - uniqloCoupon);
 
-      const raw4910Goods = (Number(item.price4910) || 0) * qty;
+      const has4910 = item.price4910 != null && Number(item.price4910) > 0;
+      if (!has4910) {
+        return {
+          has4910: false,
+          uniqloShip,
+          uniqloTotal,
+          discounted4910Goods: 0,
+          ship4910: 0,
+          goodsUsd: 0,
+          isTaxed: false,
+          duty: 0,
+          vat: 0,
+          customsTotal: 0,
+          total4910: null,
+          diff: null,
+          pct: 0,
+          winner: 'unmatched'
+        };
+      }
+
+      const raw4910Goods = Number(item.price4910) * qty;
       const discounted4910Goods = Math.max(0, Math.round(raw4910Goods * (1 - couponPct / 100)) - points);
       const ship4910 = Math.max(0, Number(item.ship4910) || 0);
       const goodsUsd = discounted4910Goods / rate;
@@ -1341,6 +1612,7 @@
       else if (diff <= -2000) winner = 'uniqlo';
 
       return {
+        has4910: true,
         uniqloShip,
         uniqloTotal,
         discounted4910Goods,
@@ -1402,16 +1674,28 @@
         return `<button type="button" data-size-group="top" data-size="${sz}" class="rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#1c1917] text-[#fffdf9]' : 'border border-[#e4dfd5] bg-[#f5f3ef] text-[#57534e] hover:border-[#1c1917]'}">${sz}</button>`;
       }).join('');
 
-      botEl.innerHTML = ALL_BOTTOM_SIZES.map(sz => {
-        const active = state.myBottomSizes.includes(sz);
-        return `<button type="button" data-size-group="bottom" data-size="${sz}" class="rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#1c1917] text-[#fffdf9]' : 'border border-[#e4dfd5] bg-[#f5f3ef] text-[#57534e] hover:border-[#1c1917]'}">${sz}</button>`;
-      }).join('');
+      const renderBotGroup = (label, arr) => `
+        <div>
+          <p class="mb-1 text-[10px] font-semibold text-[#8c857b]">${label}</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${arr.map(sz => {
+              const active = state.myBottomSizes.includes(sz);
+              return `<button type="button" data-size-group="bottom" data-size="${sz}" class="rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${active ? 'bg-[#1c1917] text-[#fffdf9]' : 'border border-[#e4dfd5] bg-[#f5f3ef] text-[#57534e] hover:border-[#1c1917]'}">${sz}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      botEl.innerHTML = [
+        renderBotGroup('알파벳 (XS~4XL)', BOTTOM_ALPHA_SIZES),
+        renderBotGroup('인치 (22~42)', BOTTOM_INCH_SIZES),
+        renderBotGroup('허리 cm (73~105)', BOTTOM_CM_SIZES)
+      ].join('');
 
       const fmtSizeSummary = (sel, all) => {
         if (!sel.length) return '미선택';
         if (sel.length === all.length) return '전체';
         if (sel.length === 1) return sel[0];
-        return `${sel[0]}~${sel[sel.length - 1]}(${sel.length})`;
+        return `${sel[0]} 외 ${sel.length - 1}`;
       };
       const topText = fmtSizeSummary(state.myTopSizes, ALL_TOP_SIZES);
       const botText = fmtSizeSummary(state.myBottomSizes, ALL_BOTTOM_SIZES);
@@ -1421,21 +1705,21 @@
     function resolveEffectiveItem(item) {
       const rawOffers = Array.isArray(item.offers4910) && item.offers4910.length > 0 ? item.offers4910 : null;
       let effItem = item;
-      let otherOffers = [];
+      let visibleOffers = [];
       let allSellersHidden = false;
 
       if (rawOffers) {
         const visible = rawOffers
-          .filter(o => o && o.sellerName && !state.hiddenSellers.includes(o.sellerName))
+          .filter(o => o && o.sellerName && !state.hiddenSellers.includes(o.sellerName) && Number(o.price4910) > 0)
           .sort((a, b) => ((Number(a.price4910) || 0) + (Number(a.ship4910) || 0)) - ((Number(b.price4910) || 0) + (Number(b.ship4910) || 0)) || (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0));
         if (visible.length === 0) {
           allSellersHidden = true;
         } else {
+          visibleOffers = visible;
           const best = visible[0];
-          otherOffers = visible.slice(1);
           effItem = {
             ...item,
-            price4910: Number(best.price4910) || item.price4910,
+            price4910: Number(best.price4910),
             ship4910: Number(best.ship4910) || 0,
             url4910: best.url4910 || item.url4910 || '',
             seller: {
@@ -1445,10 +1729,19 @@
             }
           };
         }
-      } else {
-        const sellerName = (item.seller && item.seller.name) || '';
-        if (sellerName && state.hiddenSellers.includes(sellerName)) {
+      } else if (item.price4910 != null && Number(item.price4910) > 0) {
+        const sellerName = (item.seller && item.seller.name) || '4910 판매자';
+        if (state.hiddenSellers.includes(sellerName)) {
           allSellersHidden = true;
+        } else {
+          visibleOffers = [{
+            sellerName,
+            price4910: Number(item.price4910),
+            ship4910: Number(item.ship4910) || 0,
+            freeShipping: true,
+            reviewCount: (item.seller && item.seller.salesCount) || 0,
+            url4910: item.url4910 || ''
+          }];
         }
       }
 
@@ -1466,21 +1759,20 @@
         };
       }
 
-      return { effItem, otherOffers, allSellersHidden, variants, activeColorIdx, activeColor };
+      return { effItem, visibleOffers, allSellersHidden, variants, activeColorIdx, activeColor };
     }
 
     function getEnrichedItems() {
       return state.items.map(rawItem => {
-        const { effItem, otherOffers, allSellersHidden, variants, activeColorIdx, activeColor } = resolveEffectiveItem(rawItem);
+        const { effItem, visibleOffers, allSellersHidden, variants, activeColorIdx, activeColor } = resolveEffectiveItem(rawItem);
         return {
           item: effItem,
-          otherOffers,
+          visibleOffers,
           allSellersHidden,
           variants,
           activeColorIdx,
           activeColor,
           metrics: calculateMetrics(effItem, {
-            uniqloShipMode: state.uniqloShipMode,
             couponPct: state.couponPct,
             points4910: state.points4910,
             exchangeRate: state.exchangeRate
@@ -1495,9 +1787,9 @@
       const q = state.search.trim().toLowerCase();
       const all = getEnrichedItems();
 
-      const filtered = all.filter(({ item, allSellersHidden, metrics, stock, trend }) => {
+      const filtered = all.filter(({ item, visibleOffers, allSellersHidden, metrics, stock, trend }) => {
         if (allSellersHidden) return false;
-        const sellerName = (item.seller && item.seller.name) || '';
+        const sellerNames = visibleOffers.map(o => o.sellerName).join(' ');
 
         if (!matchesGenderFilter(item, state.gender)) return false;
         if (state.section === 'favorite' && !item.favorite) return false;
@@ -1506,18 +1798,18 @@
 
         if (state.onlyMySize && !stock.hasAnyMySize) return false;
 
-        if (state.quickFilter === 'save10k' && !(stock.hasAnyMySize && metrics.diff >= 10000)) return false;
-        if (state.quickFilter === 'only4910' && !stock.hasOnly4910Stock) return false;
+        if (state.quickFilter === 'save10k' && !(stock.hasAnyMySize && metrics.has4910 && metrics.diff >= 10000)) return false;
+        if (state.quickFilter === 'matched4910' && !metrics.has4910) return false;
         if (state.quickFilter === 'priceDrop' && !trend.isDropped) return false;
         if (state.quickFilter === 'uniqloWin' && metrics.winner !== 'uniqlo') return false;
 
         if (q) {
-          const hay = `${item.name} ${item.code} ${item.category} ${sellerName} ${item.note || ''}`.toLowerCase();
+          const hay = `${item.name} ${item.code} ${item.category} ${sellerNames} ${item.note || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         if (state.category !== 'all' && item.category !== state.category) return false;
         if (state.winner === '4910' && metrics.winner !== '4910') return false;
-        if (state.winner === 'uniqlo' && metrics.winner === '4910') return false;
+        if (state.winner === 'uniqlo' && metrics.winner !== 'uniqlo') return false;
         if (state.winner === 'customs' && !metrics.isTaxed) return false;
         return true;
       });
@@ -1526,11 +1818,22 @@
         if (state.section === 'all' && a.item.favorite !== b.item.favorite) {
           return a.item.favorite ? -1 : 1;
         }
-        if (state.sort === 'diffDesc') return b.metrics.diff - a.metrics.diff;
-        if (state.sort === 'pctDesc') return b.metrics.pct - a.metrics.pct;
-        if (state.sort === 'fastShip') return ((a.item.seller && a.item.seller.avgDays) || 99) - ((b.item.seller && b.item.seller.avgDays) || 99);
+        if (state.sort === 'diffDesc') {
+          if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
+          return (b.metrics.diff ?? -1e12) - (a.metrics.diff ?? -1e12);
+        }
+        if (state.sort === 'pctDesc') {
+          if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
+          return (b.metrics.pct ?? -1e12) - (a.metrics.pct ?? -1e12);
+        }
+        if (state.sort === 'fastShip') {
+          return ((a.item.seller && a.item.seller.avgDays) || 99) - ((b.item.seller && b.item.seller.avgDays) || 99);
+        }
         if (state.sort === 'uniqloAsc') return a.metrics.uniqloTotal - b.metrics.uniqloTotal;
-        if (state.sort === 'p4910Asc') return a.metrics.total4910 - b.metrics.total4910;
+        if (state.sort === 'p4910Asc') {
+          if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
+          return (a.metrics.total4910 ?? 1e12) - (b.metrics.total4910 ?? 1e12);
+        }
         return 0;
       });
 
@@ -1538,17 +1841,14 @@
     }
 
     function renderTodayPick(allEnriched) {
-      const genderScoped = allEnriched.filter(x => matchesGenderFilter(x.item, state.gender));
-      const visible = genderScoped.filter(x => {
-        const sName = (x.item.seller && x.item.seller.name) || '';
-        return !state.hiddenSellers.includes(sName) && x.stock.hasAnyMySize;
-      });
-      const pool = visible.length > 0 ? visible : (genderScoped.length > 0 ? genderScoped : allEnriched);
+      const genderScoped = allEnriched.filter(x => matchesGenderFilter(x.item, state.gender) && !x.allSellersHidden && x.metrics.has4910);
+      const visible = genderScoped.filter(x => x.stock.hasAnyMySize);
+      const pool = visible.length > 0 ? visible : (genderScoped.length > 0 ? genderScoped : allEnriched.filter(x => x.metrics.has4910));
       if (pool.length === 0) return;
 
-      const sorted = [...pool].sort((a, b) => b.metrics.diff - a.metrics.diff);
+      const sorted = [...pool].sort((a, b) => (b.metrics.diff ?? -1e12) - (a.metrics.diff ?? -1e12));
       const best = sorted[0];
-      const seller = best.item.seller || { name: '판매자', avgDays: 9, salesCount: 100 };
+      const seller = best.item.seller || { name: '판매자', avgDays: 0, salesCount: 0 };
 
       const heroThumbEl = document.getElementById('todayPickThumb');
       heroThumbEl.onerror = () => { heroThumbEl.onerror = null; heroThumbEl.src = getFallbackThumb(best.item.category); };
@@ -1558,11 +1858,8 @@
         ? `4910 ${formatWon(best.metrics.diff)} 절약 (-${best.metrics.pct.toFixed(1)}%)`
         : `공홈 ${formatWon(Math.abs(best.metrics.diff))} 저렴`;
 
-      const onlyText = best.stock.hasOnly4910Stock
-        ? ` · 공홈 품절(${best.stock.only4910Sizes.join('/')}) 4910 단독`
-        : '';
       document.getElementById('todayPickSub').textContent =
-        `공홈 ${formatWon(best.metrics.uniqloTotal)} vs 4910 ${formatWon(best.metrics.total4910)} · ${formatSellerMetaShort(seller)}${onlyText}`;
+        `공홈 ${formatWon(best.metrics.uniqloTotal)} vs 4910 ${formatWon(best.metrics.total4910)} · ${formatSellerMetaShort(seller)}`;
 
       const targetCode = best.item.code || best.item.name;
       document.getElementById('todayPickFocusBtn').dataset.code = targetCode;
@@ -1570,38 +1867,52 @@
     }
 
     function renderCompareView() {
+      updateHeaderTimestamp();
+      const wlCountEl = document.getElementById('watchlistCountPill');
+      if (wlCountEl) wlCountEl.textContent = String(state.watchlist.length);
+
       const allEnriched = getEnrichedItems();
       renderTodayPick(allEnriched);
       const list = getFilteredAndSorted();
 
       document.getElementById('simSummaryText').textContent =
-        `쿠폰 ${state.couponPct}% · ${state.uniqloShipMode === 'pickup' ? '매장픽업' : '무배 39,900↑'}`;
+        `추가 쿠폰 ${state.couponPct}%${state.points4910 > 0 ? ` · 적립금 ${formatWon(state.points4910)}` : ''}`;
 
       const hiddenBar = document.getElementById('hiddenSellersBar');
+      const quickRestoreBtn = document.getElementById('quickRestoreSellersBtn');
       if (state.hiddenSellers.length > 0) {
         hiddenBar.classList.remove('hidden');
         hiddenBar.classList.add('flex');
         document.getElementById('hiddenSellersText').textContent = `숨긴 4910 판매자: ${state.hiddenSellers.join(', ')}`;
+        if (quickRestoreBtn) {
+          quickRestoreBtn.classList.remove('hidden');
+          quickRestoreBtn.classList.add('inline-flex');
+          quickRestoreBtn.textContent = `숨긴 판매자 ${state.hiddenSellers.length}곳 복원`;
+        }
       } else {
         hiddenBar.classList.add('hidden');
         hiddenBar.classList.remove('flex');
+        if (quickRestoreBtn) {
+          quickRestoreBtn.classList.add('hidden');
+          quickRestoreBtn.classList.remove('inline-flex');
+        }
       }
 
-      const win4910Count = list.filter(x => x.metrics.winner === '4910').length;
-      const only4910Count = list.filter(x => x.stock.hasOnly4910Stock).length;
+      const matchedList = list.filter(x => x.metrics.has4910);
+      const win4910Count = matchedList.filter(x => x.metrics.winner === '4910').length;
+      const winUniqloCount = matchedList.filter(x => x.metrics.winner === 'uniqlo').length;
       let maxSave = 0, maxSaveName = '-';
-      list.forEach(({ item, metrics }) => {
-        const absDiff = Math.abs(metrics.diff);
-        if (absDiff > maxSave) {
-          maxSave = absDiff;
+      matchedList.forEach(({ item, metrics }) => {
+        if (metrics.diff > maxSave) {
+          maxSave = metrics.diff;
           maxSaveName = item.name;
         }
       });
 
       document.getElementById('kpiTotalCount').textContent = `${list.length}개`;
       document.getElementById('kpi4910Win').textContent = `${win4910Count}개`;
-      document.getElementById('kpiUniqloWin').textContent = `${list.length - win4910Count}개`;
-      document.getElementById('kpiOnly4910Stock').textContent = `${only4910Count}개`;
+      document.getElementById('kpiUniqloWin').textContent = `${winUniqloCount}개`;
+      document.getElementById('kpiMatched4910').textContent = `${matchedList.length}개`;
       document.getElementById('kpiMaxSave').textContent = formatWon(maxSave);
       document.getElementById('kpiMaxSaveItem').textContent = maxSaveName;
 
@@ -1637,60 +1948,100 @@
         emptyEl.classList.remove('hidden');
       } else {
         emptyEl.classList.add('hidden');
-        container.innerHTML = list.map(({ item, otherOffers, variants, activeColorIdx, activeColor, metrics, stock, trend }) => {
+        container.innerHTML = list.map(({ item, visibleOffers, variants, activeColorIdx, activeColor, metrics, stock, trend }) => {
           const thumbSrc = getThumbSrc(item);
           const fallbackThumb = getFallbackThumb(item.category);
           const swatches = CATEGORY_SWATCHES[item.category] || CATEGORY_SWATCHES['기타'];
-          const maxPrice = Math.max(metrics.uniqloTotal, metrics.total4910, 1);
+          const maxPrice = metrics.has4910
+            ? Math.max(metrics.uniqloTotal, metrics.total4910, 1)
+            : Math.max(metrics.uniqloTotal, 1);
           const uniqloPctBar = Math.max(14, Math.round((metrics.uniqloTotal / maxPrice) * 100));
-          const p4910PctBar = Math.max(14, Math.round((metrics.total4910 / maxPrice) * 100));
+          const p4910PctBar = metrics.has4910 ? Math.max(14, Math.round((metrics.total4910 / maxPrice) * 100)) : 0;
 
-          const seller = item.seller || { name: '판매자 미지정', avgDays: 10, salesCount: 0 };
-          const isSlowSeller = seller.avgDays >= 18;
-          const isLowSales = seller.salesCount < 100;
+          const bestPrice = metrics.has4910 ? Math.min(metrics.uniqloTotal, metrics.total4910) : metrics.uniqloTotal;
+          const bestLabel = !metrics.has4910
+            ? '4910 미등록 · 공홈 기준'
+            : metrics.winner === '4910'
+              ? `4910 최저 · ${formatWon(metrics.diff)} 절약 (-${metrics.pct.toFixed(1)}%)`
+              : metrics.winner === 'uniqlo'
+                ? `공홈 최저 · ${formatWon(Math.abs(metrics.diff))} 절약`
+                : '가격 비슷 · 공홈 추천';
+          const bestColor = !metrics.has4910
+            ? 'text-[#8c857b]'
+            : metrics.winner === '4910'
+              ? 'text-[#0f766e]'
+              : metrics.winner === 'uniqlo'
+                ? 'text-[#b91c1c]'
+                : 'text-[#57534e]';
 
-          const bestPrice = Math.min(metrics.uniqloTotal, metrics.total4910);
-          const bestLabel = metrics.winner === '4910'
-            ? `4910 최저 · ${formatWon(metrics.diff)} 절약 (-${metrics.pct.toFixed(1)}%)`
-            : metrics.winner === 'uniqlo'
-              ? `공홈 최저 · ${formatWon(Math.abs(metrics.diff))} 절약`
-              : `가격 비슷 · 공홈 추천`;
-          const bestColor = metrics.winner === '4910'
-            ? 'text-[#0f766e]'
-            : metrics.winner === 'uniqlo'
-              ? 'text-[#b91c1c]'
-              : 'text-[#57534e]';
+          const histBadges = [];
+          if (trend.uDrop > 0) {
+            histBadges.push(`<button type="button" data-action="open-history" data-id="${escapeHtml(item.id)}" class="u49-hist-pill is-u" title="공홈 가격 변동 이력 보기">공홈 ↓${formatWon(trend.uDrop)}</button>`);
+          }
+          if (trend.pDrop > 0) {
+            histBadges.push(`<button type="button" data-action="open-history" data-id="${escapeHtml(item.id)}" class="u49-hist-pill is-p" title="4910 가격 변동 이력 보기">4910 ↓${formatWon(trend.pDrop)}</button>`);
+          }
+          if (histBadges.length === 0) {
+            histBadges.push(`<button type="button" data-action="open-history" data-id="${escapeHtml(item.id)}" class="u49-hist-pill is-new" title="가격 추이 보기">${trend.isNew ? 'NEW' : `추이 ${trend.daysCount}일`}</button>`);
+          }
 
-          const only4910Badge = stock.hasOnly4910Stock
-            ? `<span class="rounded-md bg-[#fef3c7] px-1.5 py-0.5 text-[10px] font-bold text-[#92400e]">4910 단독(${stock.only4910Sizes.join('/')})</span>`
-            : '';
-
-          const trendText = trend.isDropped
-            ? `<span class="text-[10px] font-bold text-[#0f766e]">▼ ${formatWon(trend.dropFromMax)}${trend.isLowest ? ' 최저' : ''}</span>`
-            : '';
-
-          const sizeChipsHtml = stock.targetSizes.map(sz => {
+          const sizeChipsHtml = stock.displaySizes.map(sz => {
             const uOk = item.uniqloStock && item.uniqloStock[sz] === true;
-            const pOk = item.stock4910 && item.stock4910[sz] === true;
-            if (!uOk && pOk) {
-              return `<span class="rounded bg-[#fef3c7] px-1.5 py-0.5 text-[10px] font-bold text-[#92400e]" title="공홈 품절 · 4910 재고있음">${sz} 4910만</span>`;
+            if (uOk) {
+              return `<span class="rounded bg-[#efece6] px-1.5 py-0.5 text-[10px] font-semibold text-[#1c1917]">${escapeHtml(sz)}</span>`;
             }
-            if (uOk && pOk) {
-              return `<span class="rounded bg-[#efece6] px-1.5 py-0.5 text-[10px] font-semibold text-[#1c1917]">${sz}</span>`;
-            }
-            if (uOk && !pOk) {
-              return `<span class="rounded border border-[#e4dfd5] px-1.5 py-0.5 text-[10px] font-medium text-[#b91c1c]">${sz} 공홈만</span>`;
-            }
-            return `<span class="px-1 py-0.5 text-[10px] text-[#c4bdb2] line-through">${sz}</span>`;
+            return `<span class="px-1 py-0.5 text-[10px] text-[#c4bdb2] line-through">${escapeHtml(sz)}</span>`;
           }).join('');
 
-          const uniqloSearchUrl = `https://www.uniqlo.com/kr/ko/search?q=${encodeURIComponent(item.code || item.name)}`;
-          const p4910SearchUrl = (item.url4910 && item.url4910.startsWith('http')) ? item.url4910 : `https://4910.kr/search?keyword=${encodeURIComponent('유니클로 ' + (item.code || item.name))}`;
+          const uniqloSearchUrl = (item.urlUniqlo && item.urlUniqlo.startsWith('http'))
+            ? item.urlUniqlo
+            : `https://www.uniqlo.com/kr/ko/search?q=${encodeURIComponent(item.code || item.name)}`;
+          const p4910AllSearchUrl = `https://www.4910.kr/search?keyword=${encodeURIComponent(item.code || item.name)}`;
+
+          const isExpanded = Boolean(state.expandedOffersByItem[item.id]);
+          const shownOffers = isExpanded ? visibleOffers : visibleOffers.slice(0, 3);
+          const hiddenCount = Math.max(0, visibleOffers.length - 3);
+
+          const offersHtml = visibleOffers.length > 0 ? `
+            <div class="u49-offers-box" aria-label="4910 판매자 목록">
+              ${shownOffers.map((of, idx) => {
+                const isBest = idx === 0;
+                const offerEffPrice = Math.max(0, Math.round((Number(of.price4910) || 0) * (1 - state.couponPct / 100) - state.points4910)) + (Number(of.ship4910) || 0);
+                const offerUrl = (of.url4910 && of.url4910.startsWith('http')) ? of.url4910 : p4910AllSearchUrl;
+                const revText = Number(of.reviewCount) > 0 ? `· 리뷰 ${Number(of.reviewCount).toLocaleString('ko-KR')}` : '';
+                const shipWarn = of.freeShipping === false ? '<span class="u49-offer-ship-warn">배송비 확인</span>' : '';
+                return `
+                  <div class="u49-offer-row ${isBest ? 'is-best' : ''}">
+                    <a href="${escapeHtml(offerUrl)}" target="_blank" rel="noopener noreferrer" class="u49-offer-link">
+                      <span class="flex min-w-0 items-center gap-1.5">
+                        ${isBest ? '<span class="u49-offer-badge-best">최저</span>' : ''}
+                        <span class="truncate ${isBest ? 'font-bold text-[#1c1917]' : 'font-semibold'}">${escapeHtml(of.sellerName)}</span>
+                        ${revText ? `<span class="shrink-0 text-[10px] font-normal text-[#8c857b]">${revText}</span>` : ''}
+                        ${shipWarn}
+                      </span>
+                      <span class="u49-offer-price">${formatWon(offerEffPrice)} ↗</span>
+                    </a>
+                    <button type="button" data-action="hide-seller" data-seller="${escapeHtml(of.sellerName)}" class="u49-offer-hide-btn" title="'${escapeHtml(of.sellerName)}' 숨기기">숨김</button>
+                  </div>
+                `;
+              }).join('')}
+              ${hiddenCount > 0 ? `
+                <button type="button" data-action="toggle-offers" data-id="${escapeHtml(item.id)}" class="u49-offers-more-btn">
+                  ${isExpanded ? '판매자 목록 접기 ▲' : `+ 다른 판매자 ${hiddenCount}곳 더 보기`}
+                </button>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="u49-offers-box">
+              <div class="rounded-lg bg-[#f5f3ef] px-3 py-2 text-[11px] text-[#8c857b]">
+                4910 자동 매칭 결과 없음 · 하단 <strong>4910 전체 검색</strong>으로 직접 확인할 수 있습니다.
+              </div>
+            </div>
+          `;
 
           return `
             <article class="card-warm flex flex-col justify-between rounded-2xl p-4 transition duration-200 hover:border-[#c9c2b5] sm:p-5 ${item.favorite ? 'ring-1 ring-[#1c1917]/15' : ''}">
               <div>
-                <!-- 상단: 88px 썸네일 + 정갈한 메타 -->
                 <div class="flex items-start gap-4">
                   <div class="relative h-[88px] w-[88px] shrink-0 overflow-hidden rounded-xl border border-[#e4dfd5] bg-[#1c1917]">
                     <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackThumb}';" class="h-full w-full object-cover" />
@@ -1698,58 +2049,47 @@
                   </div>
 
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-start justify-between gap-2">
-                      <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex min-w-0 items-center gap-1.5 overflow-hidden">
                         ${renderGenderBadge(getItemGender(item))}
-                        <span class="text-[11px] font-bold text-[#8c857b]">${escapeHtml(item.category)}</span>
-                        ${item.code ? `
-                          <button type="button" data-action="copy-code" data-code="${escapeHtml(item.code)}" class="font-mono text-[10px] text-[#8c857b] underline decoration-[#d6d0c4] hover:text-[#1c1917]" title="6자리 품번 복사">
-                            #${escapeHtml(item.code)}
-                          </button>
-                        ` : ''}
-                        ${only4910Badge}
+                        <span class="truncate text-[11px] font-bold text-[#8c857b]">${escapeHtml(item.category)}</span>
+                        ${item.code ? `<span class="shrink-0 font-mono text-[10px] text-[#8c857b]">#${escapeHtml(item.code)}</span>` : ''}
                       </div>
 
-                      <div class="flex shrink-0 items-center gap-0.5">
-                        <button type="button" data-action="toggle-fav" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1 transition ${item.favorite ? 'text-[#b91c1c]' : 'text-[#c4bdb2] hover:text-[#57534e]'}" title="즐겨찾기">
+                      <div class="flex shrink-0 items-center gap-1">
+                        ${item.code ? `
+                          <button type="button" data-action="copy-code" data-code="${escapeHtml(item.code)}" class="inline-flex items-center gap-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2 py-1 text-[10px] font-bold text-[#57534e] transition hover:border-[#1c1917] hover:text-[#1c1917]" title="6자리 품번 복사">
+                            <i data-lucide="copy" class="h-3 w-3"></i>
+                            <span>복사</span>
+                          </button>
+                        ` : ''}
+                        <button type="button" data-action="toggle-fav" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1 transition ${item.favorite ? 'text-[#b91c1c]' : 'text-[#c4bdb2] hover:text-[#57534e]'}" title="관심 품번(즐겨찾기)">
                           <i data-lucide="star" class="h-4 w-4 ${item.favorite ? 'fill-[#b91c1c]' : ''}"></i>
-                        </button>
-                        <button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1 text-[#a8a29e] hover:bg-[#efece6] hover:text-[#1c1917]" title="수정">
-                          <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
-                        </button>
-                        <button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1 text-[#a8a29e] hover:bg-[#efece6] hover:text-[#b91c1c]" title="삭제">
-                          <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
                         </button>
                       </div>
                     </div>
 
                     <h3 class="mt-1 truncate text-[15px] font-extrabold tracking-tight text-[#1c1917]">${escapeHtml(item.name)}</h3>
 
-                    <!-- 핵심 최저가 강조 -->
-                    <div class="mt-2 flex items-baseline justify-between gap-2">
-                      <div class="flex items-baseline gap-2">
-                        <span class="text-lg font-extrabold tabular-nums text-[#1c1917]">${formatWon(bestPrice)}</span>
-                        ${trendText}
-                      </div>
-                      ${buildSparklineSvg(trend.hist)}
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                      <span class="text-lg font-extrabold tabular-nums text-[#1c1917]">${formatWon(bestPrice)}</span>
+                      ${histBadges.join('')}
                     </div>
 
-                    <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-xs font-bold ${bestColor}">${bestLabel}</span>
-                      <div class="u49-swatch-group" aria-label="색상 선택">
-                        ${variants ? `
-                          ${activeColor && activeColor.name ? `<span class="u49-color-label">${escapeHtml(activeColor.name)}</span>` : ''}
-                          ${variants.map((v, idx) => `
-                            <button type="button" data-action="select-color" data-id="${escapeHtml(item.id)}" data-color-idx="${idx}" class="u49-swatch-btn ${idx === activeColorIdx ? 'is-active' : ''}" style="background-color:${escapeHtml(v.hex || '#8c857b')}" title="${escapeHtml((v.code ? v.code + ' ' : '') + (v.name || '색상'))}" aria-label="${escapeHtml(v.name || '색상 선택')}"></button>
-                          `).join('')}
-                        ` : swatches.map(hex => `<span class="u49-swatch-btn" style="background-color:${hex};cursor:default"></span>`).join('')}
-                      </div>
-                    </div>
+                    <p class="mt-1 truncate text-xs font-bold ${bestColor}">${bestLabel}</p>
                   </div>
                 </div>
 
-                <!-- 미니멀 듀얼 가격 비교 바 -->
-                <div class="mt-4 space-y-2 rounded-xl bg-[#f5f3ef]/80 px-3.5 py-3">
+                <div class="u49-swatch-strip mt-2.5" aria-label="색상 선택">
+                  ${variants ? `
+                    ${activeColor && activeColor.name ? `<span class="u49-color-label">${escapeHtml(activeColor.name)}</span>` : ''}
+                    ${variants.map((v, idx) => `
+                      <button type="button" data-action="select-color" data-id="${escapeHtml(item.id)}" data-color-idx="${idx}" class="u49-swatch-btn ${idx === activeColorIdx ? 'is-active' : ''}" style="background-color:${escapeHtml(v.hex || '#8c857b')}" title="${escapeHtml((v.code ? v.code + ' ' : '') + (v.name || '색상'))}" aria-label="${escapeHtml(v.name || '색상 선택')}"></button>
+                    `).join('')}
+                  ` : `<span class="u49-color-label">기본 색상</span>` + swatches.map(hex => `<span class="u49-swatch-btn" style="background-color:${hex};cursor:default"></span>`).join('')}
+                </div>
+
+                <div class="mt-2.5 space-y-2 rounded-xl bg-[#f5f3ef]/80 px-3.5 py-3">
                   <div class="flex items-center gap-3">
                     <span class="w-10 shrink-0 text-[11px] font-bold text-[#57534e]">공홈</span>
                     <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e4dfd5]">
@@ -1758,58 +2098,30 @@
                     <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums text-[#1c1917]">${formatWon(metrics.uniqloTotal)}</span>
                   </div>
                   <div class="flex items-center gap-3">
-                    <span class="w-10 shrink-0 text-[11px] font-bold text-[#0f766e]">4910</span>
+                    <span class="w-10 shrink-0 text-[11px] font-bold ${metrics.has4910 ? 'text-[#0f766e]' : 'text-[#8c857b]'}">4910</span>
                     <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e4dfd5]">
-                      <div class="bar-fill h-full rounded-full bg-[#0f766e]" style="width: ${p4910PctBar}%"></div>
+                      ${metrics.has4910 ? `<div class="bar-fill h-full rounded-full bg-[#0f766e]" style="width: ${p4910PctBar}%"></div>` : ''}
                     </div>
-                    <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums text-[#0f766e]">${formatWon(metrics.total4910)}</span>
+                    <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums ${metrics.has4910 ? 'text-[#0f766e]' : 'text-[#8c857b]'}">${metrics.has4910 ? formatWon(metrics.total4910) : '미등록'}</span>
                   </div>
                 </div>
 
-                <!-- 정돈된 2줄 하단 메타: 사이즈 + 판매자 -->
-                <div class="mt-3 space-y-2 text-[11px]">
+                <div class="mt-3 text-[11px]">
                   <div class="flex flex-wrap items-center gap-1">
-                    <span class="mr-1 text-[10px] font-semibold text-[#8c857b]">사이즈</span>
-                    ${sizeChipsHtml || '<span class="text-[10px] text-[#8c857b]">미선택</span>'}
+                    <span class="mr-1 text-[10px] font-semibold text-[#8c857b]">공홈 재고</span>
+                    ${sizeChipsHtml || '<span class="text-[10px] text-[#8c857b]">정보 없음</span>'}
                   </div>
-
-                  <div class="flex flex-wrap items-center justify-between gap-2 text-[#57534e]">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="font-bold text-[#1c1917]">${escapeHtml(seller.name)}</span>
-                      <span class="text-[#d6d0c4]">·</span>
-                      ${Number(seller.avgDays) > 0 ? `<span>평균 <strong class="${isSlowSeller ? 'text-[#b91c1c]' : 'text-[#1c1917]'}">${seller.avgDays}일</strong></span><span class="text-[#d6d0c4]">·</span>` : ''}
-                      <span>리뷰/판매 <strong class="${isLowSales ? 'text-[#92400e]' : 'text-[#1c1917]'}">${Number(seller.salesCount || 0).toLocaleString('ko-KR')}건</strong></span>
-                      ${isSlowSeller ? '<span class="text-[10px] font-bold text-[#b91c1c]">(지연주의)</span>' : ''}
-                    </div>
-                    <button type="button" data-action="hide-seller" data-seller="${escapeHtml(seller.name)}" class="text-[10px] font-medium text-[#8c857b] underline hover:text-[#b91c1c]">
-                      숨기기
-                    </button>
-                  </div>
-                  ${otherOffers && otherOffers.length > 0 ? `
-                    <div class="u49-offers-box" aria-label="4910 다른 판매자">
-                      ${otherOffers.slice(0, 4).map(of => {
-                        const offerEffPrice = Math.max(0, Math.round((Number(of.price4910) || 0) * (1 - state.couponPct / 100) - state.points4910)) + (Number(of.ship4910) || 0);
-                        const offerUrl = (of.url4910 && of.url4910.startsWith('http')) ? of.url4910 : p4910SearchUrl;
-                        return `
-                          <a href="${escapeHtml(offerUrl)}" target="_blank" rel="noopener noreferrer" class="u49-offer-row">
-                            <span class="truncate font-semibold">${escapeHtml(of.sellerName)} <span class="font-normal text-[#8c857b]">· 리뷰 ${Number(of.reviewCount || 0).toLocaleString('ko-KR')}건</span></span>
-                            <span class="u49-offer-price">${formatWon(offerEffPrice)} ↗</span>
-                          </a>
-                        `;
-                      }).join('')}
-                    </div>
-                  ` : ''}
+                  ${offersHtml}
                 </div>
               </div>
 
-              <!-- 하단 바로가기 -->
               <div class="mt-3.5 flex items-center justify-end gap-2 border-t border-[#efece6] pt-3 text-xs font-semibold">
-                <a href="${uniqloSearchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-1.5 text-[#57534e] transition hover:border-[#1c1917] hover:text-[#1c1917]">
+                <a href="${escapeHtml(uniqloSearchUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-1.5 text-[#57534e] transition hover:border-[#1c1917] hover:text-[#1c1917]">
                   공홈 보기
                   <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
                 </a>
-                <a href="${p4910SearchUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#0f766e] px-3 py-1.5 text-[#fffdf9] transition hover:bg-[#115e59]">
-                  4910 보기
+                <a href="${escapeHtml(p4910AllSearchUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#0f766e] px-3 py-1.5 text-[#fffdf9] transition hover:bg-[#115e59]">
+                  4910 전체 검색
                   <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
                 </a>
               </div>
@@ -1819,7 +2131,230 @@
       }
 
       if (window.lucide) window.lucide.createIcons();
-      renderChart(list);
+      renderChart(list.filter(x => x.metrics.has4910));
+    }
+
+    function openPriceHistoryModal(itemId) {
+      const target = state.items.find(x => x.id === itemId);
+      if (!target) return;
+      const trend = analyzePriceTrend(target);
+      const log = trend.log;
+
+      document.getElementById('histModalCode').textContent = target.code ? `#${target.code}` : '';
+      document.getElementById('histModalTitle').textContent = target.name;
+      document.getElementById('histModalPeriod').textContent = `최근 ${log.length}일 기록`;
+
+      const curU = Number(target.uniqloPrice) || 0;
+      const curP = (target.price4910 != null && Number(target.price4910) > 0) ? Number(target.price4910) : null;
+      const curDiff = curP != null ? (curU - curP) : null;
+
+      document.getElementById('histModalSummary').innerHTML = `
+        <div class="rounded-xl border border-[#b91c1c]/15 bg-[#b91c1c]/[0.03] p-2.5">
+          <p class="text-[10px] font-bold text-[#b91c1c]">공홈 현재가</p>
+          <p class="mt-0.5 text-sm font-extrabold tabular-nums text-[#1c1917]">${formatWon(curU)}</p>
+          <p class="text-[10px] text-[#8c857b]">${trend.uDrop > 0 ? `최고 대비 ↓${formatWon(trend.uDrop)}` : '변동 없음'}</p>
+        </div>
+        <div class="rounded-xl border border-[#0f766e]/20 bg-[#0f766e]/[0.04] p-2.5">
+          <p class="text-[10px] font-bold text-[#0f766e]">4910 최저가</p>
+          <p class="mt-0.5 text-sm font-extrabold tabular-nums text-[#1c1917]">${curP != null ? formatWon(curP) : '미등록'}</p>
+          <p class="text-[10px] text-[#8c857b]">${trend.pDrop > 0 ? `최고 대비 ↓${formatWon(trend.pDrop)}` : (curP != null ? '변동 없음' : '매칭 없음')}</p>
+        </div>
+        <div class="rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/70 p-2.5">
+          <p class="text-[10px] font-bold text-[#57534e]">현재 차이</p>
+          <p class="mt-0.5 text-sm font-extrabold tabular-nums ${curDiff != null && curDiff >= 0 ? 'text-[#0f766e]' : 'text-[#b91c1c]'}">${curDiff != null ? (curDiff >= 0 ? `-${formatWon(curDiff)}` : `+${formatWon(Math.abs(curDiff))}`) : '-'}</p>
+          <p class="text-[10px] text-[#8c857b]">${curDiff != null ? (curDiff >= 0 ? '4910 유리' : '공홈 유리') : '비교 불가'}</p>
+        </div>
+      `;
+
+      const chartBox = document.getElementById('histModalChart');
+      const allVals = [];
+      log.forEach(e => {
+        if (e.u > 0) allVals.push(e.u);
+        if (e.p != null && e.p > 0) allVals.push(e.p);
+      });
+      if (allVals.length === 0) {
+        chartBox.innerHTML = '<div class="py-8 text-center text-xs text-[#8c857b]">표시할 가격 기록이 없습니다.</div>';
+      } else {
+        const W = 500, H = 175, padL = 52, padR = 16, padT = 14, padB = 26;
+        const rawMin = Math.min(...allVals);
+        const rawMax = Math.max(...allVals);
+        const margin = Math.max(2000, Math.round((rawMax - rawMin) * 0.18));
+        const minY = Math.max(0, Math.floor((rawMin - margin) / 1000) * 1000);
+        const maxY = Math.ceil((rawMax + margin) / 1000) * 1000 || (minY + 10000);
+        const spanY = Math.max(1, maxY - minY);
+        const xFor = i => log.length === 1 ? (padL + (W - padL - padR) / 2) : (padL + (i / (log.length - 1)) * (W - padL - padR));
+        const yFor = v => padT + ((maxY - v) / spanY) * (H - padT - padB);
+
+        const yTicks = [0, 0.5, 1].map(t => {
+          const val = Math.round(minY + spanY * t);
+          const y = yFor(val);
+          return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e4dfd5" stroke-dasharray="3 3" /><text x="${padL - 6}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#8c857b">${(val / 10000).toFixed(1)}만</text>`;
+        }).join('');
+
+        const uPts = log.map((e, i) => e.u > 0 ? `${xFor(i).toFixed(1)},${yFor(e.u).toFixed(1)}` : null).filter(Boolean);
+        const pPts = log.map((e, i) => (e.p != null && e.p > 0) ? `${xFor(i).toFixed(1)},${yFor(e.p).toFixed(1)}` : null).filter(Boolean);
+        const uDots = log.map((e, i) => e.u > 0 ? `<circle cx="${xFor(i).toFixed(1)}" cy="${yFor(e.u).toFixed(1)}" r="3.2" fill="#b91c1c" stroke="#fffdf9" stroke-width="1.2" />` : '').join('');
+        const pDots = log.map((e, i) => (e.p != null && e.p > 0) ? `<circle cx="${xFor(i).toFixed(1)}" cy="${yFor(e.p).toFixed(1)}" r="3.2" fill="#0f766e" stroke="#fffdf9" stroke-width="1.2" />` : '').join('');
+
+        const xLabelsIdx = log.length <= 1 ? [0] : (log.length === 2 ? [0, 1] : [0, Math.floor((log.length - 1) / 2), log.length - 1]);
+        const xTicks = xLabelsIdx.map(i => {
+          const lbl = String(log[i].d || '').slice(5) || log[i].d;
+          return `<text x="${xFor(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#8c857b">${escapeHtml(lbl)}</text>`;
+        }).join('');
+
+        chartBox.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="h-auto w-full" role="img" aria-label="공홈 및 4910 가격 변동 그래프">
+            ${yTicks}
+            ${uPts.length >= 2 ? `<polyline fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${uPts.join(' ')}" />` : ''}
+            ${pPts.length >= 2 ? `<polyline fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pPts.join(' ')}" />` : ''}
+            ${uDots}
+            ${pDots}
+            ${xTicks}
+          </svg>
+        `;
+      }
+
+      const rowsHtml = [...log].reverse().map(e => {
+        const dVal = (e.p != null && e.p > 0) ? (e.u - e.p) : null;
+        const dHtml = dVal == null
+          ? '<span class="text-[#8c857b]">-</span>'
+          : (dVal >= 0
+            ? `<span class="font-bold text-[#0f766e]">-${formatWon(dVal)}</span>`
+            : `<span class="font-bold text-[#b91c1c]">+${formatWon(Math.abs(dVal))}</span>`);
+        return `
+          <tr>
+            <td class="font-mono text-[#57534e]">${escapeHtml(e.d)}</td>
+            <td class="font-semibold">${formatWon(e.u)}</td>
+            <td class="font-semibold text-[#0f766e]">${e.p != null ? formatWon(e.p) : '<span class="text-[#8c857b]">미등록</span>'}</td>
+            <td>${dHtml}</td>
+          </tr>
+        `;
+      }).join('');
+      document.getElementById('histModalTableBody').innerHTML = rowsHtml;
+
+      toggleModal('priceHistoryModal', true);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderWatchlistModal() {
+      const box = document.getElementById('watchlistItemsBox');
+      const countEl = document.getElementById('watchlistCountPill');
+      if (countEl) countEl.textContent = String(state.watchlist.length);
+
+      if (!state.watchlist.length) {
+        box.innerHTML = '<div class="rounded-xl border border-dashed border-[#d6d0c4] py-6 text-center text-xs text-[#8c857b]">등록된 관심 품번이 없습니다. 위에서 6자리 품번을 추가해 보세요.</div>';
+      } else {
+        box.innerHTML = state.watchlist.map(w => `
+          <div class="u49-wl-row">
+            <div class="flex min-w-0 items-center gap-2">
+              <span class="rounded-md bg-[#1c1917] px-2 py-0.5 font-mono text-[11px] font-bold text-[#fffdf9]">${escapeHtml(w.code)}</span>
+              <span class="truncate text-xs font-medium text-[#57534e]">${escapeHtml(w.memo || '일반 추적 품번')}</span>
+            </div>
+            <button type="button" data-wl-remove="${escapeHtml(w.code)}" class="rounded-lg px-2 py-1 text-[11px] font-bold text-[#8c857b] hover:bg-[#b91c1c]/10 hover:text-[#b91c1c]">삭제</button>
+          </div>
+        `).join('');
+      }
+
+      const tok = loadGhToken();
+      const statusEl = document.getElementById('wlTokenStatus');
+      const inputEl = document.getElementById('wlGhTokenInput');
+      if (statusEl) {
+        statusEl.textContent = tok ? '토큰 저장됨' : '토큰 미설정';
+        statusEl.className = tok
+          ? 'rounded-full bg-[#0f766e]/10 px-2 py-0.5 text-[10px] font-bold text-[#0f766e]'
+          : 'rounded-full bg-[#efece6] px-2 py-0.5 text-[10px] font-bold text-[#8c857b]';
+      }
+      if (inputEl && !inputEl.value && tok) {
+        inputEl.placeholder = '저장된 토큰 사용 중 (변경 시 새 토큰 입력)';
+      }
+    }
+
+    async function syncWatchlistToGithub() {
+      const tok = loadGhToken();
+      const fb = document.getElementById('wlSyncFeedback');
+      if (!tok) {
+        fb.textContent = '먼저 GitHub PAT 토큰을 입력하고 [저장]을 눌러 주세요. (또는 우측 직접 편집 사용)';
+        fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
+        return;
+      }
+      const btn = document.getElementById('wlSyncGithubBtn');
+      btn.disabled = true;
+      btn.textContent = 'GitHub에 저장 중...';
+      fb.textContent = 'watchlist.json 최신 버전을 확인하고 있습니다...';
+      fb.className = 'text-[11px] text-[#57534e]';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${GH_REPO}/contents/watchlist.json`;
+        const headers = {
+          'Authorization': `Bearer ${tok}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+        let sha = null;
+        const getRes = await fetch(apiUrl, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const info = await getRes.json();
+          sha = info.sha || null;
+        } else if (getRes.status !== 404) {
+          throw new Error(`조회 실패 (HTTP ${getRes.status})`);
+        }
+
+        const payloadObj = {
+          updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          codes: state.watchlist.map(w => w.code),
+          items: state.watchlist
+        };
+        const jsonStr = JSON.stringify(payloadObj, null, 2) + '\n';
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const putBody = {
+          message: `chore: update watchlist.json (${state.watchlist.length} codes)`,
+          content: b64,
+          branch: 'main'
+        };
+        if (sha) putBody.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(putBody)
+        });
+        if (!putRes.ok) {
+          throw new Error(`저장 실패 (HTTP ${putRes.status})`);
+        }
+        fb.textContent = `저장 완료! (${state.watchlist.length}개 품번 · 다음 PC/폰 갱신부터 자동 반영)`;
+        fb.className = 'text-[11px] font-bold text-[#0f766e]';
+        showToast('GitHub watchlist.json 저장 완료!');
+      } catch (err) {
+        fb.textContent = `저장 실패: ${err.message}. 토큰 권한(Contents: Read & Write)을 확인해 주세요.`;
+        fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'GitHub watchlist.json에 저장';
+      }
+    }
+
+    async function tryLoadExternalWatchlist() {
+      try {
+        if (!window.location || window.location.protocol !== 'https:') return;
+        const url = new URL('watchlist' + '.json', window.location.href).toString();
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        let list = [];
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          list = data.items.map(x => ({ code: extractProductCode(x.code || '').code, memo: String(x.memo || '') })).filter(x => /^\d{6}$/.test(x.code));
+        } else if (Array.isArray(data.codes)) {
+          list = data.codes.map(c => ({ code: extractProductCode(c).code, memo: '' })).filter(x => /^\d{6}$/.test(x.code));
+        } else if (Array.isArray(data)) {
+          list = data.map(c => typeof c === 'string' ? { code: extractProductCode(c).code, memo: '' } : { code: extractProductCode(c.code || '').code, memo: String(c.memo || '') }).filter(x => /^\d{6}$/.test(x.code));
+        }
+        if (list.length > 0) {
+          state.watchlist = list;
+          saveWatchlist();
+          const wlCountEl = document.getElementById('watchlistCountPill');
+          if (wlCountEl) wlCountEl.textContent = String(state.watchlist.length);
+        }
+      } catch (e) {}
     }
 
     function renderChart(list) {
@@ -2084,7 +2619,7 @@
     }
 
     function exportJsonFile() {
-      const payload = { version: '0.4.0', updatedAt: state.lastUpdated, items: state.items };
+      const payload = { version: '1.3.0', updatedAt: state.lastUpdated, items: state.items };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2109,7 +2644,7 @@
           state.items = rows.map(cloneItem);
           if (data.updatedAt) {
             state.lastUpdated = data.updatedAt;
-            document.getElementById('lastUpdatedBadge').textContent = `매일 10:00 갱신 · ${data.updatedAt}`;
+            updateHeaderTimestamp();
           }
           renderCompareView();
         }
@@ -2126,7 +2661,7 @@
     document.getElementById('applySimSheetBtn').addEventListener('click', () => toggleModal('simSheet', false));
 
     // 배경 클릭 닫기
-    ['sizeSheet', 'simSheet', 'itemModal', 'importModal'].forEach(id => {
+    ['sizeSheet', 'simSheet', 'itemModal', 'importModal', 'priceHistoryModal', 'watchlistModal'].forEach(id => {
       document.getElementById(id).addEventListener('click', e => {
         if (e.target.id === id) toggleModal(id, false);
       });
@@ -2199,10 +2734,10 @@
 
     document.getElementById('sizePresetDefaultBtn').addEventListener('click', () => {
       state.myTopSizes = ['XL', 'XXL', '3XL', '4XL'];
-      state.myBottomSizes = ['XL', 'XXL', '3XL', '4XL', '95', '100', '105'];
+      state.myBottomSizes = ['XL', 'XXL', '3XL', '4XL', '34', '36', '38', '95', '100', '105'];
       renderSizeChips();
       renderCompareView();
-      showToast('내 기본 사이즈(XL~4XL / 95~105)로 설정됨');
+      showToast('내 기본 사이즈(XL~4XL · 34~38 · 95~105)로 설정됨');
     });
 
     document.getElementById('sizePresetAllBtn').addEventListener('click', () => {
@@ -2227,10 +2762,59 @@
       renderChart(lastChartList);
     });
 
-    document.getElementById('globalUniqloShip').addEventListener('change', e => {
-      state.uniqloShipMode = e.target.value;
-      renderCompareView();
+    document.getElementById('closeHistModalBtn').addEventListener('click', () => toggleModal('priceHistoryModal', false));
+    document.getElementById('openWatchlistBtn').addEventListener('click', () => { renderWatchlistModal(); toggleModal('watchlistModal', true); });
+    document.getElementById('mobileWatchlistBtn').addEventListener('click', () => { renderWatchlistModal(); toggleModal('watchlistModal', true); });
+    document.getElementById('closeWatchlistBtn').addEventListener('click', () => toggleModal('watchlistModal', false));
+
+    document.getElementById('watchlistAddForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = document.getElementById('wlCodeInput').value;
+      const memo = document.getElementById('wlMemoInput').value.trim();
+      const parsed = extractProductCode(raw);
+      if (!/^\d{6}$/.test(parsed.code)) {
+        showToast('6자리 숫자 품번을 입력해 주세요.');
+        return;
+      }
+      if (state.watchlist.some(w => w.code === parsed.code)) {
+        showToast(`#${parsed.code} 품번은 이미 등록되어 있습니다.`);
+        return;
+      }
+      state.watchlist.unshift({ code: parsed.code, memo });
+      saveWatchlist();
+      document.getElementById('wlCodeInput').value = '';
+      document.getElementById('wlMemoInput').value = '';
+      renderWatchlistModal();
+      showToast(`#${parsed.code} 관심 품번에 추가됨`);
     });
+
+    document.getElementById('watchlistItemsBox').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-wl-remove]');
+      if (!btn) return;
+      const code = btn.dataset.wlRemove;
+      state.watchlist = state.watchlist.filter(w => w.code !== code);
+      saveWatchlist();
+      renderWatchlistModal();
+      showToast(`#${code} 관심 품번에서 삭제됨`);
+    });
+
+    document.getElementById('wlSaveTokenBtn').addEventListener('click', () => {
+      const val = document.getElementById('wlGhTokenInput').value.trim();
+      if (!val) { showToast('토큰을 입력해 주세요.'); return; }
+      saveGhToken(val);
+      document.getElementById('wlGhTokenInput').value = '';
+      renderWatchlistModal();
+      showToast('GitHub 토큰이 브라우저에 저장되었습니다.');
+    });
+
+    document.getElementById('wlClearTokenBtn').addEventListener('click', () => {
+      saveGhToken('');
+      document.getElementById('wlGhTokenInput').value = '';
+      renderWatchlistModal();
+      showToast('저장된 토큰을 삭제했습니다.');
+    });
+
+    document.getElementById('wlSyncGithubBtn').addEventListener('click', syncWatchlistToGithub);
     document.getElementById('globalCouponPct').addEventListener('input', e => {
       state.couponPct = Number(e.target.value) || 0;
       document.getElementById('globalCouponPctLabel').textContent = `${state.couponPct}%`;
@@ -2254,12 +2838,14 @@
     document.getElementById('winnerFilter').addEventListener('change', e => { state.winner = e.target.value; renderCompareView(); });
     document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderCompareView(); });
 
-    document.getElementById('restoreSellersBtn').addEventListener('click', () => {
+    function restoreAllHiddenSellers() {
       state.hiddenSellers = [];
       saveHiddenSellers();
       renderCompareView();
       showToast('숨긴 판매자를 모두 복원했습니다.');
-    });
+    }
+    document.getElementById('restoreSellersBtn').addEventListener('click', restoreAllHiddenSellers);
+    document.getElementById('quickRestoreSellersBtn').addEventListener('click', restoreAllHiddenSellers);
 
     document.getElementById('productList').addEventListener('click', e => {
       const btn = e.target.closest('button[data-action]');
@@ -2269,16 +2855,34 @@
         copyText(btn.dataset.code);
       } else if (action === 'toggle-fav') {
         const id = btn.dataset.id;
-        state.items = state.items.map(x => x.id === id ? { ...x, favorite: !x.favorite } : x);
+        let toggledItem = null;
+        state.items = state.items.map(x => {
+          if (x.id === id) {
+            toggledItem = { ...x, favorite: !x.favorite };
+            return toggledItem;
+          }
+          return x;
+        });
+        if (toggledItem && /^\d{6}$/.test(String(toggledItem.code || ''))) {
+          const code = String(toggledItem.code);
+          if (toggledItem.favorite && !state.watchlist.some(w => w.code === code)) {
+            state.watchlist.unshift({ code, memo: toggledItem.name.slice(0, 24) });
+            saveWatchlist();
+            showToast(`#${code} 관심 품번에 추가됨 (관심 품번에서 GitHub 저장)`);
+          } else if (!toggledItem.favorite) {
+            state.watchlist = state.watchlist.filter(w => w.code !== code);
+            saveWatchlist();
+            showToast(`#${code} 관심 품번에서 해제됨`);
+          }
+        }
         saveItems();
         renderCompareView();
-      } else if (action === 'edit') {
-        openItemModal(btn.dataset.id);
-      } else if (action === 'delete') {
-        state.items = state.items.filter(x => x.id !== btn.dataset.id);
-        saveItems();
+      } else if (action === 'open-history') {
+        openPriceHistoryModal(btn.dataset.id);
+      } else if (action === 'toggle-offers') {
+        const id = btn.dataset.id;
+        state.expandedOffersByItem[id] = !state.expandedOffersByItem[id];
         renderCompareView();
-        showToast('상품이 삭제되었습니다.');
       } else if (action === 'select-color') {
         const id = btn.dataset.id;
         const cIdx = Number(btn.dataset.colorIdx);
@@ -2411,7 +3015,7 @@
         }));
         if (parsed.updatedAt) {
           state.lastUpdated = parsed.updatedAt;
-          document.getElementById('lastUpdatedBadge').textContent = `매일 10:00 갱신 · ${parsed.updatedAt}`;
+          updateHeaderTimestamp();
         }
         saveItems();
         toggleModal('importModal', false);
@@ -2437,7 +3041,7 @@
       saveHiddenSellers();
       renderSizeChips();
       renderCompareView();
-      showToast('v1.0.1 기본 데이터로 초기화했습니다.');
+      showToast('v1.3.0 기본 데이터로 초기화했습니다.');
     });
 
     renderSizeChips();
@@ -2445,6 +3049,7 @@
     updateQuickCalc();
     updateMobileNavState();
     tryLoadExternalPrices();
+    tryLoadExternalWatchlist();
   </script>
 </body>
 </html>
