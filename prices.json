@@ -1,10 +1,30 @@
 {
-  "version": "1.6.0",
-  "updatedAt": "2026-12-15 17:52",
+  "version": "1.6.2",
+  "updatedAt": "2026-12-15 18:28",
+  "partialSync": true,
+  "partialSyncReason": "4910 일부 품번(1개) 조회 실패",
+  "last4910OkAt": "2026-12-15 17:52",
+  "stats": {
+    "totalCards": 76,
+    "uniqueCodes": 74,
+    "fresh4910Codes": 35,
+    "stale4910Cards": 0
+  },
   "items": [
     {
-      "id": "item-2",
+      "id": "uq-470118-00",
+      "itemKey": "470118-00",
+      "priceGroup": "00",
       "name": "PUFFTECH파카",
+      "baseName": "PUFFTECH파카",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "MEN",
       "code": "470118",
       "category": "아우터",
@@ -12,6 +32,8 @@
       "uniqloPrice": 69900,
       "priceTag": "기간한정",
       "price4910": 61590,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 74200,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -26,7 +48,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true
@@ -59,7 +81,7 @@
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/470118/item/goods_69_470118_3x4.jpg",
           "uniqloStock": {
             "S": true,
-            "M": true
+            "M": false
           }
         }
       ],
@@ -90,12 +112,29 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/470118/item/goods_69_470118_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E470118-000/00",
       "url4910": "https://www.4910.kr/goods/76507579",
       "note": "4910 표시가 61,590원 (무료배송) · 리뷰 1개(100%)"
     },
     {
-      "id": "uq-488726",
-      "name": "데님트러커재킷",
+      "id": "uq-488726-00",
+      "itemKey": "488726-00",
+      "priceGroup": "00",
+      "name": "데님트러커재킷 (S~4XL)",
+      "baseName": "데님트러커재킷",
+      "sizeRangeLabel": "S~4XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": true,
+      "is4910ReferencePrice": true,
       "gender": "UNISEX",
       "code": "488726",
       "category": "팬츠",
@@ -103,6 +142,8 @@
       "uniqloPrice": 79900,
       "priceTag": "정가",
       "price4910": 57440,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 69200,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -117,7 +158,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -222,12 +263,26 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488726/item/krgoods_69_488726_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E488726-000/00",
       "url4910": "https://www.4910.kr/goods/75232878",
       "note": "4910 표시가 57,440원 (무료배송) · 리뷰 72개(97%)"
     },
     {
-      "id": "uq-486086",
-      "name": "램스울V넥스웨터",
+      "id": "uq-486086-00",
+      "itemKey": "486086-00",
+      "priceGroup": "00",
+      "name": "램스울V넥스웨터 (S~XL)",
+      "baseName": "램스울V넥스웨터",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": true,
+      "is4910ReferencePrice": true,
       "gender": "UNISEX",
       "code": "486086",
       "category": "니트/후리스",
@@ -235,6 +290,8 @@
       "uniqloPrice": 49900,
       "priceTag": "정가",
       "price4910": 32710,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 39400,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -249,7 +306,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -393,19 +450,38 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_12_486086_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E486086-000/00",
       "url4910": "https://www.4910.kr/goods/77211008",
       "note": "4910 표시가 32,710원 (무료배송) · 리뷰 19개(100%)"
     },
     {
-      "id": "uq-487594",
+      "id": "uq-487594-00",
+      "itemKey": "487594-00",
+      "priceGroup": "00",
       "name": "보아후리스콤비네이션재킷",
+      "baseName": "보아후리스콤비네이션재킷",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "487594",
       "category": "아우터",
       "favorite": false,
       "uniqloPrice": 49900,
-      "priceTag": "정가",
+      "priceTag": "가격인하",
       "price4910": 32790,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 39500,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -420,7 +496,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -452,11 +528,11 @@
           "hex": "#f3efe6",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487594/item/krgoods_01_487594_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
-            "L": true,
-            "XL": true,
+            "L": false,
+            "XL": false,
             "XXL": true,
             "3XL": true
           }
@@ -482,7 +558,7 @@
           "hex": "#162038",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487594/item/krgoods_69_487594_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
             "L": true,
@@ -555,19 +631,36 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487594/item/krgoods_18_487594_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E487594-000/00",
       "url4910": "https://www.4910.kr/goods/76221259",
       "note": "4910 표시가 32,790원 (무료배송) · 리뷰 15개(100%)"
     },
     {
-      "id": "uq-486087",
+      "id": "uq-486087-00",
+      "itemKey": "486087-00",
+      "priceGroup": "00",
       "name": "램스울페어아일크루넥스웨터",
+      "baseName": "램스울페어아일크루넥스웨터",
+      "sizeRangeLabel": "S~XXL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "486087",
       "category": "니트/후리스",
       "favorite": false,
       "uniqloPrice": 39900,
-      "priceTag": "정가",
+      "priceTag": "가격인하",
       "price4910": 23240,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 28000,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -582,7 +675,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -597,7 +690,7 @@
           "hex": "#d9ccb8",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486087/item/krgoods_31_486087_3x4.jpg",
           "uniqloStock": {
-            "S": true,
+            "S": false,
             "M": true,
             "L": true,
             "XL": true,
@@ -681,12 +774,29 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486087/item/krgoods_31_486087_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E486087-000/00",
       "url4910": "https://www.4910.kr/goods/77211009",
       "note": "4910 표시가 23,240원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-469871",
+      "id": "uq-469871-00",
+      "itemKey": "469871-00",
+      "priceGroup": "00",
       "name": "PUFFTECH파카",
+      "baseName": "PUFFTECH파카",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "469871",
       "category": "아우터",
@@ -694,6 +804,8 @@
       "uniqloPrice": 69900,
       "priceTag": "기간한정",
       "price4910": 59850,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 72100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -708,7 +820,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -790,7 +902,7 @@
             "M": true,
             "L": true,
             "XL": true,
-            "XXL": true,
+            "XXL": false,
             "3XL": true
           }
         },
@@ -821,7 +933,7 @@
             "L": true,
             "XL": true,
             "XXL": true,
-            "3XL": true
+            "3XL": false
           }
         }
       ],
@@ -852,19 +964,35 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469871/item/krgoods_11_469871_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E469871-000/00",
       "url4910": "https://www.4910.kr/goods/75240550",
       "note": "4910 표시가 59,850원 (무료배송) · 리뷰 1개(100%)"
     },
     {
-      "id": "uq-489482",
+      "id": "uq-489482-00",
+      "itemKey": "489482-00",
+      "priceGroup": "00",
       "name": "울블렌드해링턴재킷",
+      "baseName": "울블렌드해링턴재킷",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "489482",
       "category": "아우터",
       "favorite": false,
       "uniqloPrice": 49900,
-      "priceTag": "정가",
+      "priceTag": "가격인하",
       "price4910": 40260,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 48500,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -879,7 +1007,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -963,12 +1091,29 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489482/item/krgoods_33_489482_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E489482-000/00",
       "url4910": "https://www.4910.kr/goods/76762639",
       "note": "4910 표시가 40,260원 (무료배송) · 리뷰 2개(100%)"
     },
     {
-      "id": "uq-487185",
+      "id": "uq-487185-00",
+      "itemKey": "487185-00",
+      "priceGroup": "00",
       "name": "웜이지팬츠",
+      "baseName": "웜이지팬츠",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "487185",
       "category": "팬츠",
@@ -976,6 +1121,8 @@
       "uniqloPrice": 59900,
       "priceTag": "정가",
       "price4910": 50720,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 61100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -990,7 +1137,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -1125,12 +1272,30 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487185/item/krgoods_30_487185_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E487185-000/00",
       "url4910": "https://www.4910.kr/goods/76220568",
       "note": "4910 표시가 50,720원 (무료배송) · 리뷰 18개(83%)"
     },
     {
-      "id": "uq-482280",
+      "id": "uq-482280-00",
+      "itemKey": "482280-00",
+      "priceGroup": "00",
       "name": "배기배럴레그진(다리길이75cm)",
+      "baseName": "배기배럴레그진(다리길이75cm)",
+      "sizeRangeLabel": "22~29",
+      "targetSizes": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "482280",
       "category": "팬츠",
@@ -1138,6 +1303,8 @@
       "uniqloPrice": 49900,
       "priceTag": "기간한정",
       "price4910": 41590,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 50100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -1152,7 +1319,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "22": true,
         "23": true,
@@ -1235,12 +1402,31 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/482280/item/krgoods_64_482280_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E482280-000/00",
       "url4910": "https://www.4910.kr/goods/49700575",
       "note": "4910 표시가 41,590원 (무료배송) · 리뷰 315개(96%)"
     },
     {
-      "id": "uq-479000",
+      "id": "uq-479000-00",
+      "itemKey": "479000-00",
+      "priceGroup": "00",
       "name": "배기배럴레그진(다리길이75cm)",
+      "baseName": "배기배럴레그진(다리길이75cm)",
+      "sizeRangeLabel": "22~30",
+      "targetSizes": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "479000",
       "category": "팬츠",
@@ -1248,6 +1434,8 @@
       "uniqloPrice": 49900,
       "priceTag": "기간한정",
       "price4910": 41590,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 50100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -1262,7 +1450,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "22": true,
         "23": true,
@@ -1407,12 +1595,34 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479000/item/krgoods_31_479000_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E479000-000/00",
       "url4910": "https://www.4910.kr/goods/49700575",
       "note": "4910 표시가 41,590원 (무료배송) · 리뷰 315개(96%)"
     },
     {
-      "id": "uq-488743",
+      "id": "uq-488743-00",
+      "itemKey": "488743-00",
+      "priceGroup": "00",
       "name": "배럴레그진(다리길이74~77cm)",
+      "baseName": "배럴레그진(다리길이74~77cm)",
+      "sizeRangeLabel": "28~42",
+      "targetSizes": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "38",
+        "40",
+        "42"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "488743",
       "category": "팬츠",
@@ -1420,6 +1630,8 @@
       "uniqloPrice": 49900,
       "priceTag": "기간한정",
       "price4910": 42250,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 50900,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -1434,7 +1646,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "28": true,
         "29": true,
@@ -1594,12 +1806,30 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488743/item/krgoods_57_488743_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E488743-000/00",
       "url4910": "https://www.4910.kr/goods/72888113",
       "note": "4910 표시가 42,250원 (무료배송) · 리뷰 95개(96%)"
     },
     {
-      "id": "uq-487261",
+      "id": "uq-487261-00",
+      "itemKey": "487261-00",
+      "priceGroup": "00",
       "name": "웜이지팬츠(다리길이71~77cm)",
+      "baseName": "웜이지팬츠(다리길이71~77cm)",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "MEN",
       "code": "487261",
       "category": "팬츠",
@@ -1607,6 +1837,8 @@
       "uniqloPrice": 49900,
       "priceTag": "기간한정",
       "price4910": 42750,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 51500,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -1621,7 +1853,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -1743,12 +1975,27 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487261/item/krgoods_33_487261_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E487261-000/00",
       "url4910": "https://www.4910.kr/goods/52605614",
       "note": "4910 표시가 42,750원 (무료배송) · 리뷰 184개(97%)"
     },
     {
-      "id": "uq-487263",
+      "id": "uq-487263-00",
+      "itemKey": "487263-00",
+      "priceGroup": "00",
       "name": "웜이지팬츠(다리길이70cm·짧은기장)",
+      "baseName": "웜이지팬츠(다리길이70cm·짧은기장)",
+      "sizeRangeLabel": "L~4XL",
+      "targetSizes": [
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "MEN",
       "code": "487263",
       "category": "팬츠",
@@ -1756,6 +2003,8 @@
       "uniqloPrice": 49900,
       "priceTag": "기간한정",
       "price4910": 42830,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 51600,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -1770,7 +2019,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "L": true,
         "XL": true,
@@ -1785,11 +2034,11 @@
           "hex": "#c8b8a6",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487263/item/krgoods_33_487263_3x4.jpg",
           "uniqloStock": {
-            "L": true,
+            "L": false,
             "XL": true,
-            "XXL": true,
-            "3XL": true,
-            "4XL": true
+            "XXL": false,
+            "3XL": false,
+            "4XL": false
           }
         },
         {
@@ -1802,7 +2051,7 @@
             "XL": true,
             "XXL": true,
             "3XL": true,
-            "4XL": true
+            "4XL": false
           }
         },
         {
@@ -1811,10 +2060,10 @@
           "hex": "#2f4032",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487263/item/krgoods_58_487263_3x4.jpg",
           "uniqloStock": {
-            "L": true,
-            "XL": true,
-            "XXL": true,
-            "3XL": true,
+            "L": false,
+            "XL": false,
+            "XXL": false,
+            "3XL": false,
             "4XL": true
           }
         }
@@ -1864,19 +2113,39 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487263/item/krgoods_33_487263_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E487263-000/00",
       "url4910": "https://www.4910.kr/goods/76443192",
       "note": "4910 표시가 42,830원 (무료배송) · 리뷰 18개(100%)"
     },
     {
-      "id": "uq-478965",
+      "id": "uq-479525-00",
+      "itemKey": "479525-00",
+      "priceGroup": "00",
       "name": "히트텍울트라웜크루넥T(긴팔)",
-      "gender": "WOMEN",
-      "code": "478965",
+      "baseName": "히트텍울트라웜크루넥T(긴팔)",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "479525",
       "category": "히트텍",
       "favorite": false,
       "uniqloPrice": 29900,
       "priceTag": "기간한정",
       "price4910": 23330,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 28100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -1891,7 +2160,180 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "58",
+          "name": "DARK GREEN",
+          "hex": "#2f4032",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_58_479525_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "01",
+          "name": "OFF WHITE",
+          "hex": "#f3efe6",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_01_479525_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_08_479525_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_09_479525_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "18",
+          "name": "WINE",
+          "hex": "#6b1d2b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_18_479525_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_69_479525_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 4
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 23330,
+          "salesPrice": 28100,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 4,
+          "url4910": "https://www.4910.kr/goods/77165556"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/479525/item/krgoods_18_479525_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E479525-000/00",
+      "url4910": "https://www.4910.kr/goods/77165556",
+      "note": "4910 표시가 23,330원 (무료배송) · 리뷰 4개(100%)"
+    },
+    {
+      "id": "uq-478965-00",
+      "itemKey": "478965-00",
+      "priceGroup": "00",
+      "name": "히트텍울트라웜크루넥T(긴팔)",
+      "baseName": "히트텍울트라웜크루넥T(긴팔)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "478965",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "기간한정",
+      "price4910": 23330,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 28100,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": 23330
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -1923,7 +2365,7 @@
           "hex": "#f3efe6",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/478965/item/krgoods_01_478965_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
             "L": true,
@@ -1981,19 +2423,36 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/478965/item/krgoods_19_478965_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E478965-000/00",
       "url4910": "https://www.4910.kr/goods/59721367",
       "note": "4910 표시가 23,330원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-487943",
+      "id": "uq-487943-00",
+      "itemKey": "487943-00",
+      "priceGroup": "00",
       "name": "로우게이지케이블크루넥스웨터",
+      "baseName": "로우게이지케이블크루넥스웨터",
+      "sizeRangeLabel": "L~4XL",
+      "targetSizes": [
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "487943",
       "category": "니트/후리스",
       "favorite": false,
       "uniqloPrice": 29900,
-      "priceTag": "정가",
+      "priceTag": "가격인하",
       "price4910": 23910,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 28800,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2008,7 +2467,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "L": true,
         "XL": true,
@@ -2038,9 +2497,9 @@
           "uniqloStock": {
             "L": true,
             "XL": true,
-            "XXL": true,
-            "3XL": true,
-            "4XL": true
+            "XXL": false,
+            "3XL": false,
+            "4XL": false
           }
         }
       ],
@@ -2107,12 +2566,29 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487943/item/krgoods_39_487943_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E487943-000/00",
       "url4910": "https://www.4910.kr/goods/76573432",
       "note": "4910 표시가 23,910원 (무료배송) · 리뷰 1개(0%)"
     },
     {
-      "id": "uq-486071",
+      "id": "uq-486071-00",
+      "itemKey": "486071-00",
+      "priceGroup": "00",
       "name": "램스울크루넥스웨터",
+      "baseName": "램스울크루넥스웨터",
+      "sizeRangeLabel": "S~4XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "486071",
       "category": "니트/후리스",
@@ -2120,6 +2596,8 @@
       "uniqloPrice": 39900,
       "priceTag": "정가",
       "price4910": 34450,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 41500,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2134,7 +2612,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -2329,12 +2807,29 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486071/item/krgoods_30_486071_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E486071-000/00",
       "url4910": "https://www.4910.kr/goods/76307600",
       "note": "4910 표시가 34,450원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-488302",
+      "id": "uq-488302-00",
+      "itemKey": "488302-00",
+      "priceGroup": "00",
       "name": "보아후리스릴랙스가디건",
+      "baseName": "보아후리스릴랙스가디건",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "488302",
       "category": "니트/후리스",
@@ -2342,6 +2837,8 @@
       "uniqloPrice": 39900,
       "priceTag": "기간한정",
       "price4910": 34780,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 41900,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2356,7 +2853,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -2379,7 +2876,7 @@
             "L": true,
             "XL": true,
             "XXL": true,
-            "3XL": true
+            "3XL": false
           }
         },
         {
@@ -2424,7 +2921,7 @@
             "L": true,
             "XL": true,
             "XXL": true,
-            "3XL": true
+            "3XL": false
           }
         },
         {
@@ -2506,12 +3003,30 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488302/item/krgoods_38_488302_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E488302-000/00",
       "url4910": "https://www.4910.kr/goods/76219267",
       "note": "4910 표시가 34,780원 (무료배송) · 리뷰 17개(88%)"
     },
     {
-      "id": "uq-487929",
+      "id": "uq-487929-00",
+      "itemKey": "487929-00",
+      "priceGroup": "00",
       "name": "후리스버튼업풀오버",
+      "baseName": "후리스버튼업풀오버",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "487929",
       "category": "니트/후리스",
@@ -2519,6 +3034,8 @@
       "uniqloPrice": 29900,
       "priceTag": "기간한정",
       "price4910": 24990,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 30100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2533,7 +3050,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -2556,7 +3073,7 @@
             "M": true,
             "L": true,
             "XL": true,
-            "XXL": true,
+            "XXL": false,
             "3XL": true,
             "4XL": true
           }
@@ -2572,9 +3089,9 @@
             "M": true,
             "L": true,
             "XL": true,
-            "XXL": true,
-            "3XL": true,
-            "4XL": true
+            "XXL": false,
+            "3XL": false,
+            "4XL": false
           }
         },
         {
@@ -2583,13 +3100,13 @@
           "hex": "#8c857b",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487929/item/krgoods_26_487929_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
             "L": true,
             "XL": true,
-            "XXL": true,
-            "3XL": true,
+            "XXL": false,
+            "3XL": false,
             "4XL": true
           }
         },
@@ -2599,7 +3116,7 @@
           "hex": "#ede5d8",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487929/item/krgoods_30_487929_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
             "L": true,
@@ -2689,12 +3206,29 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/487929/item/krgoods_26_487929_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E487929-000/00",
       "url4910": "https://www.4910.kr/goods/76186782",
       "note": "4910 표시가 24,990원 (무료배송) · 리뷰 55개(96%)"
     },
     {
-      "id": "uq-480966",
+      "id": "uq-480966-00",
+      "itemKey": "480966-00",
+      "priceGroup": "00",
       "name": "히트텍울트라웜레깅스(10부)",
+      "baseName": "히트텍울트라웜레깅스(10부)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "480966",
       "category": "히트텍",
@@ -2702,6 +3236,8 @@
       "uniqloPrice": 29900,
       "priceTag": "기간한정",
       "price4910": 24990,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 30100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2716,7 +3252,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -2776,12 +3312,140 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/480966/item/krgoods_08_480966_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E480966-000/00",
       "url4910": "https://www.4910.kr/goods/59719359",
       "note": "4910 표시가 24,990원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-486214",
+      "id": "uq-479538-00",
+      "itemKey": "479538-00",
+      "priceGroup": "00",
+      "name": "히트텍울트라웜타이즈",
+      "baseName": "히트텍울트라웜타이즈",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "479538",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "기간한정",
+      "price4910": 24990,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 30100,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": 24990
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/479538/item/goods_08_479538_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/479538/item/goods_09_479538_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 1
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 24990,
+          "salesPrice": 30100,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 1,
+          "url4910": "https://www.4910.kr/goods/59717078"
+        },
+        {
+          "sellerName": "아마존임",
+          "price4910": 47000,
+          "salesPrice": 47000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/54758083"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/479538/item/goods_08_479538_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E479538-000/00",
+      "url4910": "https://www.4910.kr/goods/59717078",
+      "note": "4910 표시가 24,990원 (무료배송) · 리뷰 1개(100%)"
+    },
+    {
+      "id": "uq-486214-00",
+      "itemKey": "486214-00",
+      "priceGroup": "00",
       "name": "히트텍비니",
+      "baseName": "히트텍비니",
+      "sizeRangeLabel": "",
+      "targetSizes": [],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "486214",
       "category": "히트텍",
@@ -2789,6 +3453,8 @@
       "uniqloPrice": 19900,
       "priceTag": "정가",
       "price4910": 16440,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 19800,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2803,7 +3469,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {},
       "colorVariants": [
         {
@@ -2884,12 +3550,180 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486214/item/krgoods_37_486214_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E486214-000/00",
       "url4910": "https://www.4910.kr/goods/77316251",
       "note": "4910 표시가 16,440원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-484854",
+      "id": "uq-492577-00",
+      "itemKey": "492577-00",
+      "priceGroup": "00",
+      "name": "3D니트V넥스웨터(스트라이프)",
+      "baseName": "3D니트V넥스웨터(스트라이프)",
+      "sizeRangeLabel": "S~4XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "UNISEX",
+      "code": "492577",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": 18100,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 21800,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        19900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 19900,
+          "p": 18100
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492577/item/krgoods_09_492577_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "37",
+          "name": "BROWN",
+          "hex": "#543b29",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492577/item/krgoods_37_492577_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 18100,
+          "salesPrice": 21800,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77640125"
+        },
+        {
+          "sellerName": "일본쵸루상",
+          "price4910": 26560,
+          "salesPrice": 32000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 1,
+          "url4910": "https://www.4910.kr/goods/77316858"
+        },
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 26730,
+          "salesPrice": 32200,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77428906"
+        },
+        {
+          "sellerName": "블리블리샵",
+          "price4910": 27230,
+          "salesPrice": 32800,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77701643"
+        },
+        {
+          "sellerName": "여기서부터일본",
+          "price4910": 63000,
+          "salesPrice": 63000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77351640"
+        },
+        {
+          "sellerName": "아키바플레이스",
+          "price4910": 63000,
+          "salesPrice": 63000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77351639"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492577/item/krgoods_37_492577_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492577-000/00",
+      "url4910": "https://www.4910.kr/goods/77640125",
+      "note": "4910 표시가 18,100원 (무료배송) · 리뷰 0개(0%)"
+    },
+    {
+      "id": "uq-484854-00",
+      "itemKey": "484854-00",
+      "priceGroup": "00",
       "name": "스웨트스트레이트팬츠(다리길이74~77cm·긴기장)",
+      "baseName": "스웨트스트레이트팬츠(다리길이74~77cm·긴기장)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "484854",
       "category": "팬츠",
@@ -2897,6 +3731,8 @@
       "uniqloPrice": 39900,
       "priceTag": "기간한정",
       "price4910": 41670,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 50200,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -2911,7 +3747,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -2963,7 +3799,7 @@
             "M": true,
             "L": true,
             "XL": true,
-            "XXL": true,
+            "XXL": false,
             "3XL": true
           }
         },
@@ -2991,10 +3827,10 @@
             "XS": true,
             "S": true,
             "M": true,
-            "L": true,
-            "XL": true,
-            "XXL": true,
-            "3XL": true
+            "L": false,
+            "XL": false,
+            "XXL": false,
+            "3XL": false
           }
         },
         {
@@ -3003,7 +3839,7 @@
           "hex": "#162038",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484854/item/krgoods_69_484854_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
             "L": true,
@@ -3067,12 +3903,677 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484854/item/krgoods_30_484854_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E484854-000/00",
       "url4910": "https://www.4910.kr/goods/66517558",
       "note": "4910 표시가 41,670원 (무료배송) · 리뷰 8개(100%)"
     },
     {
-      "id": "uq-494543",
+      "id": "uq-492483-00",
+      "itemKey": "492483-00",
+      "priceGroup": "00",
+      "name": "후리스스커트",
+      "baseName": "후리스스커트",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492483",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": 42330,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 51000,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": 42330
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492483/item/krgoods_09_492483_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "07",
+          "name": "GRAY",
+          "hex": "#555452",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492483/item/krgoods_07_492483_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492483/item/krgoods_69_492483_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "모에모에",
+        "avgDays": 0,
+        "salesCount": 3
+      },
+      "offers4910": [
+        {
+          "sellerName": "모에모에",
+          "price4910": 42330,
+          "salesPrice": 51000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 3,
+          "url4910": "https://www.4910.kr/goods/77699295"
+        },
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 43580,
+          "salesPrice": 52500,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77696316"
+        },
+        {
+          "sellerName": "일본쵸루상",
+          "price4910": 44410,
+          "salesPrice": 53500,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77887737"
+        },
+        {
+          "sellerName": "블리블리샵",
+          "price4910": 44740,
+          "salesPrice": 53900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 1,
+          "url4910": "https://www.4910.kr/goods/77609989"
+        },
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 47310,
+          "salesPrice": 57000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/78106286"
+        },
+        {
+          "sellerName": "잇츠와이",
+          "price4910": 48970,
+          "salesPrice": 59000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77906557"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492483/item/krgoods_69_492483_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492483-000/00",
+      "url4910": "https://www.4910.kr/goods/77699295",
+      "note": "4910 표시가 42,330원 (무료배송) · 리뷰 3개(100%)"
+    },
+    {
+      "id": "uq-486086-01",
+      "itemKey": "486086-01",
+      "priceGroup": "01",
+      "name": "램스울V넥스웨터 (XXL~4XL)",
+      "baseName": "램스울V넥스웨터",
+      "sizeRangeLabel": "XXL~4XL",
+      "targetSizes": [
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": true,
+      "hasMultiPriceGroup": true,
+      "is4910ReferencePrice": true,
+      "gender": "UNISEX",
+      "code": "486086",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "옵션할인",
+      "price4910": 32710,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 39400,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": 32710
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "41",
+          "name": "YELLOW",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_41_486086_3x4.jpg",
+          "uniqloStock": {
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "04",
+          "name": "GRAY",
+          "hex": "#a8a6a1",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_04_486086_3x4.jpg",
+          "uniqloStock": {
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "12",
+          "name": "PINK",
+          "hex": "#d46a6a",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_12_486086_3x4.jpg",
+          "uniqloStock": {
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "27",
+          "name": "ORANGE",
+          "hex": "#b85626",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_27_486086_3x4.jpg",
+          "uniqloStock": {
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "55",
+          "name": "GREEN",
+          "hex": "#4b5548",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_55_486086_3x4.jpg",
+          "uniqloStock": {
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_69_486086_3x4.jpg",
+          "uniqloStock": {
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 19
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 32710,
+          "salesPrice": 39400,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 19,
+          "url4910": "https://www.4910.kr/goods/77211008"
+        },
+        {
+          "sellerName": "모에모에",
+          "price4910": 32960,
+          "salesPrice": 39700,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 18,
+          "url4910": "https://www.4910.kr/goods/77091757"
+        },
+        {
+          "sellerName": "일본쵸루상",
+          "price4910": 34860,
+          "salesPrice": 42000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 9,
+          "url4910": "https://www.4910.kr/goods/77117582"
+        },
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 37020,
+          "salesPrice": 44600,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77134209"
+        },
+        {
+          "sellerName": "블리블리샵",
+          "price4910": 48970,
+          "salesPrice": 59000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 1,
+          "url4910": "https://www.4910.kr/goods/77370533"
+        },
+        {
+          "sellerName": "잇츠와이",
+          "price4910": 49720,
+          "salesPrice": 59900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77187370"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/486086/item/krgoods_12_486086_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E486086-000/01",
+      "url4910": "https://www.4910.kr/goods/77211008",
+      "note": "4910 표시가 32,710원 (무료배송) · 리뷰 19개(100%)"
+    },
+    {
+      "id": "uq-483285-00",
+      "itemKey": "483285-00",
+      "priceGroup": "00",
+      "name": "스웨트스트레이트팬츠(다리길이69~72cm)",
+      "baseName": "스웨트스트레이트팬츠(다리길이69~72cm)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "UNISEX",
+      "code": "483285",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
+      "price4910": 42750,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 51500,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": 42750
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "03",
+          "name": "GRAY",
+          "hex": "#c9c7c2",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_03_483285_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_09_483285_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "30",
+          "name": "NATURAL",
+          "hex": "#ede5d8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_30_483285_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "39",
+          "name": "DARK BROWN",
+          "hex": "#2e2017",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_39_483285_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "59",
+          "name": "DARK GREEN",
+          "hex": "#1f2e24",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_59_483285_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 8
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 42750,
+          "salesPrice": 51500,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 8,
+          "url4910": "https://www.4910.kr/goods/62518487"
+        },
+        {
+          "sellerName": "모에모에",
+          "price4910": 44160,
+          "salesPrice": 53200,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 24,
+          "url4910": "https://www.4910.kr/goods/61619701"
+        },
+        {
+          "sellerName": "오오키니",
+          "price4910": 51300,
+          "salesPrice": 61800,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/61454510"
+        },
+        {
+          "sellerName": "잇츠와이",
+          "price4910": 53870,
+          "salesPrice": 64900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/62851978"
+        },
+        {
+          "sellerName": "여기서부터일본",
+          "price4910": 64000,
+          "salesPrice": 64000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/56453166"
+        },
+        {
+          "sellerName": "아키바플레이스",
+          "price4910": 64000,
+          "salesPrice": 64000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/56453164"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/483285/item/krgoods_30_483285_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E483285-000/00",
+      "url4910": "https://www.4910.kr/goods/62518487",
+      "note": "4910 표시가 42,750원 (무료배송) · 리뷰 8개(100%)"
+    },
+    {
+      "id": "uq-492224-00",
+      "itemKey": "492224-00",
+      "priceGroup": "00",
+      "name": "후리스버튼업베스트",
+      "baseName": "후리스버튼업베스트",
+      "sizeRangeLabel": "M~XL",
+      "targetSizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492224",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": 34780,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 41900,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": 34780
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "30",
+          "name": "NATURAL",
+          "hex": "#ede5d8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492224/item/krgoods_30_492224_3x4.jpg",
+          "uniqloStock": {
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 34780,
+          "salesPrice": 41900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77332098"
+        },
+        {
+          "sellerName": "블리블리샵",
+          "price4910": 34950,
+          "salesPrice": 42100,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 1,
+          "url4910": "https://www.4910.kr/goods/77373117"
+        },
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 37020,
+          "salesPrice": 44600,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77428908"
+        },
+        {
+          "sellerName": "모에모에",
+          "price4910": 37520,
+          "salesPrice": 45200,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77304582"
+        },
+        {
+          "sellerName": "일본쵸루상",
+          "price4910": 37690,
+          "salesPrice": 45400,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77373499"
+        },
+        {
+          "sellerName": "잇츠와이",
+          "price4910": 41420,
+          "salesPrice": 49900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77349735"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492224/item/krgoods_30_492224_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492224-000/00",
+      "url4910": "https://www.4910.kr/goods/77332098",
+      "note": "4910 표시가 34,780원 (무료배송) · 리뷰 0개(0%)"
+    },
+    {
+      "id": "uq-494543-00",
+      "itemKey": "494543-00",
+      "priceGroup": "00",
       "name": "EZY데님릴랙스팬츠",
+      "baseName": "EZY데님릴랙스팬츠",
+      "sizeRangeLabel": "XS~XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "494543",
       "category": "팬츠",
@@ -3080,6 +4581,8 @@
       "uniqloPrice": 29900,
       "priceTag": "가격인하",
       "price4910": 34950,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 42100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3094,7 +4597,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XS": true,
         "S": true,
@@ -3124,8 +4627,8 @@
           "uniqloStock": {
             "XS": true,
             "S": true,
-            "M": true,
-            "L": true,
+            "M": false,
+            "L": false,
             "XL": true
           }
         },
@@ -3135,11 +4638,11 @@
           "hex": "#162038",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494543/item/krgoods_69_494543_3x4.jpg",
           "uniqloStock": {
-            "XS": true,
+            "XS": false,
             "S": true,
             "M": true,
-            "L": true,
-            "XL": true
+            "L": false,
+            "XL": false
           }
         }
       ],
@@ -3197,12 +4700,31 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494543/item/krgoods_67_494543_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494543-000/00",
       "url4910": "https://www.4910.kr/goods/77304531",
       "note": "4910 표시가 34,950원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-484807",
+      "id": "uq-484807-00",
+      "itemKey": "484807-00",
+      "priceGroup": "00",
       "name": "배기배럴레그진(다리길이80cm·긴기장)",
+      "baseName": "배기배럴레그진(다리길이80cm·긴기장)",
+      "sizeRangeLabel": "22~30",
+      "targetSizes": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "484807",
       "category": "팬츠",
@@ -3210,6 +4732,8 @@
       "uniqloPrice": 49900,
       "priceTag": "기간한정",
       "price4910": 57690,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 69500,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3224,7 +4748,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "22": true,
         "23": true,
@@ -3282,12 +4806,179 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/484807001/item/krgoods_64_484807001_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E484807-001/00",
       "url4910": "https://www.4910.kr/goods/76842660",
       "note": "4910 표시가 57,690원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-493539",
+      "id": "uq-473715-01",
+      "itemKey": "473715-01",
+      "priceGroup": "01",
+      "name": "스웨트와이드팬츠(다리길이70~76cm·긴기장)",
+      "baseName": "스웨트와이드팬츠(다리길이70~76cm·긴기장)",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": true,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "UNISEX",
+      "code": "473715",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "기간한정",
+      "price4910": 51300,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 61800,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": 51300
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "03",
+          "name": "GRAY",
+          "hex": "#c9c7c2",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_03_473715_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_09_473715_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "31",
+          "name": "BEIGE",
+          "hex": "#d9ccb8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_31_473715_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": false,
+            "M": false,
+            "L": false,
+            "XL": false,
+            "XXL": false,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "59",
+          "name": "DARK GREEN",
+          "hex": "#1f2e24",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_59_473715_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": false,
+            "M": false,
+            "L": false,
+            "XL": false,
+            "XXL": false,
+            "3XL": false,
+            "4XL": false
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_69_473715_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "오오키니",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "offers4910": [
+        {
+          "sellerName": "오오키니",
+          "price4910": 51300,
+          "salesPrice": 61800,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77287540"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/473715/item/krgoods_31_473715_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E473715-000/01",
+      "url4910": "https://www.4910.kr/goods/77287540",
+      "note": "4910 표시가 51,300원 (무료배송) · 리뷰 0개(0%)"
+    },
+    {
+      "id": "uq-493539-00",
+      "itemKey": "493539-00",
+      "priceGroup": "00",
       "name": "KAWS UNIVERSE참C",
+      "baseName": "KAWS UNIVERSE참C",
+      "sizeRangeLabel": "",
+      "targetSizes": [],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "493539",
       "category": "기타",
@@ -3295,6 +4986,8 @@
       "uniqloPrice": 9900,
       "priceTag": "가격인하",
       "price4910": 21670,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 26100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3309,7 +5002,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {},
       "colorVariants": [
         {
@@ -3338,12 +5031,21 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/493539/item/goods_65_493539_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E493539-000/00",
       "url4910": "https://www.4910.kr/goods/76588115",
       "note": "4910 표시가 21,670원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "uq-493538",
+      "id": "uq-493538-00",
+      "itemKey": "493538-00",
+      "priceGroup": "00",
       "name": "KAWS UNIVERSE참B",
+      "baseName": "KAWS UNIVERSE참B",
+      "sizeRangeLabel": "",
+      "targetSizes": [],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "493538",
       "category": "기타",
@@ -3351,6 +5053,8 @@
       "uniqloPrice": 9900,
       "priceTag": "가격인하",
       "price4910": 21670,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
       "salesPrice4910": 26100,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3365,7 +5069,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {},
       "colorVariants": [
         {
@@ -3394,19 +5098,546 @@
         }
       ],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/493538/item/goods_43_493538_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E493538-000/00",
       "url4910": "https://www.4910.kr/goods/76588113",
       "note": "4910 표시가 21,670원 (무료배송) · 리뷰 0개(0%)"
     },
     {
-      "id": "item-3",
+      "id": "uq-492380-00",
+      "itemKey": "492380-00",
+      "priceGroup": "00",
+      "name": "수플레얀폴로원피스",
+      "baseName": "수플레얀폴로원피스",
+      "sizeRangeLabel": "XS~XXL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492380",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": 52130,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 62800,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": 52130
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": false,
+        "XXL": true
+      },
+      "colorVariants": [
+        {
+          "code": "58",
+          "name": "DARK GREEN",
+          "hex": "#2f4032",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492380/item/krgoods_58_492380_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": false,
+            "XXL": false
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492380/item/krgoods_08_492380_3x4.jpg",
+          "uniqloStock": {
+            "XS": false,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": false,
+            "XXL": false
+          }
+        },
+        {
+          "code": "31",
+          "name": "BEIGE",
+          "hex": "#d9ccb8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492380/item/krgoods_31_492380_3x4.jpg",
+          "uniqloStock": {
+            "XS": false,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": false,
+            "XXL": false
+          }
+        },
+        {
+          "code": "68",
+          "name": "BLUE",
+          "hex": "#1b2a47",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/492380/item/goods_68_492380_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": false,
+            "XXL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 52130,
+          "salesPrice": 62800,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76989173"
+        },
+        {
+          "sellerName": "모에모에",
+          "price4910": 53370,
+          "salesPrice": 64300,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76983704"
+        },
+        {
+          "sellerName": "잇츠와이",
+          "price4910": 53870,
+          "salesPrice": 64900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/78256593"
+        },
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 57690,
+          "salesPrice": 69500,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77089836"
+        },
+        {
+          "sellerName": "오오키니",
+          "price4910": 60010,
+          "salesPrice": 72300,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77043787"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492380/item/krgoods_31_492380_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492380-000/00",
+      "url4910": "https://www.4910.kr/goods/76989173",
+      "note": "4910 표시가 52,130원 (무료배송) · 리뷰 0개(0%)"
+    },
+    {
+      "id": "uq-469836-00",
+      "itemKey": "469836-00",
+      "priceGroup": "00",
+      "name": "히트텍레깅스(10부)",
+      "baseName": "히트텍레깅스(10부)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "469836",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 14900,
+      "priceTag": "기간한정",
+      "price4910": 31900,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 31900,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        14900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 14900,
+          "p": 31900
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/469836/item/goods_09_469836_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/469836/item/goods_08_469836_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "바잉누나",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "offers4910": [
+        {
+          "sellerName": "바잉누나",
+          "price4910": 31900,
+          "salesPrice": 31900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/38102057"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/469836/item/goods_08_469836_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E469836-000/00",
+      "url4910": "https://www.4910.kr/goods/38102057",
+      "note": "4910 표시가 31,900원 (무료배송) · 리뷰 0개(0%)"
+    },
+    {
+      "id": "uq-492171-00",
+      "itemKey": "492171-00",
+      "priceGroup": "00",
+      "name": "치노와이드팬츠",
+      "baseName": "치노와이드팬츠",
+      "sizeRangeLabel": "",
+      "targetSizes": [],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492171",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": 37020,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 44600,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        19900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 19900,
+          "p": 37020
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {},
+      "colorVariants": [
+        {
+          "code": "30",
+          "name": "NATURAL",
+          "hex": "#ede5d8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492171/item/krgoods_30_492171_3x4.jpg",
+          "uniqloStock": {}
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "사쿠라니폰",
+        "avgDays": 0,
+        "salesCount": 0
+      },
+      "offers4910": [
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 37020,
+          "salesPrice": 44600,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76588050"
+        },
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 51960,
+          "salesPrice": 62600,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 2,
+          "url4910": "https://www.4910.kr/goods/76591973"
+        },
+        {
+          "sellerName": "일본쵸루상",
+          "price4910": 54780,
+          "salesPrice": 66000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76537577"
+        },
+        {
+          "sellerName": "아키바플레이스",
+          "price4910": 72500,
+          "salesPrice": 72500,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76545389"
+        },
+        {
+          "sellerName": "여기서부터일본",
+          "price4910": 72500,
+          "salesPrice": 72500,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76545388"
+        },
+        {
+          "sellerName": "아마존임",
+          "price4910": 84000,
+          "salesPrice": 84000,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/77107488"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492171/item/krgoods_30_492171_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492171-000/00",
+      "url4910": "https://www.4910.kr/goods/76588050",
+      "note": "4910 표시가 37,020원 (무료배송) · 리뷰 0개(0%)"
+    },
+    {
+      "id": "uq-488726-01",
+      "itemKey": "488726-01",
+      "priceGroup": "01",
+      "name": "데님트러커재킷 (S~M)",
+      "baseName": "데님트러커재킷",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": true,
+      "hasMultiPriceGroup": true,
+      "is4910ReferencePrice": true,
+      "gender": "UNISEX",
+      "code": "488726",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "옵션할인",
+      "price4910": 57440,
+      "price4910Stale": false,
+      "price4910LastOkAt": "2026-12-15 18:28",
+      "salesPrice4910": 69200,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": 57440
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true
+      },
+      "colorVariants": [
+        {
+          "code": "57",
+          "name": "OLIVE",
+          "hex": "#4b5548",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488726/item/krgoods_57_488726_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": {
+        "name": "LUXURYJP",
+        "avgDays": 0,
+        "salesCount": 72
+      },
+      "offers4910": [
+        {
+          "sellerName": "LUXURYJP",
+          "price4910": 57440,
+          "salesPrice": 69200,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 72,
+          "url4910": "https://www.4910.kr/goods/75232878"
+        },
+        {
+          "sellerName": "일본쵸루상",
+          "price4910": 60680,
+          "salesPrice": 73100,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 29,
+          "url4910": "https://www.4910.kr/goods/75266174"
+        },
+        {
+          "sellerName": "모에모에",
+          "price4910": 61090,
+          "salesPrice": 73600,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 57,
+          "url4910": "https://www.4910.kr/goods/75314403"
+        },
+        {
+          "sellerName": "사쿠라니폰",
+          "price4910": 67980,
+          "salesPrice": 81900,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76161778"
+        },
+        {
+          "sellerName": "오오키니",
+          "price4910": 68980,
+          "salesPrice": 83100,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/75525165"
+        },
+        {
+          "sellerName": "블리블리샵",
+          "price4910": 69060,
+          "salesPrice": 83200,
+          "ship4910": 0,
+          "freeShipping": true,
+          "reviewCount": 0,
+          "url4910": "https://www.4910.kr/goods/76524896"
+        }
+      ],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/488726/item/krgoods_57_488726_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E488726-000/01",
+      "url4910": "https://www.4910.kr/goods/75232878",
+      "note": "4910 표시가 57,440원 (무료배송) · 리뷰 72개(97%)"
+    },
+    {
+      "id": "uq-470549-00",
+      "itemKey": "470549-00",
+      "priceGroup": "00",
       "name": "와이드치노팬츠(다리길이72.5~74.5cm)",
+      "baseName": "와이드치노팬츠(다리길이72.5~74.5cm)",
+      "sizeRangeLabel": "73~105",
+      "targetSizes": [
+        "73",
+        "76",
+        "79",
+        "82",
+        "85",
+        "88",
+        "91",
+        "95",
+        "100",
+        "105"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "MEN",
       "code": "470549",
       "category": "팬츠",
       "favorite": true,
       "uniqloPrice": 29900,
-      "priceTag": "정가",
+      "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3421,7 +5652,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "73": true,
         "76": true,
@@ -3459,15 +5690,15 @@
           "hex": "#7c5e42",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/470549/item/krgoods_35_470549_3x4.jpg",
           "uniqloStock": {
-            "73": true,
-            "76": true,
-            "79": true,
-            "82": true,
-            "85": true,
-            "88": true,
-            "91": true,
-            "95": true,
-            "100": true,
+            "73": false,
+            "76": false,
+            "79": false,
+            "82": false,
+            "85": false,
+            "88": false,
+            "91": false,
+            "95": false,
+            "100": false,
             "105": true
           }
         },
@@ -3484,9 +5715,9 @@
             "85": true,
             "88": true,
             "91": true,
-            "95": true,
-            "100": true,
-            "105": true
+            "95": false,
+            "100": false,
+            "105": false
           }
         },
         {
@@ -3501,10 +5732,10 @@
             "82": true,
             "85": true,
             "88": true,
-            "91": true,
-            "95": true,
-            "100": true,
-            "105": true
+            "91": false,
+            "95": false,
+            "100": false,
+            "105": false
           }
         }
       ],
@@ -3512,12 +5743,29 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/470549/item/krgoods_35_470549_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E470549-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-489110",
+      "id": "uq-489110-00",
+      "itemKey": "489110-00",
+      "priceGroup": "00",
       "name": "PUFFTECH파카",
+      "baseName": "PUFFTECH파카",
+      "sizeRangeLabel": "S~4XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "489110",
       "category": "아우터",
@@ -3525,6 +5773,8 @@
       "uniqloPrice": 69900,
       "priceTag": "기간한정",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3539,7 +5789,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -3586,12 +5836,12 @@
           "hex": "#1c1917",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/489110/item/goods_09_489110_3x4.jpg",
           "uniqloStock": {
-            "S": true,
+            "S": false,
             "M": true,
             "L": true,
             "XL": true,
             "XXL": true,
-            "3XL": true,
+            "3XL": false,
             "4XL": true
           }
         },
@@ -3645,19 +5895,39 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/489110/item/krgoods_27_489110_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E489110-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494718",
-      "name": "GU후리스후디드오버사이즈베스트 ENGINEERED GARMENTS",
+      "id": "uq-471809-00",
+      "itemKey": "471809-00",
+      "priceGroup": "00",
+      "name": "스웨트와이드팬츠(다리길이66~72cm)",
+      "baseName": "스웨트와이드팬츠(다리길이66~72cm)",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
-      "code": "494718",
-      "category": "아우터",
+      "code": "471809",
+      "category": "팬츠",
       "favorite": false,
       "uniqloPrice": 39900,
-      "priceTag": "가격인하",
+      "priceTag": "기간한정",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3672,7 +5942,706 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_08_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "03",
+          "name": "GRAY",
+          "hex": "#c9c7c2",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_03_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "05",
+          "name": "GRAY",
+          "hex": "#8a8884",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_05_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": false,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_09_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "31",
+          "name": "BEIGE",
+          "hex": "#d9ccb8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_31_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "59",
+          "name": "DARK GREEN",
+          "hex": "#1f2e24",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_59_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": false,
+            "M": false,
+            "L": false,
+            "XL": false,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_69_471809_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/471809/item/krgoods_31_471809_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E471809-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-469742-00",
+      "itemKey": "469742-00",
+      "priceGroup": "00",
+      "name": "히트텍크루넥T(긴팔)",
+      "baseName": "히트텍크루넥T(긴팔)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "469742",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 14900,
+      "priceTag": "기간한정",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        14900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 14900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "02",
+          "name": "LIGHT GRAY",
+          "hex": "#e5e3de",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_02_469742_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "00",
+          "name": "WHITE",
+          "hex": "#f8f7f4",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_00_469742_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_08_469742_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_09_469742_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "53",
+          "name": "GREEN",
+          "hex": "#6c916b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_53_469742_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "71",
+          "name": "PURPLE",
+          "hex": "#d8cde6",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_71_469742_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469742/item/krgoods_53_469742_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E469742-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-469740-00",
+      "itemKey": "469740-00",
+      "priceGroup": "00",
+      "name": "히트텍U넥T(8부)",
+      "baseName": "히트텍U넥T(8부)",
+      "sizeRangeLabel": "XS~3XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "469740",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 14900,
+      "priceTag": "기간한정",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        14900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 14900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "00",
+          "name": "WHITE",
+          "hex": "#f8f7f4",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_00_469740_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_08_469740_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_09_469740_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "11",
+          "name": "PINK",
+          "hex": "#e7a4a4",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_11_469740_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": false,
+            "3XL": true
+          }
+        },
+        {
+          "code": "12",
+          "name": "PINK",
+          "hex": "#d46a6a",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_12_469740_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        },
+        {
+          "code": "79",
+          "name": "DARK PURPLE",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_79_469740_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/469740/item/krgoods_11_469740_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E469740-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-461013-00",
+      "itemKey": "461013-00",
+      "priceGroup": "00",
+      "name": "히트텍타이즈",
+      "baseName": "히트텍타이즈",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "461013",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 14900,
+      "priceTag": "기간한정",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        14900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 14900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/461013/item/goods_09_461013_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/461013/item/goods_08_461013_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/461013/item/goods_08_461013_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E461013-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-461003-00",
+      "itemKey": "461003-00",
+      "priceGroup": "00",
+      "name": "히트텍크루넥T(9부)",
+      "baseName": "히트텍크루넥T(9부)",
+      "sizeRangeLabel": "XS~4XL",
+      "targetSizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "461003",
+      "category": "히트텍",
+      "favorite": false,
+      "uniqloPrice": 14900,
+      "priceTag": "기간한정",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        14900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 14900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "XS": true,
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/461003/item/krgoods_08_461003_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "00",
+          "name": "WHITE",
+          "hex": "#f8f7f4",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/461003/item/krgoods_00_461003_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/461003/item/krgoods_09_461003_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/461003/item/krgoods_69_461003_3x4.jpg",
+          "uniqloStock": {
+            "XS": true,
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/461003/item/krgoods_69_461003_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E461003-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-494718-00",
+      "itemKey": "494718-00",
+      "priceGroup": "00",
+      "name": "GU후리스후디드오버사이즈베스트 ENGINEERED GARMENTS",
+      "baseName": "GU후리스후디드오버사이즈베스트 ENGINEERED GARMENTS",
+      "sizeRangeLabel": "S~L",
+      "targetSizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "UNISEX",
+      "code": "494718",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -3698,7 +6667,7 @@
           "uniqloStock": {
             "S": true,
             "M": true,
-            "L": true
+            "L": false
           }
         },
         {
@@ -3717,12 +6686,25 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494718/item/krgoods_39_494718_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494718-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494717",
+      "id": "uq-494717-00",
+      "itemKey": "494717-00",
+      "priceGroup": "00",
       "name": "GU후리스유틸리티재킷 ENGINEERED GARMENTS",
+      "baseName": "GU후리스유틸리티재킷 ENGINEERED GARMENTS",
+      "sizeRangeLabel": "S~L",
+      "targetSizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "494717",
       "category": "아우터",
@@ -3730,6 +6712,8 @@
       "uniqloPrice": 49900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3744,7 +6728,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -3770,7 +6754,7 @@
           "uniqloStock": {
             "S": true,
             "M": true,
-            "L": true
+            "L": false
           }
         },
         {
@@ -3789,12 +6773,26 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494717/item/krgoods_39_494717_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494717-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494715",
+      "id": "uq-494715-00",
+      "itemKey": "494715-00",
+      "priceGroup": "00",
       "name": "GU슈퍼와이드유틸리티웜팬츠 ENGINEERED GARMENTS",
+      "baseName": "GU슈퍼와이드유틸리티웜팬츠 ENGINEERED GARMENTS",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "494715",
       "category": "팬츠",
@@ -3802,6 +6800,8 @@
       "uniqloPrice": 39900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3816,7 +6816,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -3844,8 +6844,8 @@
           "uniqloStock": {
             "S": true,
             "M": true,
-            "L": true,
-            "XL": true
+            "L": false,
+            "XL": false
           }
         },
         {
@@ -3855,9 +6855,9 @@
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494715/item/krgoods_39_494715_3x4.jpg",
           "uniqloStock": {
             "S": true,
-            "M": true,
-            "L": true,
-            "XL": true
+            "M": false,
+            "L": false,
+            "XL": false
           }
         }
       ],
@@ -3865,12 +6865,24 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494715/item/krgoods_39_494715_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494715-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494714",
+      "id": "uq-494714-00",
+      "itemKey": "494714-00",
+      "priceGroup": "00",
       "name": "GU패디드2WAY오버사이즈워크코트 ENGINEERED GARMENTS",
+      "baseName": "GU패디드2WAY오버사이즈워크코트 ENGINEERED GARMENTS",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "UNISEX",
       "code": "494714",
       "category": "아우터",
@@ -3878,6 +6890,8 @@
       "uniqloPrice": 99900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3892,7 +6906,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true
@@ -3913,12 +6927,24 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494714/item/krgoods_65_494714_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494714-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-493797",
+      "id": "uq-493797-00",
+      "itemKey": "493797-00",
+      "priceGroup": "00",
       "name": "GU페이크레더커버올재킷",
+      "baseName": "GU페이크레더커버올재킷",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "MEN",
       "code": "493797",
       "category": "아우터",
@@ -3926,6 +6952,8 @@
       "uniqloPrice": 59900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3940,7 +6968,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true
@@ -3963,7 +6991,7 @@
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493797/item/krgoods_39_493797_3x4.jpg",
           "uniqloStock": {
             "S": true,
-            "M": true
+            "M": false
           }
         }
       ],
@@ -3971,12 +6999,23 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493797/item/krgoods_39_493797_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E493797-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-492859",
+      "id": "uq-492859-00",
+      "itemKey": "492859-00",
+      "priceGroup": "00",
       "name": "GU트랙재킷",
+      "baseName": "GU트랙재킷",
+      "sizeRangeLabel": "S",
+      "targetSizes": [
+        "S"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "MEN",
       "code": "492859",
       "category": "아우터",
@@ -3984,6 +7023,8 @@
       "uniqloPrice": 19900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -3998,7 +7039,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true
       },
@@ -4026,80 +7067,228 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492859/item/krgoods_69_492859_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492859-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494712",
-      "name": "GU스웨트후디 by rokh",
-      "gender": "WOMEN",
-      "code": "494712",
-      "category": "기타",
+      "id": "uq-492857-00",
+      "itemKey": "492857-00",
+      "priceGroup": "00",
+      "name": "GU집업재킷",
+      "baseName": "GU집업재킷",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "492857",
+      "category": "아우터",
       "favorite": false,
-      "uniqloPrice": 39900,
+      "uniqloPrice": 29900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
       "priceHistory": [
-        39900
+        29900
       ],
       "priceLog": [
         {
           "d": "2026-12-15",
-          "u": 39900,
+          "u": 29900,
           "p": null
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
-        "M": true,
-        "L": true
+        "M": true
       },
       "colorVariants": [
         {
-          "code": "30",
-          "name": "NATURAL",
-          "hex": "#ede5d8",
-          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494712/item/krgoods_30_494712_3x4.jpg",
+          "code": "36",
+          "name": "BROWN",
+          "hex": "#684b34",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492857/item/krgoods_36_492857_3x4.jpg",
           "uniqloStock": {
             "S": true,
-            "M": true,
-            "L": true
+            "M": true
           }
         },
         {
-          "code": "03",
-          "name": "GRAY",
-          "hex": "#c9c7c2",
-          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494712/item/krgoods_03_494712_3x4.jpg",
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492857/item/krgoods_69_492857_3x4.jpg",
           "uniqloStock": {
             "S": true,
-            "M": true,
-            "L": true
+            "M": false
           }
         }
       ],
       "stock4910": null,
       "seller": null,
       "offers4910": [],
-      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494712/item/krgoods_30_494712_3x4.jpg",
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492857/item/krgoods_36_492857_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492857-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494710",
-      "name": "GU웜립티셔츠(세트) by rokh",
-      "gender": "WOMEN",
-      "code": "494710",
-      "category": "기타",
+      "id": "uq-492561-00",
+      "itemKey": "492561-00",
+      "priceGroup": "00",
+      "name": "심리스다운재킷",
+      "baseName": "심리스다운재킷",
+      "sizeRangeLabel": "S~4XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "492561",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 149000,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        149000
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 149000,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "19",
+          "name": "WINE",
+          "hex": "#4a1621",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492561/item/krgoods_19_492561_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492561/item/krgoods_09_492561_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": false,
+            "3XL": false,
+            "4XL": false
+          }
+        },
+        {
+          "code": "32",
+          "name": "BEIGE",
+          "hex": "#c4b299",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492561/item/krgoods_32_492561_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": false,
+            "3XL": false,
+            "4XL": false
+          }
+        },
+        {
+          "code": "56",
+          "name": "OLIVE",
+          "hex": "#3f5e42",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492561/item/krgoods_56_492561_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": false,
+            "4XL": false
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492561/item/krgoods_19_492561_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492561-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-492239-00",
+      "itemKey": "492239-00",
+      "priceGroup": "00",
+      "name": "GU체크와이드플레어팬츠",
+      "baseName": "GU체크와이드플레어팬츠",
+      "sizeRangeLabel": "S~L",
+      "targetSizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "492239",
+      "category": "팬츠",
       "favorite": false,
       "uniqloPrice": 12900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -4114,7 +7303,1167 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true
+      },
+      "colorVariants": [
+        {
+          "code": "06",
+          "name": "GRAY",
+          "hex": "#6e6d6a",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492239/item/krgoods_06_492239_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": false,
+            "L": true
+          }
+        },
+        {
+          "code": "47",
+          "name": "YELLOW",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492239/item/krgoods_47_492239_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492239/item/krgoods_47_492239_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492239-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-492179-00",
+      "itemKey": "492179-00",
+      "priceGroup": "00",
+      "name": "라이트다운볼륨재킷",
+      "baseName": "라이트다운볼륨재킷",
+      "sizeRangeLabel": "S~4XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL",
+        "4XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "UNISEX",
+      "code": "492179",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 99900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        99900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 99900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true,
+        "XXL": true,
+        "3XL": true,
+        "4XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "56",
+          "name": "OLIVE",
+          "hex": "#3f5e42",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_56_492179_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_09_492179_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "26",
+          "name": "ORANGE",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_26_492179_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "68",
+          "name": "BLUE",
+          "hex": "#1b2a47",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_68_492179_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        },
+        {
+          "code": "77",
+          "name": "PURPLE",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_77_492179_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true,
+            "XXL": true,
+            "3XL": true,
+            "4XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492179/item/krgoods_26_492179_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492179-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491983-00",
+      "itemKey": "491983-00",
+      "priceGroup": "00",
+      "name": "GU퍼피터치스트라이프크루넥스웨터",
+      "baseName": "GU퍼피터치스트라이프크루넥스웨터",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491983",
+      "category": "니트/후리스",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        19900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 19900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true
+      },
+      "colorVariants": [
+        {
+          "code": "36",
+          "name": "BROWN",
+          "hex": "#684b34",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491983/item/krgoods_36_491983_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true
+          }
+        },
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491983/item/krgoods_69_491983_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491983/item/krgoods_36_491983_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491983-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491981-00",
+      "itemKey": "491981-00",
+      "priceGroup": "00",
+      "name": "GU오버사이즈체크테일러드재킷",
+      "baseName": "GU오버사이즈체크테일러드재킷",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491981",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 59900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        59900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 59900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "18",
+          "name": "WINE",
+          "hex": "#6b1d2b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491981/item/krgoods_18_491981_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491981/item/krgoods_18_491981_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491981-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491954-00",
+      "itemKey": "491954-00",
+      "priceGroup": "00",
+      "name": "GU 3D배럴레그진(다리길이81cm·긴기장)",
+      "baseName": "GU 3D배럴레그진(다리길이81cm·긴기장)",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491954",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "66",
+          "name": "BLUE",
+          "hex": "#244366",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491954/item/krgoods_66_491954_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "05",
+          "name": "GRAY",
+          "hex": "#8a8884",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491954/item/krgoods_05_491954_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": false,
+            "XL": false
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491954/item/krgoods_09_491954_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": false
+          }
+        },
+        {
+          "code": "64",
+          "name": "BLUE",
+          "hex": "#487099",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491954/item/krgoods_64_491954_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491954/item/krgoods_64_491954_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491954-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491928-00",
+      "itemKey": "491928-00",
+      "priceGroup": "00",
+      "name": "GU패디드스탠드체크재킷",
+      "baseName": "GU패디드스탠드체크재킷",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491928",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "53",
+          "name": "GREEN",
+          "hex": "#6c916b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491928/item/krgoods_53_491928_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491928/item/krgoods_09_491928_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "25",
+          "name": "ORANGE",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491928/item/krgoods_25_491928_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491928/item/krgoods_25_491928_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491928-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491927-00",
+      "itemKey": "491927-00",
+      "priceGroup": "00",
+      "name": "GU패디드코듀로이재킷",
+      "baseName": "GU패디드코듀로이재킷",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491927",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 59900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        59900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 59900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "38",
+          "name": "DARK BROWN",
+          "hex": "#3f2c1f",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491927/item/krgoods_38_491927_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "07",
+          "name": "GRAY",
+          "hex": "#555452",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491927/item/krgoods_07_491927_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": false,
+            "XL": false
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491927/item/krgoods_09_491927_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": false,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491927/item/krgoods_38_491927_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491927-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491926-00",
+      "itemKey": "491926-00",
+      "priceGroup": "00",
+      "name": "GU멀티스트라이프스카프",
+      "baseName": "GU멀티스트라이프스카프",
+      "sizeRangeLabel": "",
+      "targetSizes": [],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "UNISEX",
+      "code": "491926",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 12900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        12900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 12900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {},
+      "colorVariants": [
+        {
+          "code": "25",
+          "name": "ORANGE",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491926/item/krgoods_25_491926_3x4.jpg",
+          "uniqloStock": {}
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491926/item/krgoods_25_491926_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491926-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491924-00",
+      "itemKey": "491924-00",
+      "priceGroup": "00",
+      "name": "GU헤비웨이트스웨트셔츠",
+      "baseName": "GU헤비웨이트스웨트셔츠",
+      "sizeRangeLabel": "S",
+      "targetSizes": [
+        "S"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491924",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true
+      },
+      "colorVariants": [
+        {
+          "code": "30",
+          "name": "NATURAL",
+          "hex": "#ede5d8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491924/item/krgoods_30_491924_3x4.jpg",
+          "uniqloStock": {
+            "S": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491924/item/krgoods_09_491924_3x4.jpg",
+          "uniqloStock": {
+            "S": true
+          }
+        },
+        {
+          "code": "55",
+          "name": "GREEN",
+          "hex": "#4b5548",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491924/item/krgoods_55_491924_3x4.jpg",
+          "uniqloStock": {
+            "S": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491924/item/krgoods_30_491924_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491924-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491923-00",
+      "itemKey": "491923-00",
+      "priceGroup": "00",
+      "name": "GU하프집파카",
+      "baseName": "GU하프집파카",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491923",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        19900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 19900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "25",
+          "name": "ORANGE",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491923/item/krgoods_25_491923_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491923/item/krgoods_09_491923_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": false
+          }
+        },
+        {
+          "code": "64",
+          "name": "BLUE",
+          "hex": "#487099",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491923/item/krgoods_64_491923_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": false,
+            "XL": false
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491923/item/krgoods_25_491923_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491923-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491922-00",
+      "itemKey": "491922-00",
+      "priceGroup": "00",
+      "name": "GU플란넬파자마",
+      "baseName": "GU플란넬파자마",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491922",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true
+      },
+      "colorVariants": [
+        {
+          "code": "43",
+          "name": "YELLOW",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491922/item/krgoods_43_491922_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true
+          }
+        },
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491922/item/krgoods_08_491922_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": false
+          }
+        },
+        {
+          "code": "72",
+          "name": "PURPLE",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491922/item/krgoods_72_491922_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": false
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491922/item/krgoods_43_491922_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491922-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491911-00",
+      "itemKey": "491911-00",
+      "priceGroup": "00",
+      "name": "GU웜패디드스탠드재킷(컬러블록)",
+      "baseName": "GU웜패디드스탠드재킷(컬러블록)",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491911",
+      "category": "아우터",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "55",
+          "name": "GREEN",
+          "hex": "#4b5548",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491911/item/krgoods_55_491911_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        },
+        {
+          "code": "46",
+          "name": "YELLOW",
+          "hex": "#8c857b",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491911/item/krgoods_46_491911_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491911/item/krgoods_46_491911_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491911-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-491905-00",
+      "itemKey": "491905-00",
+      "priceGroup": "00",
+      "name": "GU턱테이퍼드팬츠(패턴)",
+      "baseName": "GU턱테이퍼드팬츠(패턴)",
+      "sizeRangeLabel": "S",
+      "targetSizes": [
+        "S"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "MEN",
+      "code": "491905",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true
+      },
+      "colorVariants": [
+        {
+          "code": "08",
+          "name": "DARK GRAY",
+          "hex": "#383735",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491905/item/krgoods_08_491905_3x4.jpg",
+          "uniqloStock": {
+            "S": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/491905/item/krgoods_08_491905_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E491905-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-494712-00",
+      "itemKey": "494712-00",
+      "priceGroup": "00",
+      "name": "GU스웨트후디 by rokh",
+      "baseName": "GU스웨트후디 by rokh",
+      "sizeRangeLabel": "S~L",
+      "targetSizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "494712",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 39900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        39900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 39900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true
+      },
+      "colorVariants": [
+        {
+          "code": "30",
+          "name": "NATURAL",
+          "hex": "#ede5d8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494712/item/krgoods_30_494712_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true,
+            "L": true
+          }
+        },
+        {
+          "code": "03",
+          "name": "GRAY",
+          "hex": "#c9c7c2",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494712/item/krgoods_03_494712_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": false,
+            "L": false
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494712/item/krgoods_30_494712_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494712-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-494710-00",
+      "itemKey": "494710-00",
+      "priceGroup": "00",
+      "name": "GU웜립티셔츠(세트) by rokh",
+      "baseName": "GU웜립티셔츠(세트) by rokh",
+      "sizeRangeLabel": "S~L",
+      "targetSizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "494710",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 12900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        12900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 12900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -4140,7 +8489,7 @@
           "uniqloStock": {
             "S": true,
             "M": true,
-            "L": true
+            "L": false
           }
         }
       ],
@@ -4148,12 +8497,23 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494710/item/krgoods_01_494710_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494710-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494706",
+      "id": "uq-494706-00",
+      "itemKey": "494706-00",
+      "priceGroup": "00",
       "name": "GU케이블백리본스웨터 by rokh",
+      "baseName": "GU케이블백리본스웨터 by rokh",
+      "sizeRangeLabel": "L",
+      "targetSizes": [
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "494706",
       "category": "니트/후리스",
@@ -4161,6 +8521,8 @@
       "uniqloPrice": 39900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -4175,9 +8537,9 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
-        "L": true
+        "L": false
       },
       "colorVariants": [
         {
@@ -4186,7 +8548,7 @@
           "hex": "#162038",
           "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494706/item/krgoods_69_494706_3x4.jpg",
           "uniqloStock": {
-            "L": true
+            "L": false
           }
         }
       ],
@@ -4194,12 +8556,23 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494706/item/krgoods_69_494706_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494706-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494705",
+      "id": "uq-494705-00",
+      "itemKey": "494705-00",
+      "priceGroup": "00",
       "name": "GU퍼피터치컬러콤비스웨터 by rokh",
+      "baseName": "GU퍼피터치컬러콤비스웨터 by rokh",
+      "sizeRangeLabel": "XL",
+      "targetSizes": [
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "494705",
       "category": "니트/후리스",
@@ -4207,6 +8580,8 @@
       "uniqloPrice": 29900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -4221,7 +8596,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "XL": true
       },
@@ -4240,12 +8615,26 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494705/item/krgoods_41_494705_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494705-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     },
     {
-      "id": "uq-494700",
+      "id": "uq-494700-00",
+      "itemKey": "494700-00",
+      "priceGroup": "00",
       "name": "GU배럴유틸리티진 by rokh",
+      "baseName": "GU배럴유틸리티진 by rokh",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
       "gender": "WOMEN",
       "code": "494700",
       "category": "팬츠",
@@ -4253,6 +8642,8 @@
       "uniqloPrice": 29900,
       "priceTag": "가격인하",
       "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
       "salesPrice4910": null,
       "ship4910": 0,
       "freeShipping4910": true,
@@ -4267,7 +8658,7 @@
         }
       ],
       "firstSeenAt": "2026-12-15",
-      "lastSeenAt": "2026-12-15 17:52",
+      "lastSeenAt": "2026-12-15 18:28",
       "uniqloStock": {
         "S": true,
         "M": true,
@@ -4292,6 +8683,415 @@
       "seller": null,
       "offers4910": [],
       "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/494700/item/krgoods_65_494700_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E494700-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-493595-00",
+      "itemKey": "493595-00",
+      "priceGroup": "00",
+      "name": "GU벌룬팬츠(체크)",
+      "baseName": "GU벌룬팬츠(체크)",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "493595",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        19900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 19900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true
+      },
+      "colorVariants": [
+        {
+          "code": "36",
+          "name": "BROWN",
+          "hex": "#684b34",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493595/item/krgoods_36_493595_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493595/item/krgoods_36_493595_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E493595-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-493594-00",
+      "itemKey": "493594-00",
+      "priceGroup": "00",
+      "name": "GU벌룬팬츠",
+      "baseName": "GU벌룬팬츠",
+      "sizeRangeLabel": "S",
+      "targetSizes": [
+        "S"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "493594",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 19900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        19900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 19900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true
+      },
+      "colorVariants": [
+        {
+          "code": "32",
+          "name": "BEIGE",
+          "hex": "#c4b299",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493594/item/krgoods_32_493594_3x4.jpg",
+          "uniqloStock": {
+            "S": true
+          }
+        },
+        {
+          "code": "58",
+          "name": "DARK GREEN",
+          "hex": "#2f4032",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493594/item/krgoods_58_493594_3x4.jpg",
+          "uniqloStock": {
+            "S": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/493594/item/krgoods_32_493594_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E493594-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 일시 조회 실패"
+    },
+    {
+      "id": "uq-492855-00",
+      "itemKey": "492855-00",
+      "priceGroup": "00",
+      "name": "GU코듀로이카고팬츠",
+      "baseName": "GU코듀로이카고팬츠",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492855",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true
+      },
+      "colorVariants": [
+        {
+          "code": "56",
+          "name": "OLIVE",
+          "hex": "#3f5e42",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492855/item/krgoods_56_492855_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": false
+          }
+        },
+        {
+          "code": "40",
+          "name": "CREAM",
+          "hex": "#f3efe6",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492855/item/krgoods_40_492855_3x4.jpg",
+          "uniqloStock": {
+            "S": false,
+            "M": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492855/item/krgoods_40_492855_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492855-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-492854-00",
+      "itemKey": "492854-00",
+      "priceGroup": "00",
+      "name": "GU울트라스트레치스키니진",
+      "baseName": "GU울트라스트레치스키니진",
+      "sizeRangeLabel": "S~L",
+      "targetSizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492854",
+      "category": "팬츠",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true
+      },
+      "colorVariants": [
+        {
+          "code": "69",
+          "name": "NAVY",
+          "hex": "#162038",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492854/item/krgoods_69_492854_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true
+          }
+        },
+        {
+          "code": "09",
+          "name": "BLACK",
+          "hex": "#1c1917",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492854/item/krgoods_09_492854_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": false
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492854/item/krgoods_69_492854_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492854-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-492248-00",
+      "itemKey": "492248-00",
+      "priceGroup": "00",
+      "name": "GU로우웨이스트벌룬미니스코츠",
+      "baseName": "GU로우웨이스트벌룬미니스코츠",
+      "sizeRangeLabel": "S~XL",
+      "targetSizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492248",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 12900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        12900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 12900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true,
+        "L": true,
+        "XL": true
+      },
+      "colorVariants": [
+        {
+          "code": "56",
+          "name": "OLIVE",
+          "hex": "#3f5e42",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492248/item/krgoods_56_492248_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true,
+            "L": true,
+            "XL": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492248/item/krgoods_56_492248_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492248-000/00",
+      "url4910": "",
+      "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
+    },
+    {
+      "id": "uq-492246-00",
+      "itemKey": "492246-00",
+      "priceGroup": "00",
+      "name": "GU플라워프린트롱스커트",
+      "baseName": "GU플라워프린트롱스커트",
+      "sizeRangeLabel": "S~M",
+      "targetSizes": [
+        "S",
+        "M"
+      ],
+      "isOptionDiscount": false,
+      "hasMultiPriceGroup": false,
+      "is4910ReferencePrice": false,
+      "gender": "WOMEN",
+      "code": "492246",
+      "category": "기타",
+      "favorite": false,
+      "uniqloPrice": 29900,
+      "priceTag": "가격인하",
+      "price4910": null,
+      "price4910Stale": false,
+      "price4910LastOkAt": "",
+      "salesPrice4910": null,
+      "ship4910": 0,
+      "freeShipping4910": true,
+      "priceHistory": [
+        29900
+      ],
+      "priceLog": [
+        {
+          "d": "2026-12-15",
+          "u": 29900,
+          "p": null
+        }
+      ],
+      "firstSeenAt": "2026-12-15",
+      "lastSeenAt": "2026-12-15 18:28",
+      "uniqloStock": {
+        "S": true,
+        "M": true
+      },
+      "colorVariants": [
+        {
+          "code": "30",
+          "name": "NATURAL",
+          "hex": "#ede5d8",
+          "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492246/item/krgoods_30_492246_3x4.jpg",
+          "uniqloStock": {
+            "S": true,
+            "M": true
+          }
+        }
+      ],
+      "stock4910": null,
+      "seller": null,
+      "offers4910": [],
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/kr/imagesgoods/492246/item/krgoods_30_492246_3x4.jpg",
+      "urlUniqlo": "https://www.uniqlo.com/kr/ko/products/E492246-000/00",
       "url4910": "",
       "note": "공홈 자동 수집 · 4910 동일 품번 미등록"
     }
