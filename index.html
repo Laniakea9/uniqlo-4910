@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="U·49" />
-  <title>U·49 v1.4.0 — 유니클로 공홈 vs 4910 직구 비교</title>
+  <title>U·49 v2.0.0 — UNIQLO vs 4910 직구 비교</title>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -427,7 +427,6 @@
     .u49-hist-table th { position: sticky; top: 0; background: #f5f3ef; color: #57534e; font-weight: 700; text-align: right; padding: 7px 8px; border-bottom: 1px solid #e4dfd5; }
     .u49-hist-table th:first-child, .u49-hist-table td:first-child { text-align: left; }
     .u49-hist-table td { padding: 6px 8px; border-bottom: 1px solid #efece6; text-align: right; color: #1c1917; }
-    .u49-wl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f5f3ef; border: 1px solid #e4dfd5; font-size: 12px; }
     .u49-partial-pill { display: inline-flex; align-items: center; gap: 3px; border-radius: 999px; background: #fef3c7; color: #92400e; border: 1px solid rgba(146, 64, 14, 0.25); padding: 1px 7px; font-size: 10px; font-weight: 800; white-space: nowrap; }
     .u49-partial-pill.hidden { display: none; }
     .u49-opt-badge { display: inline-flex; align-items: center; border-radius: 5px; background: rgba(185, 28, 28, 0.1); color: #b91c1c; padding: 1px 5px; font-size: 10px; font-weight: 800; white-space: nowrap; }
@@ -438,6 +437,30 @@
     .u49-sibling-chip:hover { border-color: #1c1917; background: #f5f3ef; }
     .u49-compare-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-radius: 14px; border: 1px solid rgba(15, 118, 110, 0.3); background: rgba(15, 118, 110, 0.08); padding: 10px 14px; font-size: 12px; color: #1c1917; }
     .u49-compare-banner.hidden { display: none; }
+    .w-12 { width: 3rem; }
+    .max-h-60 { max-height: 15rem; }
+    .u49-wl-form { display: flex; flex-wrap: wrap; gap: 8px; }
+    .u49-wl-code-input { width: 148px; flex-shrink: 0; }
+    .u49-wl-memo-input { min-width: 0; flex: 1 1 160px; }
+    @media (max-width: 440px) {
+      .u49-wl-code-input { flex: 1 1 140px; width: auto; }
+      .u49-wl-memo-input { flex: 1 1 100%; }
+    }
+    .u49-wl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 12px; background: #f5f3ef; border: 1px solid #e4dfd5; font-size: 12px; min-width: 0; }
+    .u49-wl-thumb { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; overflow: hidden; border: 1px solid #e4dfd5; background: #efece6; display: flex; align-items: center; justify-content: center; color: #8c857b; font-size: 15px; }
+    .u49-wl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .u49-wl-main { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .u49-wl-line1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .u49-wl-code { flex-shrink: 0; border-radius: 6px; background: #1c1917; color: #fffdf9; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; font-weight: 700; padding: 1px 6px; }
+    .u49-wl-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; color: #1c1917; }
+    .u49-wl-line2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #8c857b; font-variant-numeric: tabular-nums; }
+    .u49-wl-line2.is-memo { color: #57534e; font-weight: 600; }
+    .u49-wl-line2.is-warn { color: #92400e; }
+    .u49-wl-remove { flex-shrink: 0; border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700; color: #8c857b; white-space: nowrap; }
+    .u49-wl-remove:hover { background: rgba(185, 28, 28, 0.1); color: #b91c1c; }
+    .u49-wl-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-radius: 14px; border: 1px solid #e4dfd5; background: #fffdf9; padding: 10px 14px; font-size: 12px; color: #57534e; }
+    .u49-wl-banner.hidden { display: none; }
+    .u49-empty-actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased sm:pb-12">
@@ -451,11 +474,11 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="truncate text-sm font-extrabold tracking-tight text-[#1c1917] sm:text-base">UNIQLO × 4910</h1>
-            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v1.4.0</span>
+            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v2.0.0</span>
           </div>
           <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
-            <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">갱신 · 2026-12-14 10:05</p>
-            <span id="lastUpdatedAgo" class="u49-ago-pill">방금 갱신</span>
+            <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">갱신 · 불러오는 중</p>
+            <span id="lastUpdatedAgo" class="u49-ago-pill">확인 중</span>
             <span id="partialSyncBadge" class="u49-partial-pill hidden">부분 갱신 · 이전 가격 유지</span>
           </div>
         </div>
@@ -463,32 +486,19 @@
 
       <!-- 데스크톱 네비게이션 -->
       <div class="hidden items-center gap-2 sm:flex">
-        <nav class="flex rounded-xl border border-[#e4dfd5] bg-[#efece6] p-1 text-xs font-semibold" aria-label="메인 탭">
-          <button type="button" id="tabBtnCompare" class="tab-active rounded-lg px-3 py-1.5 transition">비교 리스트</button>
-          <button type="button" id="tabBtnCalc" class="tab-inactive rounded-lg px-3 py-1.5 transition">빠른 계산기</button>
-        </nav>
-        <button type="button" id="openWatchlistBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-3 py-2 text-xs font-bold text-[#1c1917] transition hover:border-[#1c1917]">
-          <i data-lucide="bookmark" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
-          <span>관심 품번</span>
-          <span id="watchlistCountPill" class="rounded-full bg-[#efece6] px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#57534e]">0</span>
-        </button>
-        <button type="button" id="openAddModalBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c1917] px-3.5 py-2 text-xs font-bold text-[#fffdf9] transition hover:bg-[#292524]">
-          <i data-lucide="plus" class="h-3.5 w-3.5"></i>
-          <span>상품 추가</span>
+        <button type="button" id="openWatchlistBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-3 py-2 text-xs font-bold text-[#1c1917] transition hover:border-[#1c1917]" aria-label="위시리스트 상품번호 관리 열기">
+          <i data-lucide="heart" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
+          <span>번호 관리</span>
+          <span class="wl-count-badge rounded-full bg-[#efece6] px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#57534e]">0</span>
         </button>
       </div>
 
       <!-- 모바일 상단 우측 간편 도구 -->
       <div class="flex items-center gap-1.5 sm:hidden">
-        <button type="button" id="mobileWatchlistBtn" class="inline-flex items-center gap-1 rounded-lg border border-[#d6d0c4] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-bold text-[#1c1917]" title="관심 품번 관리">
-          <i data-lucide="bookmark" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
-          <span>품번</span>
-        </button>
-        <button type="button" id="mobileImportBtn" class="rounded-lg border border-[#e4dfd5] bg-[#fffdf9] p-2 text-[#57534e]" title="JSON 가져오기">
-          <i data-lucide="upload" class="h-4 w-4"></i>
-        </button>
-        <button type="button" id="mobileExportBtn" class="rounded-lg border border-[#e4dfd5] bg-[#fffdf9] p-2 text-[#57534e]" title="JSON 내보내기">
-          <i data-lucide="download" class="h-4 w-4"></i>
+        <button type="button" id="mobileWatchlistBtn" class="inline-flex items-center gap-1 rounded-lg border border-[#d6d0c4] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-bold text-[#1c1917]" title="위시리스트 상품번호 관리" aria-label="위시리스트 상품번호 관리 열기">
+          <i data-lucide="heart" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
+          <span>번호 관리</span>
+          <span class="wl-count-badge rounded-full bg-[#efece6] px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#57534e]">0</span>
         </button>
       </div>
     </div>
@@ -530,7 +540,7 @@
           <span class="text-[#57534e]"><span id="kpiGenderLabel">전체</span> <strong id="kpiTotalCount" class="tabular-nums text-[#1c1917]">0개</strong></span>
           <span class="text-[#d6d0c4]">|</span>
           <span class="text-[#57534e]">4910 유리 <strong id="kpi4910Win" class="tabular-nums text-[#0f766e]">0개</strong></span>
-          <span class="text-[#57534e]">공홈 유리 <strong id="kpiUniqloWin" class="tabular-nums text-[#b91c1c]">0개</strong></span>
+          <span class="text-[#57534e]">UNIQLO 유리 <strong id="kpiUniqloWin" class="tabular-nums text-[#b91c1c]">0개</strong></span>
           <span class="text-[#d6d0c4]">|</span>
           <span class="text-[#57534e]">4910 매칭 <strong id="kpiMatched4910" class="tabular-nums text-[#0f766e]">0개</strong></span>
         </div>
@@ -553,7 +563,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5" id="sectionTabs">
             <button type="button" data-section="all" class="section-tab rounded-full bg-[#1c1917] px-3.5 py-1.5 text-xs font-bold text-[#fffdf9] transition">전체</button>
-            <button type="button" data-section="favorite" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">★ 관심 상품</button>
+            <button type="button" data-section="favorite" class="section-tab inline-flex items-center gap-1 rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]"><span>♥ 위시리스트</span><span class="wl-count-badge rounded-full bg-[#efece6] px-1.5 py-0.5 text-[10px] font-extrabold tabular-nums text-[#57534e]">0</span></button>
             <button type="button" data-section="기간한정" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">기간한정</button>
             <button type="button" data-section="가격인하" class="section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]">가격인하</button>
             </div>
@@ -569,11 +579,7 @@
               <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5 text-[#b91c1c]"></i>
               <span id="simSummaryText">추가 쿠폰 0%</span>
             </button>
-            <div class="hidden items-center gap-1 sm:flex">
-              <button type="button" id="openImportModalBtn" class="rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-medium text-[#57534e] hover:bg-[#efece6]" title="JSON 가져오기">가져오기</button>
-              <button type="button" id="exportJsonBtn" class="rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-medium text-[#57534e] hover:bg-[#efece6]" title="JSON 내보내기">내보내기</button>
-              <button type="button" id="resetDataBtn" class="rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-medium text-[#8c857b] hover:bg-[#efece6]" title="초기화">초기화</button>
-            </div>
+
           </div>
         </div>
 
@@ -581,17 +587,17 @@
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex flex-wrap items-center gap-1.5" id="quickChips">
             <button type="button" data-quick="none" class="quick-chip rounded-full bg-[#e7e2d9] px-2.5 py-1 text-[11px] font-bold text-[#1c1917] transition">전체</button>
-            <button type="button" data-quick="save10k" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">내 사이즈 + 1만원↑</button>
+            <button type="button" data-quick="save10k" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">1만원↑ 절약</button>
             <button type="button" data-quick="matched4910" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">4910 매칭만</button>
             <button type="button" data-quick="priceDrop" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#0f766e]">▼ 가격 인하</button>
-            <button type="button" data-quick="uniqloWin" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#b91c1c]">공홈 역전</button>
+            <button type="button" data-quick="uniqloWin" class="quick-chip rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1 text-[11px] font-medium text-[#57534e] transition hover:border-[#b91c1c]">UNIQLO 유리</button>
             <button type="button" id="quickRestoreSellersBtn" class="hidden items-center gap-1 rounded-full border border-[#b91c1c]/25 bg-[#b91c1c]/[0.05] px-2.5 py-1 text-[11px] font-bold text-[#b91c1c] transition hover:border-[#b91c1c]">숨긴 판매자 0곳 복원</button>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
             <div class="relative flex-1 sm:w-52 sm:flex-none">
               <i data-lucide="search" class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#8c857b]"></i>
-              <input id="searchInput" type="text" placeholder="상품명 · 품번 · 판매자" class="w-full rounded-xl border border-[#e4dfd5] bg-[#fffdf9] py-1.5 pl-8 pr-3 text-xs text-[#1c1917] placeholder:text-[#a8a29e] focus:border-[#1c1917] focus:outline-none" />
+              <input id="searchInput" type="text" placeholder="상품명 · 상품번호 · 판매자" class="w-full rounded-xl border border-[#e4dfd5] bg-[#fffdf9] py-1.5 pl-8 pr-3 text-xs text-[#1c1917] placeholder:text-[#a8a29e] focus:border-[#1c1917] focus:outline-none" />
             </div>
             <select id="categoryFilter" class="rounded-xl border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-xs font-medium text-[#57534e] focus:border-[#1c1917] focus:outline-none">
               <option value="all">카테고리</option>
@@ -604,14 +610,14 @@
             <select id="winnerFilter" class="rounded-xl border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-xs font-medium text-[#57534e] focus:border-[#1c1917] focus:outline-none">
               <option value="all">추천처</option>
               <option value="4910">4910 유리</option>
-              <option value="uniqlo">공홈 유리</option>
+              <option value="uniqlo">UNIQLO 유리</option>
               <option value="customs">관세($150↑)</option>
             </select>
             <select id="sortSelect" class="rounded-xl border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 text-xs font-medium text-[#57534e] focus:border-[#1c1917] focus:outline-none">
               <option value="diffDesc">절약액 순 (예상 포함)</option>
               <option value="pctDesc">절약률 순</option>
               <option value="fastShip">배송 빠른 순</option>
-              <option value="uniqloAsc">공홈 낮은 순</option>
+              <option value="uniqloAsc">UNIQLO 낮은 순</option>
               <option value="p4910Asc">4910 낮은 순</option>
             </select>
           </div>
@@ -628,10 +634,13 @@
       <div id="optionCompareBanner" class="u49-compare-banner hidden">
         <div class="flex min-w-0 items-center gap-2">
           <span class="rounded-md bg-[#0f766e] px-2 py-0.5 text-[10px] font-extrabold text-[#fffdf9]">옵션 비교</span>
-          <span id="optionCompareText" class="truncate font-bold">같은 품번의 옵션 가격을 나란히 비교 중입니다.</span>
+          <span id="optionCompareText" class="truncate font-bold">같은 상품번호의 옵션 가격을 나란히 비교 중입니다.</span>
         </div>
         <button type="button" id="exitOptionCompareBtn" class="shrink-0 rounded-lg bg-[#1c1917] px-3 py-1.5 text-xs font-bold text-[#fffdf9] transition hover:bg-[#292524]">← 목록으로</button>
       </div>
+
+      <!-- 위시리스트 일부 미수집 안내 배너 -->
+      <div id="wishlistPartialBanner" class="u49-wl-banner hidden"></div>
 
       <!-- 상품 비교 카드 그리드 (바로 눈에 들어오는 메인 영역) -->
       <div id="productList" class="grid grid-cols-1 gap-4 lg:grid-cols-2"></div>
@@ -657,7 +666,7 @@
 
         <div id="chartDumbbellLegend" class="mb-3 hidden flex-wrap items-center gap-4 text-xs font-semibold text-[#57534e]">
           <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#0f766e]"></span>4910 직구</span>
-          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#b91c1c]"></span>유니클로 공홈</span>
+          <span class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#b91c1c]"></span>UNIQLO</span>
           <span class="text-[11px] font-normal text-[#8c857b]">두 점의 거리가 곧 가격 차이</span>
         </div>
 
@@ -667,143 +676,6 @@
       </div>
     </section>
 
-    <!-- ==================== 탭 2: 빠른 계산기 ==================== -->
-    <section id="viewCalc" class="hidden fade-in space-y-5">
-      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div class="card-warm space-y-4 rounded-2xl p-5 lg:col-span-7">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-[#1c1917]">단품 실구매가 · 품번 빠른 계산기</h2>
-            <span class="rounded-full bg-[#efece6] px-2.5 py-1 text-[11px] font-semibold text-[#57534e]">면세 $150 · 공홈 상품가 기준</span>
-          </div>
-
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <div>
-              <label for="calcName" class="block text-xs font-semibold text-[#57534e]">상품명</label>
-              <input id="calcName" type="text" value="MEN 와이드 피트 치노 팬츠" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-            </div>
-            <div>
-              <label for="calcRawCode" class="block text-xs font-semibold text-[#57534e]">품번 입력 (색상코드 자동 분리)</label>
-              <input id="calcRawCode" type="text" value="470549-32" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 font-mono text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-              <p id="calcCodeParsed" class="mt-1 text-[11px] text-[#8c857b]">인식된 6자리 품번: <strong class="text-[#1c1917]">470549</strong></p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 gap-4 border-t border-[#efece6] pt-4 sm:grid-cols-2">
-            <div class="space-y-3 rounded-xl border border-[#b91c1c]/15 bg-[#b91c1c]/[0.03] p-3.5">
-              <p class="text-xs font-bold text-[#b91c1c]">유니클로 한국 공홈</p>
-              <div>
-                <label for="calcUniqloPrice" class="block text-xs text-[#57534e]">판매가 (원)</label>
-                <input id="calcUniqloPrice" type="number" min="0" step="100" value="49900" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#b91c1c] focus:outline-none" />
-              </div>
-              <div>
-                <label for="calcUniqloCoupon" class="block text-xs text-[#57534e]">공홈 쿠폰 할인 (원)</label>
-                <input id="calcUniqloCoupon" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#b91c1c] focus:outline-none" />
-              </div>
-              <div>
-                <label for="calcUniqloShip" class="block text-xs text-[#57534e]">공홈 배송비 (기본 0원)</label>
-                <input id="calcUniqloShip" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#b91c1c] focus:outline-none" />
-              </div>
-            </div>
-
-            <div class="space-y-3 rounded-xl border border-[#0f766e]/20 bg-[#0f766e]/[0.04] p-3.5">
-              <p class="text-xs font-bold text-[#0f766e]">4910 해외직구 (무료배송 기본)</p>
-              <div>
-                <label for="calc4910Price" class="block text-xs text-[#57534e]">상품가 (원)</label>
-                <input id="calc4910Price" type="number" min="0" step="100" value="43000" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#0f766e] focus:outline-none" />
-              </div>
-              <div>
-                <label for="calc4910Ship" class="block text-xs text-[#57534e]">해외배송비 (원)</label>
-                <input id="calc4910Ship" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-2 text-sm tabular-nums focus:border-[#0f766e] focus:outline-none" />
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label for="calc4910CouponPct" class="block text-xs text-[#57534e]">쿠폰 (%)</label>
-                  <input id="calc4910CouponPct" type="number" min="0" max="50" step="1" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-2 text-sm tabular-nums focus:border-[#0f766e] focus:outline-none" />
-                </div>
-                <div>
-                  <label for="calc4910Points" class="block text-xs text-[#57534e]">적립금 (원)</label>
-                  <input id="calc4910Points" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-2 text-sm tabular-nums focus:border-[#0f766e] focus:outline-none" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3 border-t border-[#efece6] pt-3">
-            <div>
-              <label for="calcQty" class="block text-xs font-semibold text-[#57534e]">수량 (개)</label>
-              <input id="calcQty" type="number" min="1" max="20" step="1" value="1" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-            </div>
-            <div>
-              <label for="calcRate" class="block text-xs font-semibold text-[#57534e]">과세환율 (원/USD)</label>
-              <input id="calcRate" type="number" min="900" max="2000" step="0.01" value="1342.82" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-            </div>
-          </div>
-
-          <div class="flex justify-end pt-2">
-            <button type="button" id="addCalcToListBtn" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1c1917] px-4 py-2.5 text-sm font-bold text-[#fffdf9] transition hover:bg-[#292524]">
-              <i data-lucide="star" class="h-4 w-4"></i>
-              <span>★ 관심 품번에 등록</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="card-warm space-y-4 rounded-2xl p-5 lg:col-span-5">
-          <div id="calcVerdictBox" class="rounded-xl border border-[#0f766e]/25 bg-[#0f766e]/[0.06] p-4">
-            <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#0f766e]">RECOMMENDATION</p>
-            <p id="calcVerdictTitle" class="mt-1 text-lg font-extrabold text-[#1c1917]">-</p>
-            <p id="calcVerdictSub" class="mt-1 text-xs text-[#57534e]">-</p>
-          </div>
-
-          <div class="space-y-3 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 p-4">
-            <p class="text-[11px] font-bold text-[#57534e]">실구매가 시각화 비교</p>
-            <div>
-              <div class="mb-1 flex items-center justify-between text-xs">
-                <span class="font-semibold text-[#57534e]">유니클로 공홈</span>
-                <span id="calcUniqloTotal" class="font-extrabold tabular-nums text-[#b91c1c]">0원</span>
-              </div>
-              <div class="h-2 w-full overflow-hidden rounded-full bg-[#e4dfd5]">
-                <div id="calcUniqloBar" class="bar-fill h-full rounded-full bg-[#b91c1c]" style="width: 100%"></div>
-              </div>
-            </div>
-            <div>
-              <div class="mb-1 flex items-center justify-between text-xs">
-                <span class="font-semibold text-[#57534e]">4910 직구</span>
-                <span id="calc4910Total" class="font-extrabold tabular-nums text-[#0f766e]">0원</span>
-              </div>
-              <div class="h-2 w-full overflow-hidden rounded-full bg-[#e4dfd5]">
-                <div id="calc4910Bar" class="bar-fill h-full rounded-full bg-[#0f766e]" style="width: 80%"></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-xl border border-[#e4dfd5] p-4">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="text-[#57534e]">해외직구 면세 한도 ($150)</span>
-              <span id="calcUsdText" class="tabular-nums text-[#1c1917]">$0.00 / $150</span>
-            </div>
-            <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#efece6]">
-              <div id="calcUsdBar" class="bar-fill h-full rounded-full bg-[#0f766e]" style="width: 0%"></div>
-            </div>
-            <p id="calcCustomsNote" class="mt-2 text-xs text-[#8c857b]">-</p>
-          </div>
-
-          <div class="space-y-1.5 rounded-xl bg-[#f5f3ef]/70 p-3.5 text-xs text-[#57534e]">
-            <div class="flex justify-between">
-              <span>4910 할인 후 물품가</span>
-              <span id="calc4910Goods" class="tabular-nums font-semibold text-[#1c1917]">0원</span>
-            </div>
-            <div class="flex justify-between">
-              <span>해외배송비</span>
-              <span id="calc4910ShipDisplay" class="tabular-nums font-semibold text-[#1c1917]">0원</span>
-            </div>
-            <div class="flex justify-between">
-              <span>예상 관세(13%) + 부가세(10%)</span>
-              <span id="calc4910Tax" class="tabular-nums font-semibold text-[#1c1917]">0원</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- ==================== 바텀 시트 1: 내 사이즈 설정 ==================== -->
@@ -813,7 +685,7 @@
       <div class="mb-4 flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-[#1c1917]">내 사이즈 재고 필터</h3>
-          <p class="text-xs text-[#8c857b]">공홈 실재고 기준 · 상품별 실제 사이즈 체계(알파벳/인치/cm)만 표시합니다</p>
+          <p class="text-xs text-[#8c857b]">UNIQLO 실재고 기준 · 상품별 실제 사이즈 체계(알파벳/인치/cm)만 표시합니다</p>
         </div>
         <button type="button" id="closeSizeSheetBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
           <i data-lucide="x" class="h-5 w-5"></i>
@@ -822,7 +694,7 @@
 
       <div class="max-h-[65vh] space-y-4 overflow-y-auto pr-1">
         <label class="flex cursor-pointer items-center justify-between rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/70 px-3.5 py-3 text-xs font-bold text-[#1c1917]">
-          <span>내 사이즈 공홈 재고 있는 상품만 보기</span>
+          <span>내 사이즈 UNIQLO 재고 있는 상품만 보기</span>
           <input id="onlyMySizeToggle" type="checkbox" class="h-4 w-4 rounded accent-[#0f766e]" />
         </label>
 
@@ -858,7 +730,7 @@
       <div class="mb-4 flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-[#1c1917]">실구매가 조건 설정</h3>
-          <p class="text-xs text-[#8c857b]">공홈 순수 상품가 기준(합배송/픽업) · 4910은 기본 할인가 반영됨</p>
+          <p class="text-xs text-[#8c857b]">UNIQLO 순수 상품가 기준(합배송/픽업) · 4910은 기본 할인가 반영됨</p>
         </div>
         <button type="button" id="closeSimSheetBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
           <i data-lucide="x" class="h-5 w-5"></i>
@@ -899,122 +771,21 @@
 
   <!-- ==================== 모바일 하단 고정 탭바 ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-[#e4dfd5] bg-[#fffdf9]/95 backdrop-blur-md sm:hidden" aria-label="모바일 하단 메뉴">
-    <div class="mx-auto grid max-w-md grid-cols-4 px-2 py-1.5 text-[10px] font-semibold">
-      <button type="button" id="mNavFeed" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#1c1917]">
+    <div class="mx-auto grid max-w-md grid-cols-3 px-2 py-1.5 text-[10px] font-semibold">
+      <button type="button" id="mNavFeed" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#1c1917]" aria-label="비교 피드">
         <i data-lucide="layout-grid" class="h-5 w-5"></i>
         <span>비교 피드</span>
       </button>
-      <button type="button" id="mNavFav" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#8c857b]">
-        <i data-lucide="star" class="h-5 w-5"></i>
-        <span>관심 상품</span>
+      <button type="button" id="mNavFav" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#8c857b]" aria-label="위시리스트">
+        <i data-lucide="heart" class="h-5 w-5"></i>
+        <span>위시리스트</span>
       </button>
-      <button type="button" id="mNavCalc" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#8c857b]">
-        <i data-lucide="calculator" class="h-5 w-5"></i>
-        <span>계산기</span>
-      </button>
-      <button type="button" id="mNavAdd" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#b91c1c]">
-        <i data-lucide="plus-circle" class="h-5 w-5"></i>
-        <span>상품 추가</span>
+      <button type="button" id="mNavManage" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#57534e]" aria-label="위시리스트 상품번호 관리">
+        <i data-lucide="bookmark" class="h-5 w-5"></i>
+        <span>번호 관리</span>
       </button>
     </div>
   </nav>
-
-  <!-- ==================== 상품 추가/수정 모달 ==================== -->
-  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1c1917]/50 p-4 backdrop-blur-xs">
-    <div class="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#e4dfd5] bg-[#fffdf9] p-5 shadow-2xl fade-in sm:p-6">
-      <div class="mb-4 flex items-center justify-between">
-        <h3 id="modalTitle" class="text-base font-extrabold text-[#1c1917]">새 MEN 상품 추가</h3>
-        <button type="button" id="closeItemModalBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-      <form id="itemForm" class="space-y-3">
-        <input type="hidden" id="formItemId" />
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div class="sm:col-span-2">
-            <label for="formName" class="block text-xs font-semibold text-[#57534e]">상품명 (MEN) *</label>
-            <input id="formName" type="text" required placeholder="예: MEN 히트텍 크루넥T (긴팔)" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-          <div>
-            <label for="formCode" class="block text-xs font-semibold text-[#57534e]">6자리 품번</label>
-            <input id="formCode" type="text" placeholder="예: 470077" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 font-mono text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-          <div>
-            <label for="formCategory" class="block text-xs font-semibold text-[#57534e]">카테고리</label>
-            <select id="formCategory" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none">
-              <option value="히트텍">히트텍</option>
-              <option value="아우터">아우터</option>
-              <option value="니트/후리스">니트/후리스</option>
-              <option value="팬츠">팬츠</option>
-              <option value="기타">기타</option>
-            </select>
-          </div>
-          <div>
-            <label for="formUniqloPrice" class="block text-xs font-semibold text-[#57534e]">공홈 판매가 (원) *</label>
-            <input id="formUniqloPrice" type="number" min="0" step="100" required class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-          <div>
-            <label for="formPriceTag" class="block text-xs font-semibold text-[#57534e]">공홈 가격 상태</label>
-            <select id="formPriceTag" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none">
-              <option value="정가">정가</option>
-              <option value="기간한정">기간한정</option>
-              <option value="가격인하">가격인하</option>
-            </select>
-          </div>
-          <div>
-            <label for="form4910Price" class="block text-xs font-semibold text-[#57534e]">4910 판매가 (원) *</label>
-            <input id="form4910Price" type="number" min="0" step="100" required class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-          <div>
-            <label for="form4910Ship" class="block text-xs font-semibold text-[#57534e]">4910 배송비 (무료 0원)</label>
-            <input id="form4910Ship" type="number" min="0" step="500" value="0" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-          <div>
-            <label for="formSellerName" class="block text-xs font-semibold text-[#57534e]">4910 판매자명</label>
-            <input id="formSellerName" type="text" placeholder="예: 도쿄셀렉트" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label for="formSellerDays" class="block text-xs font-semibold text-[#57534e]">평균 배송(일)</label>
-              <input id="formSellerDays" type="number" min="1" max="60" value="9" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-2.5 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-            </div>
-            <div>
-              <label for="formSellerSales" class="block text-xs font-semibold text-[#57534e]">판매량(건)</label>
-              <input id="formSellerSales" type="number" min="0" value="350" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-2.5 py-2 text-sm tabular-nums focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-            </div>
-          </div>
-          <div class="sm:col-span-2">
-            <label for="formNote" class="block text-xs font-semibold text-[#57534e]">메모</label>
-            <input id="formNote" type="text" placeholder="예: 공홈 3XL 품절 · 4910 재고 있음" class="mt-1 w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/50 px-3 py-2 text-sm focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-3">
-          <button type="button" id="cancelItemModalBtn" class="rounded-xl border border-[#e4dfd5] px-4 py-2 text-sm font-medium text-[#57534e] hover:bg-[#efece6]">취소</button>
-          <button type="submit" class="rounded-xl bg-[#1c1917] px-4 py-2 text-sm font-bold text-[#fffdf9] hover:bg-[#292524]">저장하기</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== JSON 가져오기 모달 ==================== -->
-  <div id="importModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1c1917]/50 p-4 backdrop-blur-xs">
-    <div class="w-full max-w-lg rounded-2xl border border-[#e4dfd5] bg-[#fffdf9] p-6 shadow-2xl fade-in">
-      <div class="mb-3 flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-[#1c1917]">JSON 가격 데이터 가져오기</h3>
-        <button type="button" id="closeImportModalBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
-          <i data-lucide="x" class="h-5 w-5"></i>
-        </button>
-      </div>
-      <p class="mb-3 text-xs text-[#8c857b]">
-        GitHub Actions 수집기(prices.json)나 내보내기 JSON을 붙여넣으면 한 번에 갱신됩니다.
-      </p>
-      <textarea id="importJsonArea" rows="7" placeholder='[{"name":"MEN 심리스 다운 파카","code":"470091","category":"아우터","uniqloPrice":129000,"priceTag":"가격인하","price4910":112000,"ship4910":0}]' class="w-full rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 p-3 font-mono text-xs focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none"></textarea>
-      <div class="mt-4 flex justify-end gap-2">
-        <button type="button" id="cancelImportBtn" class="rounded-xl border border-[#e4dfd5] px-4 py-2 text-sm font-medium text-[#57534e] hover:bg-[#efece6]">취소</button>
-        <button type="button" id="confirmImportBtn" class="rounded-xl bg-[#1c1917] px-4 py-2 text-sm font-bold text-[#fffdf9] hover:bg-[#292524]">불러오기</button>
-      </div>
-    </div>
-  </div>
 
   <!-- ==================== 가격 변동 이력 모달 (최대 90일) ==================== -->
   <div id="priceHistoryModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#1c1917]/50 backdrop-blur-xs sm:items-center sm:p-4">
@@ -1039,7 +810,7 @@
       <div class="rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 p-3">
         <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-[#57534e]">
           <div class="flex items-center gap-3">
-            <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#b91c1c]"></span>공홈</span>
+            <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#b91c1c]"></span>UNIQLO</span>
             <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-[#0f766e]"></span>4910 최저가</span>
           </div>
           <span class="text-[10px] text-[#8c857b]">일별 최저가 기준 (최대 90일)</span>
@@ -1052,7 +823,7 @@
           <thead>
             <tr>
               <th>날짜</th>
-              <th>공홈</th>
+              <th>UNIQLO</th>
               <th>4910</th>
               <th>차이</th>
             </tr>
@@ -1063,27 +834,27 @@
     </div>
   </div>
 
-  <!-- ==================== 관심 품번 관리 모달 (watchlist.json 연동) ==================== -->
+  <!-- ==================== 위시리스트 상품번호 관리 모달 (watchlist.json 연동) ==================== -->
   <div id="watchlistModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-[#1c1917]/50 backdrop-blur-xs sm:items-center sm:p-4">
     <div class="sheet-up max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#e4dfd5] bg-[#fffdf9] p-5 shadow-2xl sm:rounded-2xl sm:p-6">
       <div class="mx-auto mb-3 h-1 w-10 rounded-full bg-[#d6d0c4] sm:hidden"></div>
       <div class="mb-3 flex items-start justify-between gap-2">
         <div>
-          <h3 class="text-base font-extrabold text-[#1c1917]">관심 품번 관리 (6자리)</h3>
-          <p class="text-xs text-[#8c857b]">등록한 품번은 세일 여부와 관계없이 PC·폰 갱신 시 항상 함께 수집됩니다</p>
+          <h3 class="text-base font-extrabold text-[#1c1917]">위시리스트 상품번호 관리 (6자리)</h3>
+          <p class="text-xs text-[#8c857b]">등록한 상품번호는 세일 여부와 관계없이 PC·폰 갱신 시 항상 함께 수집됩니다</p>
         </div>
-        <button type="button" id="closeWatchlistBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]">
+        <button type="button" id="closeWatchlistBtn" class="rounded-lg p-1 text-[#8c857b] hover:bg-[#efece6] hover:text-[#1c1917]" aria-label="상품번호 관리 닫기">
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
 
-      <form id="watchlistAddForm" class="flex gap-2">
-        <input id="wlCodeInput" type="text" inputmode="numeric" placeholder="6자리 품번 (예: 470091)" class="w-36 shrink-0 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 font-mono text-xs text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
-        <input id="wlMemoInput" type="text" placeholder="메모 (선택, 예: 네이비 XL)" class="min-w-0 flex-1 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 text-xs text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
+      <form id="watchlistAddForm" class="u49-wl-form">
+        <input id="wlCodeInput" type="text" inputmode="numeric" placeholder="6자리 상품번호 (예: 470091)" aria-label="6자리 상품번호 입력" class="u49-wl-code-input rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 font-mono text-xs text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
+        <input id="wlMemoInput" type="text" placeholder="메모 (선택, 예: 네이비 XL)" aria-label="메모 입력" class="u49-wl-memo-input rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/60 px-3 py-2 text-xs text-[#1c1917] focus:border-[#1c1917] focus:bg-[#fffdf9] focus:outline-none" />
         <button type="submit" class="shrink-0 rounded-xl bg-[#1c1917] px-3.5 py-2 text-xs font-bold text-[#fffdf9] hover:bg-[#292524]">추가</button>
       </form>
 
-      <div id="watchlistItemsBox" class="mt-3 max-h-48 space-y-1.5 overflow-y-auto"></div>
+      <div id="watchlistItemsBox" class="mt-3 max-h-60 space-y-2 overflow-y-auto"></div>
 
       <!-- GitHub 직접 저장 영역 -->
       <div class="mt-4 space-y-2.5 rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/70 p-3.5">
@@ -1092,13 +863,16 @@
           <span id="wlTokenStatus" class="rounded-full bg-[#efece6] px-2 py-0.5 text-[10px] font-bold text-[#8c857b]">토큰 미설정</span>
         </div>
         <div class="flex gap-1.5">
-          <input id="wlGhTokenInput" type="password" placeholder="GitHub PAT 토큰 (브라우저에만 저장)" class="min-w-0 flex-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 font-mono text-[11px] focus:border-[#1c1917] focus:outline-none" />
+          <input id="wlGhTokenInput" type="password" placeholder="GitHub PAT 토큰 (브라우저에만 저장)" aria-label="GitHub PAT 토큰 입력" class="min-w-0 flex-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2.5 py-1.5 font-mono text-[11px] focus:border-[#1c1917] focus:outline-none" />
           <button type="button" id="wlSaveTokenBtn" class="shrink-0 rounded-lg border border-[#d6d0c4] bg-[#fffdf9] px-2.5 py-1.5 text-[11px] font-bold text-[#1c1917] hover:border-[#1c1917]">저장</button>
           <button type="button" id="wlClearTokenBtn" class="shrink-0 rounded-lg border border-[#e4dfd5] px-2 py-1.5 text-[11px] font-medium text-[#8c857b] hover:text-[#b91c1c]">삭제</button>
         </div>
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <button type="button" id="wlSyncGithubBtn" class="flex-1 rounded-xl bg-[#0f766e] px-3.5 py-2 text-xs font-bold text-[#fffdf9] transition hover:bg-[#115e59]">
             GitHub watchlist.json에 저장
+          </button>
+          <button type="button" id="wlInitCreateBtn" class="hidden rounded-xl border border-[#b91c1c]/40 bg-[#fffdf9] px-3 py-2 text-xs font-bold text-[#b91c1c] transition hover:bg-[#b91c1c]/10">
+            watchlist.json 초기 생성
           </button>
           <a href="https://github.com/Laniakea9/uniqlo-4910/edit/main/watchlist.json" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-3 py-2 text-xs font-semibold text-[#57534e] hover:border-[#1c1917] hover:text-[#1c1917]">
             GitHub 직접 편집 ↗
@@ -1113,7 +887,10 @@
   <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#1c1917] px-4 py-2.5 text-xs font-semibold text-[#fffdf9] opacity-0 shadow-lg transition-opacity duration-200 sm:bottom-6"></div>
 
   <script>
+    const APP_VERSION = '2.0.0';
     const STORAGE_KEY = 'uniqlo_4910_v140';
+    const PRICE_META_KEY = 'uniqlo_4910_meta_v200';
+    const GENDER_PREF_KEY = 'uniqlo_4910_gender_v200';
     const HIDDEN_SELLERS_KEY = 'uniqlo_4910_hidden_sellers_v040';
     const WATCHLIST_KEY = 'uniqlo_4910_watchlist_v140';
     const WATCHLIST_OPS_KEY = 'uniqlo_4910_watchlist_ops_v140';
@@ -1121,6 +898,16 @@
     const SIZE_PREFS_KEY = 'uniqlo_4910_size_prefs_v140';
     const GH_TOKEN_KEY = 'uniqlo_4910_gh_token_v130';
     const GH_REPO = 'Laniakea9/uniqlo-4910';
+
+    function safeStorageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+    }
+    function safeStorageRemove(key) {
+      try { localStorage.removeItem(key); return true; } catch (e) { return false; }
+    }
 
     const ALL_TOP_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
     const BOTTOM_ALPHA_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL', '4XL'];
@@ -1226,7 +1013,7 @@
           { sellerName: '오사카마켓', price4910: 121000, ship4910: 0, freeShipping: true, reviewCount: 210, url4910: 'https://www.4910.kr/search?keyword=470091' },
           { sellerName: '시부야편집샵', price4910: 124500, ship4910: 0, freeShipping: false, reviewCount: 44, url4910: 'https://www.4910.kr/search?keyword=470091' }
         ],
-        note: '공홈 3XL·4XL 품절'
+        note: 'UNIQLO 3XL·4XL 품절'
       },
       {
         id: 'item-2',
@@ -1328,7 +1115,7 @@
         offers4910: [
           { sellerName: '긴자직구몰', price4910: 44500, ship4910: 0, freeShipping: true, reviewCount: 920, url4910: 'https://www.4910.kr/search?keyword=471102' }
         ],
-        note: '공홈 가격인하로 4910보다 저렴해진 역전 품목'
+        note: 'UNIQLO 가격인하로 4910보다 저렴해진 역전 품목'
       },
       {
         id: 'item-6',
@@ -1354,21 +1141,29 @@
     ];
 
     const initialSizePrefs = loadSizePrefs();
+    const initialPriceCache = loadCachedPrices();
+    const initialWatchlistOps = loadWatchlistOps();
     let state = {
-      items: loadItems(),
+      items: initialPriceCache.items,
+      hasRealPrices: initialPriceCache.hasRealPrices,
+      pricesStatus: initialPriceCache.hasRealPrices ? 'ready' : 'loading',
+      pricesErrorMsg: '',
+      dataVersion: initialPriceCache.version || '',
       hiddenSellers: loadHiddenSellers(),
       watchlist: loadWatchlist(),
-      watchlistOps: loadWatchlistOps(),
-      activeTab: 'compare',
-      gender: 'all',
+      watchlistOps: initialWatchlistOps,
+      watchlistStatus: 'loading',
+      watchlistRemoteState: 'unknown',
+      watchlistRemoteCodes: new Set(),
+      gender: loadGenderPref(),
       section: 'all',
       quickFilter: 'none',
       onlyMySize: initialSizePrefs.onlyMySize,
       myTopSizes: initialSizePrefs.myTopSizes,
       myBottomSizes: initialSizePrefs.myBottomSizes,
       optionCompare: null,
-      partialSync: false,
-      partialSyncReason: '',
+      partialSync: initialPriceCache.partialSync,
+      partialSyncReason: initialPriceCache.partialSyncReason,
       chartMode: 'bar',
       chartSelectedCode: null,
       selectedColorByItem: {},
@@ -1380,8 +1175,12 @@
       category: 'all',
       winner: 'all',
       sort: 'diffDesc',
-      lastUpdated: '2026-12-14 10:05'
+      lastUpdated: initialPriceCache.updatedAt || ''
     };
+    let wlSyncInFlight = false;
+    let wlSyncQueued = false;
+    let wlSyncQueuedOpts = {};
+    let wlExternalLoadGen = 0;
 
     let lastChartList = [];
     let toastTimer = null;
@@ -1399,6 +1198,25 @@
       };
     }
 
+    function strictExtractCode(raw) {
+      if (raw === null || raw === undefined) return { code: '', color: '' };
+      const str = String(raw).trim();
+      const exact = str.match(/^(\d{6})(?:[-_ ](\d{2}))?$/);
+      if (exact) return { code: exact[1], color: exact[2] || '' };
+      return { code: '', color: '' };
+    }
+
+    function extractProductCode(raw) {
+      if (!raw) return { code: '', color: '' };
+      const str = String(raw).trim();
+      const exact = strictExtractCode(str);
+      if (exact.code) return exact;
+      if (/^\d{7,}$/.test(str)) return { code: '', color: '' };
+      const match = str.match(/(?:^|[^\d])(\d{6})(?:[-_ ]?(\d{2}))?(?!\d)/);
+      if (match) return { code: match[1], color: match[2] || '' };
+      return { code: '', color: '' };
+    }
+
     function parseWatchlistPayload(data) {
       const normalizeArr = (arr) => {
         const seen = new Set();
@@ -1408,11 +1226,14 @@
           let memo = '';
           if (typeof entry === 'string' || typeof entry === 'number') {
             rawCode = String(entry);
-          } else if (entry && typeof entry === 'object') {
-            rawCode = String(entry.code || '');
-            memo = String(entry.memo || '');
+          } else if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+            if (!Object.prototype.hasOwnProperty.call(entry, 'code')) continue;
+            rawCode = entry.code == null ? '' : String(entry.code);
+            memo = entry.memo == null ? '' : String(entry.memo);
+          } else {
+            continue;
           }
-          const code = extractProductCode(rawCode).code;
+          const code = strictExtractCode(rawCode).code;
           if (/^\d{6}$/.test(code) && !seen.has(code)) {
             seen.add(code);
             out.push({ code, memo });
@@ -1424,28 +1245,58 @@
       if (Array.isArray(data)) {
         return { recognized: true, items: normalizeArr(data) };
       }
-      if (data && typeof data === 'object') {
-        if (Array.isArray(data.items)) {
-          return { recognized: true, items: normalizeArr(data.items) };
-        }
-        if (Array.isArray(data.codes)) {
-          return { recognized: true, items: normalizeArr(data.codes) };
-        }
-        if (Array.isArray(data.product_codes)) {
-          return { recognized: true, items: normalizeArr(data.product_codes) };
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        for (const key of ['items', 'codes', 'product_codes']) {
+          if (Object.prototype.hasOwnProperty.call(data, key)) {
+            if (Array.isArray(data[key])) {
+              return { recognized: true, items: normalizeArr(data[key]) };
+            }
+            return { recognized: false, items: [] };
+          }
         }
       }
       return { recognized: false, items: [] };
     }
 
+    function nextWatchlistSeq() {
+      const cur = Number(state.watchlistOps && state.watchlistOps.seq) || 0;
+      const nxt = cur + 1;
+      if (state.watchlistOps) state.watchlistOps.seq = nxt;
+      return nxt;
+    }
+
+    function hasPendingWatchlistOps(ops) {
+      const safe = ops && typeof ops === 'object' ? ops : { added: {}, removed: {} };
+      return Object.keys(safe.added || {}).length > 0 || Object.keys(safe.removed || {}).length > 0;
+    }
+
+    function cloneWatchlistOps(ops) {
+      const safe = ops && typeof ops === 'object' ? ops : { seq: 0, added: {}, removed: {} };
+      const added = {};
+      Object.keys(safe.added || {}).forEach(k => {
+        const v = safe.added[k];
+        if (v && typeof v === 'object') {
+          added[k] = { code: String(v.code || k), memo: String(v.memo || ''), seq: Number(v.seq) || 1 };
+        }
+      });
+      const removed = {};
+      Object.keys(safe.removed || {}).forEach(k => {
+        const v = safe.removed[k];
+        if (v) {
+          removed[k] = { seq: (typeof v === 'object' && Number(v.seq)) ? Number(v.seq) : 1 };
+        }
+      });
+      return { seq: Number(safe.seq) || 0, added, removed };
+    }
+
     function mergeWatchlistWithOps(remoteItems, ops) {
-      const safeOps = ops && typeof ops === 'object' ? ops : { added: {}, removed: {} };
-      const added = safeOps.added && typeof safeOps.added === 'object' ? safeOps.added : {};
-      const removed = safeOps.removed && typeof safeOps.removed === 'object' ? safeOps.removed : {};
+      const safeOps = cloneWatchlistOps(ops);
+      const added = safeOps.added;
+      const removed = safeOps.removed;
       const byCode = new Map();
 
       (Array.isArray(remoteItems) ? remoteItems : []).forEach(entry => {
-        const code = extractProductCode(entry && entry.code ? entry.code : '').code;
+        const code = strictExtractCode(entry && entry.code ? entry.code : '').code;
         if (!/^\d{6}$/.test(code) || removed[code]) return;
         if (!byCode.has(code)) byCode.set(code, { code, memo: String((entry && entry.memo) || '') });
       });
@@ -1467,34 +1318,75 @@
 
     function loadWatchlistOps() {
       try {
-        const raw = localStorage.getItem(WATCHLIST_OPS_KEY);
+        const raw = safeStorageGet(WATCHLIST_OPS_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
-            return {
-              added: parsed.added && typeof parsed.added === 'object' ? parsed.added : {},
-              removed: parsed.removed && typeof parsed.removed === 'object' ? parsed.removed : {}
-            };
+            let maxSeq = Number(parsed.seq) || 0;
+            const added = {};
+            if (parsed.added && typeof parsed.added === 'object') {
+              Object.keys(parsed.added).forEach(k => {
+                if (!/^\d{6}$/.test(k)) return;
+                const v = parsed.added[k];
+                const s = (v && typeof v === 'object' && Number(v.seq)) ? Number(v.seq) : (++maxSeq);
+                if (s > maxSeq) maxSeq = s;
+                added[k] = { code: k, memo: String((v && v.memo) || ''), seq: s };
+              });
+            }
+            const removed = {};
+            if (parsed.removed && typeof parsed.removed === 'object') {
+              Object.keys(parsed.removed).forEach(k => {
+                if (!/^\d{6}$/.test(k)) return;
+                const v = parsed.removed[k];
+                if (!v) return;
+                const s = (typeof v === 'object' && Number(v.seq)) ? Number(v.seq) : (++maxSeq);
+                if (s > maxSeq) maxSeq = s;
+                removed[k] = { seq: s };
+              });
+            }
+            return { seq: maxSeq, added, removed };
           }
         }
       } catch (e) {}
-      return { added: {}, removed: {} };
+      return { seq: 0, added: {}, removed: {} };
     }
 
     function saveWatchlistOps() {
-      try {
-        localStorage.setItem(WATCHLIST_OPS_KEY, JSON.stringify(state.watchlistOps));
-      } catch (e) {}
+      safeStorageSet(WATCHLIST_OPS_KEY, JSON.stringify(state.watchlistOps));
     }
 
-    function clearWatchlistOps() {
-      state.watchlistOps = { added: {}, removed: {} };
+    function acknowledgeWatchlistOps(snapshot) {
+      if (!snapshot) return;
+      Object.keys(snapshot.added || {}).forEach(code => {
+        const cur = state.watchlistOps.added[code];
+        if (cur && cur.seq === snapshot.added[code].seq) {
+          delete state.watchlistOps.added[code];
+        }
+      });
+      Object.keys(snapshot.removed || {}).forEach(code => {
+        const cur = state.watchlistOps.removed[code];
+        if (cur && cur.seq === snapshot.removed[code].seq) {
+          delete state.watchlistOps.removed[code];
+        }
+      });
       saveWatchlistOps();
+    }
+
+    function loadGenderPref() {
+      const v = safeStorageGet(GENDER_PREF_KEY);
+      if (v === 'MEN' || v === 'WOMEN' || v === 'all') return v;
+      return 'all';
+    }
+
+    function saveGenderPref(g) {
+      if (g === 'MEN' || g === 'WOMEN' || g === 'all') {
+        safeStorageSet(GENDER_PREF_KEY, g);
+      }
     }
 
     function loadSizePrefs() {
       try {
-        const raw = localStorage.getItem(SIZE_PREFS_KEY);
+        const raw = safeStorageGet(SIZE_PREFS_KEY);
         if (raw !== null) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.myTopSizes) && Array.isArray(parsed.myBottomSizes)) {
@@ -1514,23 +1406,21 @@
     }
 
     function saveSizePrefs() {
-      try {
-        localStorage.setItem(SIZE_PREFS_KEY, JSON.stringify({
-          myTopSizes: state.myTopSizes,
-          myBottomSizes: state.myBottomSizes,
-          onlyMySize: state.onlyMySize
-        }));
-      } catch (e) {}
+      safeStorageSet(SIZE_PREFS_KEY, JSON.stringify({
+        myTopSizes: state.myTopSizes,
+        myBottomSizes: state.myBottomSizes,
+        onlyMySize: state.onlyMySize
+      }));
     }
 
     function loadWatchlist() {
       try {
-        const raw = localStorage.getItem(WATCHLIST_KEY);
+        const raw = safeStorageGet(WATCHLIST_KEY);
         if (raw !== null) {
           const parsed = parseWatchlistPayload(JSON.parse(raw));
           if (parsed.recognized) return parsed.items;
         }
-        const legacyRaw = localStorage.getItem(LEGACY_WATCHLIST_KEY);
+        const legacyRaw = safeStorageGet(LEGACY_WATCHLIST_KEY);
         if (legacyRaw !== null) {
           const parsed = parseWatchlistPayload(JSON.parse(legacyRaw));
           if (parsed.recognized) return parsed.items;
@@ -1540,20 +1430,18 @@
     }
 
     function saveWatchlist() {
-      try {
-        localStorage.setItem(WATCHLIST_KEY, JSON.stringify(state.watchlist));
-      } catch (e) {}
+      safeStorageSet(WATCHLIST_KEY, JSON.stringify(state.watchlist));
     }
 
     function isCodeInWatchlist(code) {
-      const c = extractProductCode(code || '').code;
+      const c = strictExtractCode(code || '').code;
       return /^\d{6}$/.test(c) && state.watchlist.some(w => w.code === c);
     }
 
     function applyWatchlistToItems() {
       const codeSet = new Set(state.watchlist.map(w => w.code));
       state.items = state.items.map(item => {
-        const c = extractProductCode(item.code || '').code;
+        const c = strictExtractCode(item.code || '').code;
         if (/^\d{6}$/.test(c)) {
           return { ...item, favorite: codeSet.has(c) };
         }
@@ -1562,19 +1450,21 @@
     }
 
     function registerWatchlistCode(rawCode, memo = '', opts = {}) {
-      const parsed = extractProductCode(rawCode);
+      const parsed = strictExtractCode(rawCode);
       if (!/^\d{6}$/.test(parsed.code)) {
-        showToast('6자리 숫자 품번을 입력해 주세요.');
+        showToast('6자리 숫자 상품번호를 입력해 주세요.');
         return { ok: false, reason: 'invalid' };
       }
       if (state.watchlist.some(w => w.code === parsed.code)) {
-        showToast(`#${parsed.code} 품번은 이미 관심 상품에 등록되어 있습니다.`);
+        showToast(`#${parsed.code} 상품번호는 이미 위시리스트에 등록되어 있습니다.`);
         return { ok: false, reason: 'duplicate', code: parsed.code };
       }
       const cleanMemo = String(memo || '').trim();
+      const seq = nextWatchlistSeq();
       state.watchlist.unshift({ code: parsed.code, memo: cleanMemo });
-      state.watchlistOps.added[parsed.code] = { code: parsed.code, memo: cleanMemo };
+      state.watchlistOps.added[parsed.code] = { code: parsed.code, memo: cleanMemo, seq };
       delete state.watchlistOps.removed[parsed.code];
+      wlExternalLoadGen += 1;
       saveWatchlist();
       saveWatchlistOps();
       applyWatchlistToItems();
@@ -1584,20 +1474,22 @@
 
       const hasToken = Boolean(loadGhToken());
       if (hasToken && !opts.skipRemoteSync) {
-        showToast(`#${parsed.code} 관심 상품 등록됨 · GitHub 동기화 중...`);
+        showToast(`#${parsed.code} 위시리스트 등록됨 · GitHub 동기화 중...`);
         syncWatchlistToGithub({ silentFeedback: true });
       } else {
-        showToast(`#${parsed.code} 이 기기에 저장됨 (관심 품번에서 GitHub 저장 시 다음 수집 반영)`);
+        showToast(`#${parsed.code} 이 기기에 저장됨 (번호 관리에서 GitHub 저장 시 다음 수집 반영)`);
       }
       return { ok: true, code: parsed.code };
     }
 
     function removeWatchlistCode(rawCode, opts = {}) {
-      const code = extractProductCode(rawCode).code;
+      const code = strictExtractCode(rawCode).code;
       if (!/^\d{6}$/.test(code)) return false;
+      const seq = nextWatchlistSeq();
       state.watchlist = state.watchlist.filter(w => w.code !== code);
       delete state.watchlistOps.added[code];
-      state.watchlistOps.removed[code] = true;
+      state.watchlistOps.removed[code] = { seq };
+      wlExternalLoadGen += 1;
       saveWatchlist();
       saveWatchlistOps();
       applyWatchlistToItems();
@@ -1607,7 +1499,7 @@
 
       const hasToken = Boolean(loadGhToken());
       if (hasToken && !opts.skipRemoteSync) {
-        showToast(`#${code} 관심 상품 해제됨 · GitHub 동기화 중...`);
+        showToast(`#${code} 위시리스트 해제됨 · GitHub 동기화 중...`);
         syncWatchlistToGithub({ silentFeedback: true });
       } else {
         showToast(`#${code} 이 기기에서 해제됨 (GitHub 저장 시 다음 수집에 반영)`);
@@ -1616,18 +1508,16 @@
     }
 
     function loadGhToken() {
-      try { return localStorage.getItem(GH_TOKEN_KEY) || ''; } catch (e) { return ''; }
+      return safeStorageGet(GH_TOKEN_KEY) || '';
     }
 
     function saveGhToken(tok) {
-      try {
-        if (tok) localStorage.setItem(GH_TOKEN_KEY, tok);
-        else localStorage.removeItem(GH_TOKEN_KEY);
-      } catch (e) {}
+      if (tok) safeStorageSet(GH_TOKEN_KEY, tok);
+      else safeStorageRemove(GH_TOKEN_KEY);
     }
 
     function formatRelativeUpdated(updatedStr) {
-      if (!updatedStr) return { text: '갱신 전', stale: false };
+      if (!updatedStr) return { text: state.pricesStatus === 'loading' ? '불러오는 중' : '갱신 전', stale: false };
       const m = String(updatedStr).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
       if (!m) return { text: '갱신됨', stale: false };
       const dt = new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`);
@@ -1644,7 +1534,12 @@
     function updateHeaderTimestamp() {
       const badge = document.getElementById('lastUpdatedBadge');
       const agoEl = document.getElementById('lastUpdatedAgo');
-      if (badge) badge.textContent = `갱신 · ${state.lastUpdated}`;
+      if (badge) {
+        if (state.lastUpdated) badge.textContent = `갱신 · ${state.lastUpdated}`;
+        else if (state.pricesStatus === 'loading') badge.textContent = '갱신 · 불러오는 중';
+        else if (state.pricesStatus === 'error') badge.textContent = '갱신 · 불러오기 실패';
+        else badge.textContent = '갱신 · 기록 없음';
+      }
       if (agoEl) {
         const rel = formatRelativeUpdated(state.lastUpdated);
         agoEl.textContent = rel.text;
@@ -1654,33 +1549,52 @@
       if (partialEl) {
         if (state.partialSync) {
           partialEl.classList.remove('hidden');
-          partialEl.title = state.partialSyncReason || '4910 일시 장애로 이전 가격을 유지 중입니다.';
+          partialEl.title = formatDisplayNote(state.partialSyncReason) || '4910 일시 장애로 이전 가격을 유지 중입니다.';
         } else {
           partialEl.classList.add('hidden');
         }
       }
     }
 
-    function loadItems() {
+    function loadCachedPrices() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = safeStorageGet(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            let meta = {};
+            try {
+              const mRaw = safeStorageGet(PRICE_META_KEY);
+              if (mRaw) meta = JSON.parse(mRaw) || {};
+            } catch (e2) {}
+            return {
+              items: parsed.map(cloneItem),
+              hasRealPrices: true,
+              updatedAt: String(meta.updatedAt || ''),
+              version: String(meta.version || ''),
+              partialSync: Boolean(meta.partialSync),
+              partialSyncReason: String(meta.partialSyncReason || '')
+            };
+          }
         }
       } catch (e) {}
-      return DEFAULT_ITEMS.map(cloneItem);
+      return { items: [], hasRealPrices: false, updatedAt: '', version: '', partialSync: false, partialSyncReason: '' };
     }
 
     function saveItems() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
-      } catch (e) {}
+      if (!state.hasRealPrices) return;
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state.items));
+      safeStorageSet(PRICE_META_KEY, JSON.stringify({
+        updatedAt: state.lastUpdated || '',
+        version: state.dataVersion || '',
+        partialSync: Boolean(state.partialSync),
+        partialSyncReason: String(state.partialSyncReason || '')
+      }));
     }
 
     function loadHiddenSellers() {
       try {
-        const raw = localStorage.getItem(HIDDEN_SELLERS_KEY);
+        const raw = safeStorageGet(HIDDEN_SELLERS_KEY);
         if (raw) {
           const arr = JSON.parse(raw);
           if (Array.isArray(arr)) return arr;
@@ -1690,17 +1604,23 @@
     }
 
     function saveHiddenSellers() {
-      try {
-        localStorage.setItem(HIDDEN_SELLERS_KEY, JSON.stringify(state.hiddenSellers));
-      } catch (e) {}
+      safeStorageSet(HIDDEN_SELLERS_KEY, JSON.stringify(state.hiddenSellers));
     }
 
-    function extractProductCode(raw) {
-      if (!raw) return { code: '', color: '' };
-      const str = String(raw).trim();
-      const match = str.match(/(\d{6})(?:[-_ ]?(\d{2}))?/);
-      if (match) return { code: match[1], color: match[2] || '' };
-      return { code: str.slice(0, 12), color: '' };
+    function formatDisplayNote(note) {
+      const s = String(note || '');
+      if (!s) return '';
+      if (/^(공홈|품번|4910|옵션|이전|일시|일부|자동)/.test(s) || /(공홈 (기준|재고|가격|할인|품절|최저|유리|역전)|품번 단위)/.test(s)) {
+        return s.replace(/공홈/g, 'UNIQLO').replace(/(?<!상)품번(?!호)/g, '상품번호');
+      }
+      return s;
+    }
+
+    function updateWatchlistCountBadges() {
+      const cnt = String(state.watchlist.length);
+      document.querySelectorAll('.wl-count-badge').forEach(el => {
+        el.textContent = cnt;
+      });
     }
 
     function formatWon(n) {
@@ -1887,7 +1807,7 @@
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(`품번 ${text} 복사됨`)).catch(() => fallbackCopy(text));
+        navigator.clipboard.writeText(text).then(() => showToast(`상품번호 ${text} 복사됨`)).catch(() => fallbackCopy(text));
       } else {
         fallbackCopy(text);
       }
@@ -1902,7 +1822,7 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(`품번 ${text} 복사됨`);
+        showToast(`상품번호 ${text} 복사됨`);
       } catch (e) {
         showToast('복사에 실패했습니다.');
       }
@@ -2029,13 +1949,21 @@
         const siblings = groupPeers.filter(p => p.id !== effItem.id);
         const isMultiOptionCode = groupPeers.length >= 2;
         const isStale4910 = Boolean(effItem.price4910Stale);
-        const isOptionShared = Boolean(isMultiOptionCode || effItem.price4910Reference);
+        const isStaleUniqlo = Boolean(effItem.priceUniqloStale);
+        const isOptionShared = Boolean(
+          isMultiOptionCode ||
+          effItem.is4910ReferencePrice ||
+          effItem.price4910Reference ||
+          effItem.hasMultiPriceGroup
+        );
         const metrics = calculateMetrics(effItem, {
           couponPct: state.couponPct,
           points4910: state.points4910,
           exchangeRate: state.exchangeRate
         });
-        const isConfirmed4910 = Boolean(metrics.has4910 && !isStale4910 && !isOptionShared);
+        const isConfirmed4910 = Boolean(
+          metrics.has4910 && !isStale4910 && !isStaleUniqlo && !isOptionShared && !allSellersHidden
+        );
         return {
           item: effItem,
           visibleOffers,
@@ -2046,6 +1974,7 @@
           siblings,
           isMultiOptionCode,
           isStale4910,
+          isStaleUniqlo,
           isOptionShared,
           isConfirmed4910,
           metrics,
@@ -2127,7 +2056,7 @@
         return compareList;
       }
 
-      const filtered = all.filter(({ item, visibleOffers, allSellersHidden, isStale4910, metrics, stock, trend }) => {
+      const filtered = all.filter(({ item, visibleOffers, allSellersHidden, isStale4910, isStaleUniqlo, isConfirmed4910, metrics, stock, trend }) => {
         if (allSellersHidden) return false;
         const sellerNames = visibleOffers.map(o => o.sellerName).join(' ');
 
@@ -2138,18 +2067,18 @@
 
         if (state.onlyMySize && !stock.hasAnyMySize) return false;
 
-        if (state.quickFilter === 'save10k' && !(stock.hasAnyMySize && metrics.has4910 && !isStale4910 && metrics.diff >= 10000)) return false;
+        if (state.quickFilter === 'save10k' && !(isConfirmed4910 && metrics.diff >= 10000)) return false;
         if (state.quickFilter === 'matched4910' && !metrics.has4910) return false;
         if (state.quickFilter === 'priceDrop' && !trend.isDropped) return false;
-        if (state.quickFilter === 'uniqloWin' && !(metrics.winner === 'uniqlo' && !isStale4910)) return false;
+        if (state.quickFilter === 'uniqloWin' && !(isConfirmed4910 && metrics.winner === 'uniqlo')) return false;
 
         if (q) {
-          const hay = `${item.name} ${item.code} ${item.category} ${sellerNames} ${item.note || ''}`.toLowerCase();
+          const hay = `${item.name} ${item.code} ${item.category} ${sellerNames} ${formatDisplayNote(item.note)}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         if (state.category !== 'all' && item.category !== state.category) return false;
-        if (state.winner === '4910' && !(metrics.winner === '4910' && !isStale4910)) return false;
-        if (state.winner === 'uniqlo' && !(metrics.winner === 'uniqlo' && !isStale4910)) return false;
+        if (state.winner === '4910' && !(isConfirmed4910 && metrics.winner === '4910')) return false;
+        if (state.winner === 'uniqlo' && !(isConfirmed4910 && metrics.winner === 'uniqlo')) return false;
         if (state.winner === 'customs' && !metrics.isTaxed) return false;
         return true;
       });
@@ -2190,9 +2119,19 @@
       const visible = genderScoped.filter(x => x.stock.hasAnyMySize);
       const pool = visible.length > 0 ? visible : (genderScoped.length > 0 ? genderScoped : allEnriched.filter(x => !x.allSellersHidden && x.isConfirmed4910));
       if (pool.length === 0) {
-        document.getElementById('todayPickTitle').textContent = '확정 비교 가능한 오늘의 추천 상품이 없습니다';
-        document.getElementById('todayPickBadge').textContent = state.partialSync ? '부분 갱신 · 이전 가격 제외' : '대기 중';
-        document.getElementById('todayPickSub').textContent = '옵션할인 참고가와 이전 가격은 확정 추천에서 제외됩니다.';
+        if (!state.hasRealPrices && state.pricesStatus === 'loading') {
+          document.getElementById('todayPickTitle').textContent = '최신 가격 정보를 불러오는 중입니다';
+          document.getElementById('todayPickBadge').textContent = '불러오는 중';
+          document.getElementById('todayPickSub').textContent = 'UNIQLO와 4910 최신 가격을 확인하고 있습니다.';
+        } else if (!state.hasRealPrices && state.pricesStatus === 'error') {
+          document.getElementById('todayPickTitle').textContent = '가격 정보를 불러오지 못했습니다';
+          document.getElementById('todayPickBadge').textContent = '조회 실패';
+          document.getElementById('todayPickSub').textContent = '잠시 후 다시 시도해 주세요.';
+        } else {
+          document.getElementById('todayPickTitle').textContent = '확정 비교 가능한 오늘의 추천 상품이 없습니다';
+          document.getElementById('todayPickBadge').textContent = state.partialSync ? '부분 갱신 · 이전 가격 제외' : '대기 중';
+          document.getElementById('todayPickSub').textContent = '옵션할인 참고가와 이전 가격은 확정 추천에서 제외됩니다.';
+        }
         return;
       }
 
@@ -2206,10 +2145,10 @@
       document.getElementById('todayPickTitle').textContent = `[${getItemGender(best.item)}] ${best.item.name}`;
       document.getElementById('todayPickBadge').textContent = best.metrics.diff > 0
         ? `4910 ${formatWon(best.metrics.diff)} 절약 (-${best.metrics.pct.toFixed(1)}%)`
-        : `공홈 ${formatWon(Math.abs(best.metrics.diff))} 저렴`;
+        : `UNIQLO ${formatWon(Math.abs(best.metrics.diff))} 저렴`;
 
       document.getElementById('todayPickSub').textContent =
-        `공홈 ${formatWon(best.metrics.uniqloTotal)} vs 4910 ${formatWon(best.metrics.total4910)} · ${formatSellerMetaShort(seller)}`;
+        `UNIQLO ${formatWon(best.metrics.uniqloTotal)} vs 4910 ${formatWon(best.metrics.total4910)} · ${formatSellerMetaShort(seller)}`;
 
       const targetCode = best.item.code || best.item.name;
       document.getElementById('todayPickFocusBtn').dataset.code = targetCode;
@@ -2218,8 +2157,7 @@
 
     function renderCompareView() {
       updateHeaderTimestamp();
-      const wlCountEl = document.getElementById('watchlistCountPill');
-      if (wlCountEl) wlCountEl.textContent = String(state.watchlist.length);
+      updateWatchlistCountBadges();
 
       const allEnriched = getEnrichedItems();
       renderTodayPick(allEnriched);
@@ -2253,7 +2191,7 @@
         if (state.optionCompare && state.optionCompare.code) {
           compareBanner.classList.remove('hidden');
           const txtEl = document.getElementById('optionCompareText');
-          if (txtEl) txtEl.textContent = `품번 #${state.optionCompare.code} 옵션 비교 중 (${list.length}개 옵션 · 필터 임시 해제)`;
+          if (txtEl) txtEl.textContent = `상품번호 #${state.optionCompare.code} 옵션 비교 중 (${list.length}개 옵션 · 필터 임시 해제)`;
         } else {
           compareBanner.classList.add('hidden');
         }
@@ -2290,9 +2228,10 @@
 
       document.querySelectorAll('.section-tab').forEach(btn => {
         const active = btn.dataset.section === state.section;
+        const isFavTab = btn.dataset.section === 'favorite';
         btn.className = active
-          ? 'section-tab rounded-full bg-[#1c1917] px-3.5 py-1.5 text-xs font-bold text-[#fffdf9] transition'
-          : 'section-tab rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]';
+          ? `section-tab ${isFavTab ? 'inline-flex items-center gap-1 ' : ''}rounded-full bg-[#1c1917] px-3.5 py-1.5 text-xs font-bold text-[#fffdf9] transition`
+          : `section-tab ${isFavTab ? 'inline-flex items-center gap-1 ' : ''}rounded-full border border-[#e4dfd5] bg-[#fffdf9] px-3.5 py-1.5 text-xs font-semibold text-[#57534e] transition hover:border-[#1c1917]`;
       });
 
       document.querySelectorAll('.quick-chip').forEach(btn => {
@@ -2304,10 +2243,92 @@
 
       const container = document.getElementById('productList');
       const emptyEl = document.getElementById('emptyState');
+      const wlBanner = document.getElementById('wishlistPartialBanner');
+
+      const matchedWlCodes = new Set();
+      allEnriched.forEach(x => {
+        if (x.item.favorite && !x.allSellersHidden) {
+          const c = strictExtractCode(x.item.code || '').code;
+          if (/^\d{6}$/.test(c)) matchedWlCodes.add(c);
+        }
+      });
+
+      if (wlBanner) {
+        if (state.section === 'favorite' && !state.optionCompare && state.watchlist.length > 0 && list.length > 0) {
+          const missingCount = state.watchlist.filter(w => !matchedWlCodes.has(w.code)).length;
+          if (missingCount > 0) {
+            wlBanner.innerHTML = `
+              <span>등록 <strong>${state.watchlist.length}개</strong> · 가격 미확인 <strong>${missingCount}개</strong> (다음 PC·폰 수집 시 반영)</span>
+              <button type="button" data-empty-action="open-watchlist" class="rounded-lg border border-[#d6d0c4] bg-[#f5f3ef] px-2.5 py-1 text-[11px] font-bold text-[#1c1917] hover:border-[#1c1917]">번호 관리</button>
+            `;
+            wlBanner.classList.remove('hidden');
+          } else {
+            wlBanner.classList.add('hidden');
+          }
+        } else {
+          wlBanner.classList.add('hidden');
+        }
+      }
 
       if (list.length === 0) {
         container.innerHTML = '';
         emptyEl.classList.remove('hidden');
+        if (!state.hasRealPrices && state.pricesStatus === 'loading') {
+          emptyEl.innerHTML = `
+            <p class="text-sm font-bold text-[#1c1917]">최신 가격 데이터를 불러오는 중입니다...</p>
+            <p class="mt-1 text-xs text-[#8c857b]">잠시만 기다려 주세요.</p>
+          `;
+        } else if (!state.hasRealPrices && state.pricesStatus === 'error') {
+          emptyEl.innerHTML = `
+            <p class="text-sm font-bold text-[#1c1917]">가격 데이터를 불러오지 못했습니다.</p>
+            <p class="mt-1 text-xs text-[#8c857b]">네트워크 연결이나 GitHub Pages 상태를 확인한 뒤 다시 시도해 주세요.</p>
+            <div class="u49-empty-actions">
+              <button type="button" data-empty-action="retry-prices" class="rounded-xl bg-[#1c1917] px-4 py-2 text-xs font-bold text-[#fffdf9]">다시 불러오기</button>
+            </div>
+          `;
+        } else if (state.section === 'favorite') {
+          if (state.watchlistStatus === 'loading' && state.watchlist.length === 0) {
+            emptyEl.innerHTML = `
+              <p class="text-sm font-bold text-[#1c1917]">위시리스트를 불러오는 중입니다...</p>
+              <p class="mt-1 text-xs text-[#8c857b]">등록한 상품번호를 확인하고 있습니다.</p>
+            `;
+          } else if (state.watchlist.length === 0) {
+            emptyEl.innerHTML = `
+              <p class="text-sm font-bold text-[#1c1917]">위시리스트가 비어 있습니다.</p>
+              <p class="mt-1 text-xs text-[#8c857b]">상품 카드의 하트를 누르거나 6자리 상품번호를 직접 추가해 추적해 보세요.</p>
+              <div class="u49-empty-actions">
+                <button type="button" data-empty-action="open-watchlist" class="rounded-xl bg-[#1c1917] px-4 py-2 text-xs font-bold text-[#fffdf9]">♡ 상품번호 추가</button>
+                <button type="button" data-empty-action="show-all-feed" class="rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-4 py-2 text-xs font-bold text-[#57534e]">전체 상품 보기</button>
+              </div>
+            `;
+          } else if (matchedWlCodes.size === 0) {
+            const hasLocalOnly = state.watchlist.some(w => Boolean(state.watchlistOps.added[w.code]) || !state.watchlistRemoteCodes.has(w.code));
+            const subMsg = hasLocalOnly
+              ? `등록한 ${state.watchlist.length}개 상품번호가 아직 수집 전이거나 이 기기에만 저장되어 있습니다.`
+              : `등록한 ${state.watchlist.length}개 상품번호의 가격을 다음 PC·폰 수집 후 확인할 수 있습니다.`;
+            emptyEl.innerHTML = `
+              <p class="text-sm font-bold text-[#1c1917]">가격 확인 대기 중인 위시리스트 상품이 있습니다.</p>
+              <p class="mt-1 text-xs text-[#8c857b]">${subMsg}</p>
+              <div class="u49-empty-actions">
+                <button type="button" data-empty-action="open-watchlist" class="rounded-xl bg-[#1c1917] px-4 py-2 text-xs font-bold text-[#fffdf9]">번호 관리</button>
+                <button type="button" data-empty-action="show-all-feed" class="rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-4 py-2 text-xs font-bold text-[#57534e]">전체 상품 보기</button>
+              </div>
+            `;
+          } else {
+            emptyEl.innerHTML = `
+              <p class="text-sm font-bold text-[#1c1917]">현재 필터 조건에 맞는 위시리스트 상품이 없습니다.</p>
+              <p class="mt-1 text-xs text-[#8c857b]">성별·사이즈·빠른 필터나 검색어를 해제하면 등록한 상품을 볼 수 있습니다.</p>
+              <div class="u49-empty-actions">
+                <button type="button" data-empty-action="reset-wl-filters" class="rounded-xl bg-[#1c1917] px-4 py-2 text-xs font-bold text-[#fffdf9]">필터 해제</button>
+              </div>
+            `;
+          }
+        } else {
+          emptyEl.innerHTML = `
+            <p class="text-sm font-bold text-[#1c1917]">조건에 맞는 상품이 없습니다.</p>
+            <p class="mt-1 text-xs text-[#8c857b]">사이즈 필터나 숨긴 판매자 설정을 확인해 보세요.</p>
+          `;
+        }
       } else {
         emptyEl.classList.add('hidden');
         container.innerHTML = list.map(({ item, visibleOffers, variants, activeColorIdx, activeColor, siblings, isStale4910, isOptionShared, metrics, stock, trend }) => {
@@ -2324,7 +2345,7 @@
           let bestLabel;
           let bestColor;
           if (!metrics.has4910) {
-            bestLabel = '4910 미등록 · 공홈 기준';
+            bestLabel = '4910 미등록 · UNIQLO 기준';
             bestColor = 'text-[#8c857b]';
           } else if (isStale4910) {
             bestLabel = `이전 4910가(${formatWon(metrics.total4910)}) 유지 · 일시 장애로 보존`;
@@ -2334,7 +2355,7 @@
               bestLabel = `표시가 기준 4910이 ${formatWon(metrics.diff)} 저렴 (예상)`;
               bestColor = 'text-[#0f766e]';
             } else if (metrics.winner === 'uniqlo') {
-              bestLabel = `표시가 기준 공홈이 ${formatWon(Math.abs(metrics.diff))} 저렴 (예상)`;
+              bestLabel = `표시가 기준 UNIQLO가 ${formatWon(Math.abs(metrics.diff))} 저렴 (예상)`;
               bestColor = 'text-[#b91c1c]';
             } else {
               bestLabel = '표시가 기준 가격 비슷 (예상)';
@@ -2344,8 +2365,8 @@
             bestLabel = metrics.winner === '4910'
               ? `4910 최저 · ${formatWon(metrics.diff)} 절약 (-${metrics.pct.toFixed(1)}%)`
               : metrics.winner === 'uniqlo'
-                ? `공홈 최저 · ${formatWon(Math.abs(metrics.diff))} 절약`
-                : '가격 비슷 · 공홈 추천';
+                ? `UNIQLO 최저 · ${formatWon(Math.abs(metrics.diff))} 절약`
+                : '가격 비슷 · UNIQLO 추천';
             bestColor = metrics.winner === '4910'
               ? 'text-[#0f766e]'
               : metrics.winner === 'uniqlo'
@@ -2357,7 +2378,7 @@
             ? (isStale4910
               ? '<span class="u49-stale-badge" title="4910 일시 장애로 직전 가격을 유지 중입니다">이전 가격</span>'
               : (isOptionShared
-                ? '<span class="u49-ref-badge" title="옵션별 4910 가격·재고는 품번 단위 참고가입니다">참고가</span>'
+                ? '<span class="u49-ref-badge" title="옵션별 4910 가격·재고는 상품번호 단위 참고가입니다">참고가</span>'
                 : ''))
             : '';
 
@@ -2376,7 +2397,7 @@
 
           const histBadges = [];
           if (trend.uDrop > 0) {
-            histBadges.push(`<button type="button" data-action="open-history" data-id="${escapeHtml(item.id)}" class="u49-hist-pill is-u" title="공홈 가격 변동 이력 보기">공홈 ↓${formatWon(trend.uDrop)}</button>`);
+            histBadges.push(`<button type="button" data-action="open-history" data-id="${escapeHtml(item.id)}" class="u49-hist-pill is-u" title="UNIQLO 가격 변동 이력 보기">UNIQLO ↓${formatWon(trend.uDrop)}</button>`);
           }
           if (trend.pDrop > 0) {
             histBadges.push(`<button type="button" data-action="open-history" data-id="${escapeHtml(item.id)}" class="u49-hist-pill is-p" title="4910 가격 변동 이력 보기">4910 ↓${formatWon(trend.pDrop)}</button>`);
@@ -2459,13 +2480,13 @@
 
                       <div class="flex shrink-0 items-center gap-1">
                         ${item.code ? `
-                          <button type="button" data-action="copy-code" data-code="${escapeHtml(item.code)}" class="inline-flex items-center gap-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2 py-1 text-[10px] font-bold text-[#57534e] transition hover:border-[#1c1917] hover:text-[#1c1917]" title="6자리 품번 복사">
+                          <button type="button" data-action="copy-code" data-code="${escapeHtml(item.code)}" class="inline-flex items-center gap-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-2 py-1 text-[10px] font-bold text-[#57534e] transition hover:border-[#1c1917] hover:text-[#1c1917]" title="6자리 상품번호 복사">
                             <i data-lucide="copy" class="h-3 w-3"></i>
                             <span>복사</span>
                           </button>
                         ` : ''}
-                        <button type="button" data-action="toggle-fav" data-id="${escapeHtml(item.id)}" class="rounded-lg p-1 transition ${item.favorite ? 'text-[#b91c1c]' : 'text-[#c4bdb2] hover:text-[#57534e]'}" title="관심 품번(즐겨찾기)">
-                          <i data-lucide="star" class="h-4 w-4 ${item.favorite ? 'fill-[#b91c1c]' : ''}"></i>
+                        <button type="button" data-action="toggle-fav" data-id="${escapeHtml(item.id)}" aria-pressed="${item.favorite ? 'true' : 'false'}" aria-label="${item.favorite ? '위시리스트에서 제거' : '위시리스트에 추가'}" class="rounded-lg p-1 transition ${item.favorite ? 'text-[#b91c1c]' : 'text-[#c4bdb2] hover:text-[#57534e]'}" title="${item.favorite ? '위시리스트 해제' : '위시리스트 추가'}">
+                          <i data-lucide="heart" class="h-4 w-4 ${item.favorite ? 'fill-[#b91c1c]' : ''}"></i>
                         </button>
                       </div>
                     </div>
@@ -2493,14 +2514,14 @@
 
                 <div class="mt-2.5 space-y-2 rounded-xl bg-[#f5f3ef]/80 px-3.5 py-3">
                   <div class="flex items-center gap-3">
-                    <span class="w-10 shrink-0 text-[11px] font-bold text-[#57534e]">공홈</span>
+                    <span class="w-12 shrink-0 text-[11px] font-bold text-[#57534e]">UNIQLO</span>
                     <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e4dfd5]">
                       <div class="bar-fill h-full rounded-full bg-[#b91c1c]" style="width: ${uniqloPctBar}%"></div>
                     </div>
                     <span class="w-20 shrink-0 text-right text-xs font-bold tabular-nums text-[#1c1917]">${formatWon(metrics.uniqloTotal)}</span>
                   </div>
                   <div class="flex items-center gap-3">
-                    <span class="w-10 shrink-0 text-[11px] font-bold ${metrics.has4910 ? (isStale4910 ? 'text-[#92400e]' : 'text-[#0f766e]') : 'text-[#8c857b]'}">4910</span>
+                    <span class="w-12 shrink-0 text-[11px] font-bold ${metrics.has4910 ? (isStale4910 ? 'text-[#92400e]' : 'text-[#0f766e]') : 'text-[#8c857b]'}">4910</span>
                     <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#e4dfd5]">
                       ${metrics.has4910 ? `<div class="bar-fill h-full rounded-full ${isStale4910 ? 'bg-[#d6d0c4]' : 'bg-[#0f766e]'}" style="width: ${p4910PctBar}%"></div>` : ''}
                     </div>
@@ -2511,7 +2532,7 @@
 
                 <div class="mt-3 text-[11px]">
                   <div class="flex flex-wrap items-center gap-1">
-                    <span class="mr-1 text-[10px] font-semibold text-[#8c857b]">공홈 재고</span>
+                    <span class="mr-1 text-[10px] font-semibold text-[#8c857b]">UNIQLO 재고</span>
                     ${sizeChipsHtml || '<span class="text-[10px] text-[#8c857b]">정보 없음</span>'}
                   </div>
                   ${offersHtml}
@@ -2520,7 +2541,7 @@
 
               <div class="mt-3.5 flex items-center justify-end gap-2 border-t border-[#efece6] pt-3 text-xs font-semibold">
                 <a href="${escapeHtml(uniqloSearchUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-[#e4dfd5] bg-[#fffdf9] px-3 py-1.5 text-[#57534e] transition hover:border-[#1c1917] hover:text-[#1c1917]">
-                  공홈 보기
+                  UNIQLO 보기
                   <i data-lucide="arrow-up-right" class="h-3 w-3"></i>
                 </a>
                 <a href="${escapeHtml(p4910AllSearchUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg bg-[#0f766e] px-3 py-1.5 text-[#fffdf9] transition hover:bg-[#115e59]">
@@ -2554,7 +2575,7 @@
 
       document.getElementById('histModalSummary').innerHTML = `
         <div class="rounded-xl border border-[#b91c1c]/15 bg-[#b91c1c]/[0.03] p-2.5">
-          <p class="text-[10px] font-bold text-[#b91c1c]">공홈 현재가</p>
+          <p class="text-[10px] font-bold text-[#b91c1c]">UNIQLO 현재가</p>
           <p class="mt-0.5 text-sm font-extrabold tabular-nums text-[#1c1917]">${formatWon(curU)}</p>
           <p class="text-[10px] text-[#8c857b]">${trend.uDrop > 0 ? `최고 대비 ↓${formatWon(trend.uDrop)}` : '변동 없음'}</p>
         </div>
@@ -2566,7 +2587,7 @@
         <div class="rounded-xl border border-[#e4dfd5] bg-[#f5f3ef]/70 p-2.5">
           <p class="text-[10px] font-bold text-[#57534e]">현재 차이</p>
           <p class="mt-0.5 text-sm font-extrabold tabular-nums ${curDiff != null && curDiff >= 0 ? 'text-[#0f766e]' : 'text-[#b91c1c]'}">${curDiff != null ? (curDiff >= 0 ? `-${formatWon(curDiff)}` : `+${formatWon(Math.abs(curDiff))}`) : '-'}</p>
-          <p class="text-[10px] text-[#8c857b]">${curDiff != null ? (curDiff >= 0 ? '4910 유리' : '공홈 유리') : '비교 불가'}</p>
+          <p class="text-[10px] text-[#8c857b]">${curDiff != null ? (curDiff >= 0 ? '4910 유리' : 'UNIQLO 유리') : '비교 불가'}</p>
         </div>
       `;
 
@@ -2607,7 +2628,7 @@
         }).join('');
 
         chartBox.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" class="h-auto w-full" role="img" aria-label="공홈 및 4910 가격 변동 그래프">
+          <svg viewBox="0 0 ${W} ${H}" class="h-auto w-full" role="img" aria-label="UNIQLO 및 4910 가격 변동 그래프">
             ${yTicks}
             ${uPts.length >= 2 ? `<polyline fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${uPts.join(' ')}" />` : ''}
             ${pPts.length >= 2 ? `<polyline fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pPts.join(' ')}" />` : ''}
@@ -2640,24 +2661,112 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
+    function isLegacyAutoMemo(memo, displayName) {
+      const m = String(memo || '').trim();
+      const n = String(displayName || '').trim();
+      if (!m || !n) return false;
+      return m === n || (m.length >= 8 && n.startsWith(m));
+    }
+
+    function buildWatchlistDisplayInfo(entry) {
+      const code = entry.code;
+      const rawMemo = String(entry.memo || '').trim();
+      const matched = state.items.filter(it => strictExtractCode(it.code || '').code === code);
+      let displayName = '';
+      let thumbUrl = '';
+      let priceText = '';
+      let statusCls = '';
+
+      if (matched.length > 0) {
+        const first = matched[0];
+        displayName = String(first.baseName || first.name || '').trim();
+        for (const it of matched) {
+          if (it.imageUrl && (it.imageUrl.startsWith('http') || it.imageUrl.startsWith('data:image/'))) {
+            thumbUrl = it.imageUrl;
+            break;
+          }
+        }
+        const freshPrices = matched
+          .filter(it => !it.priceUniqloStale && Number(it.uniqloPrice) > 0)
+          .map(it => Number(it.uniqloPrice));
+        const stalePrices = matched
+          .filter(it => it.priceUniqloStale && Number(it.uniqloPrice) > 0)
+          .map(it => Number(it.uniqloPrice));
+        if (freshPrices.length > 0) {
+          const minP = Math.min(...freshPrices);
+          const maxP = Math.max(...freshPrices);
+          priceText = minP === maxP
+            ? `UNIQLO ${formatWon(minP)}`
+            : `UNIQLO ${formatWon(minP).replace(/원$/, '')}~${formatWon(maxP)}`;
+        } else if (stalePrices.length > 0) {
+          const minP = Math.min(...stalePrices);
+          const maxP = Math.max(...stalePrices);
+          const rangeStr = minP === maxP
+            ? formatWon(minP)
+            : `${formatWon(minP).replace(/원$/, '')}~${formatWon(maxP)}`;
+          priceText = `UNIQLO ${rangeStr} (이전 가격)`;
+          statusCls = 'is-warn';
+        } else {
+          priceText = '가격 확인 중';
+        }
+      } else {
+        if (!state.hasRealPrices && state.pricesStatus === 'loading') {
+          displayName = '불러오는 중';
+          priceText = '가격 정보 확인 중';
+        } else if (!state.hasRealPrices && state.pricesStatus === 'error') {
+          displayName = '가격 조회 실패';
+          priceText = '잠시 후 다시 확인해 주세요';
+          statusCls = 'is-warn';
+        } else {
+          displayName = '상품명 확인 전';
+          const isLocalOnly = Boolean(state.watchlistOps.added[code]) || (!state.watchlistRemoteCodes.has(code) && state.watchlistRemoteState === 'ok');
+          priceText = isLocalOnly ? '이 기기에만 저장됨' : '다음 수집 후 확인';
+        }
+      }
+
+      const dedupedMemo = isLegacyAutoMemo(rawMemo, displayName) ? '' : rawMemo;
+      let line2Text = priceText;
+      let line2Cls = statusCls;
+      if (dedupedMemo) {
+        line2Text = priceText ? `${dedupedMemo} · ${priceText}` : dedupedMemo;
+        line2Cls = 'is-memo';
+      }
+      return { code, displayName, thumbUrl, rawMemo, dedupedMemo, line2Text, line2Cls };
+    }
+
     function renderWatchlistModal() {
       const box = document.getElementById('watchlistItemsBox');
-      const countEl = document.getElementById('watchlistCountPill');
-      if (countEl) countEl.textContent = String(state.watchlist.length);
+      updateWatchlistCountBadges();
+      if (!box) return;
+
+      const prevScroll = box.scrollTop || 0;
+      const activeEl = typeof document !== 'undefined' ? document.activeElement : null;
 
       if (!state.watchlist.length) {
-        box.innerHTML = '<div class="rounded-xl border border-dashed border-[#d6d0c4] py-6 text-center text-xs text-[#8c857b]">등록된 관심 품번이 없습니다. 위에서 6자리 품번을 추가해 보세요.</div>';
+        box.innerHTML = '<div class="rounded-xl border border-dashed border-[#d6d0c4] py-6 text-center text-xs text-[#8c857b]">등록된 위시리스트 상품번호가 없습니다. 위에서 6자리 상품번호를 추가해 보세요.</div>';
       } else {
-        box.innerHTML = state.watchlist.map(w => `
-          <div class="u49-wl-row">
-            <div class="flex min-w-0 items-center gap-2">
-              <span class="rounded-md bg-[#1c1917] px-2 py-0.5 font-mono text-[11px] font-bold text-[#fffdf9]">${escapeHtml(w.code)}</span>
-              <span class="truncate text-xs font-medium text-[#57534e]">${escapeHtml(w.memo || '일반 추적 품번')}</span>
+        box.innerHTML = state.watchlist.map(w => {
+          const info = buildWatchlistDisplayInfo(w);
+          const thumbHtml = info.thumbUrl
+            ? `<img src="${escapeHtml(info.thumbUrl)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='&#9825;'" />`
+            : '&#9825;';
+          const memoTitle = info.rawMemo ? ` title="원본 메모: ${escapeHtml(info.rawMemo)}"` : '';
+          return `
+            <div class="u49-wl-row" data-wl-code="${escapeHtml(info.code)}"${memoTitle}>
+              <div class="u49-wl-thumb" aria-hidden="true">${thumbHtml}</div>
+              <div class="u49-wl-main">
+                <div class="u49-wl-line1">
+                  <span class="u49-wl-code">${escapeHtml(info.code)}</span>
+                  <span class="u49-wl-name">${escapeHtml(info.displayName)}</span>
+                </div>
+                <div class="u49-wl-line2 ${info.line2Cls}">${escapeHtml(info.line2Text)}</div>
+              </div>
+              <button type="button" data-wl-remove="${escapeHtml(info.code)}" aria-label="${escapeHtml(info.code)} 삭제" class="u49-wl-remove">삭제</button>
             </div>
-            <button type="button" data-wl-remove="${escapeHtml(w.code)}" class="rounded-lg px-2 py-1 text-[11px] font-bold text-[#8c857b] hover:bg-[#b91c1c]/10 hover:text-[#b91c1c]">삭제</button>
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
+      box.scrollTop = prevScroll;
 
       const tok = loadGhToken();
       const statusEl = document.getElementById('wlTokenStatus');
@@ -2671,6 +2780,9 @@
       if (inputEl && !inputEl.value && tok) {
         inputEl.placeholder = '저장된 토큰 사용 중 (변경 시 새 토큰 입력)';
       }
+      if (activeEl && (activeEl.id === 'wlCodeInput' || activeEl.id === 'wlMemoInput' || activeEl.id === 'wlGhTokenInput') && typeof activeEl.focus === 'function') {
+        activeEl.focus();
+      }
     }
 
     function decodeGithubContent(b64Str) {
@@ -2679,9 +2791,32 @@
       return decodeURIComponent(escape(atob(cleaned)));
     }
 
+    async function fetchRemoteWatchlistApi(apiUrl, headers) {
+      const getRes = await fetch(apiUrl, { headers, cache: 'no-store' });
+      if (getRes.status === 404) {
+        return { state: 'not_found', sha: null, items: [], rawText: '' };
+      }
+      if (!getRes.ok) {
+        throw new Error(`조회 실패 (HTTP ${getRes.status})`);
+      }
+      const info = await getRes.json();
+      const sha = info && info.sha ? String(info.sha) : null;
+      const rawText = info && info.content ? decodeGithubContent(info.content) : '';
+      try {
+        const parsed = parseWatchlistPayload(JSON.parse(rawText));
+        if (!parsed.recognized) {
+          return { state: 'corrupt', sha, items: [], rawText };
+        }
+        return { state: 'ok', sha, items: parsed.items, rawText };
+      } catch (e) {
+        return { state: 'corrupt', sha, items: [], rawText };
+      }
+    }
+
     async function syncWatchlistToGithub(opts = {}) {
       const tok = loadGhToken();
       const fb = document.getElementById('wlSyncFeedback');
+      const initBtn = document.getElementById('wlInitCreateBtn');
       if (!tok) {
         if (fb) {
           fb.textContent = '이 기기에만 저장됨 · GitHub PAT 토큰을 저장하면 다음 수집 대상에 자동 반영됩니다.';
@@ -2689,6 +2824,16 @@
         }
         return false;
       }
+      if (wlSyncInFlight) {
+        wlSyncQueued = true;
+        wlSyncQueuedOpts = {
+          silentFeedback: Boolean(opts.silentFeedback && wlSyncQueuedOpts.silentFeedback),
+          allowCreate: Boolean(opts.allowCreate || wlSyncQueuedOpts.allowCreate)
+        };
+        return true;
+      }
+
+      wlSyncInFlight = true;
       const btn = document.getElementById('wlSyncGithubBtn');
       if (btn) {
         btn.disabled = true;
@@ -2705,32 +2850,37 @@
         'Accept': 'application/vnd.github+json',
         'Content-Type': 'application/json'
       };
+      const opsSnapshot = cloneWatchlistOps(state.watchlistOps);
+      const hasOps = hasPendingWatchlistOps(opsSnapshot);
 
-      const attemptPut = async () => {
-        let sha = null;
-        let remoteItems = [];
-        let hasRemote = false;
-        const getRes = await fetch(apiUrl, { headers, cache: 'no-store' });
-        if (getRes.ok) {
-          const info = await getRes.json();
-          sha = info.sha || null;
-          if (info.content) {
-            try {
-              const parsed = parseWatchlistPayload(JSON.parse(decodeGithubContent(info.content)));
-              if (parsed.recognized) {
-                remoteItems = parsed.items;
-                hasRemote = true;
-              }
-            } catch (e) {}
-          }
-        } else if (getRes.status !== 404) {
-          throw new Error(`조회 실패 (HTTP ${getRes.status})`);
+      const attemptOnce = async () => {
+        const remote = await fetchRemoteWatchlistApi(apiUrl, headers);
+        state.watchlistRemoteState = remote.state;
+
+        if (remote.state === 'corrupt') {
+          throw new Error('원격 watchlist.json 형식이 손상되어 자동 덮어쓰기를 중단했습니다');
+        }
+        if (remote.state === 'not_found' && !opts.allowCreate) {
+          if (initBtn) initBtn.classList.remove('hidden');
+          throw new Error('원격 watchlist.json을 찾지 못했습니다(404). 초기 생성이 필요하면 [watchlist.json 초기 생성] 버튼을 눌러 주세요');
+        }
+        if (initBtn) initBtn.classList.add('hidden');
+
+        if (remote.state === 'ok') {
+          state.watchlistRemoteCodes = new Set(remote.items.map(x => x.code));
         }
 
-        const hasOps = Object.keys(state.watchlistOps.added || {}).length > 0 || Object.keys(state.watchlistOps.removed || {}).length > 0;
-        const merged = (hasRemote && hasOps)
-          ? mergeWatchlistWithOps(remoteItems, state.watchlistOps)
-          : state.watchlist;
+        if (remote.state === 'ok' && !hasOps) {
+          return { skippedPut: true, merged: remote.items };
+        }
+
+        if (loadGhToken() !== tok) {
+          throw new Error('토큰이 변경되거나 삭제되어 업로드를 중단했습니다');
+        }
+
+        const merged = remote.state === 'ok'
+          ? mergeWatchlistWithOps(remote.items, opsSnapshot)
+          : mergeWatchlistWithOps([], opsSnapshot);
 
         const payloadObj = {
           updatedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
@@ -2743,68 +2893,141 @@
           content: b64,
           branch: 'main'
         };
-        if (sha) putBody.sha = sha;
+        if (remote.sha) putBody.sha = remote.sha;
 
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers,
-          body: JSON.stringify(putBody)
-        });
-        return { putRes, merged };
+        let putRes;
+        try {
+          putRes = await fetch(apiUrl, {
+            method: 'PUT',
+            headers,
+            body: JSON.stringify(putBody)
+          });
+        } catch (netErr) {
+          const check = await fetchRemoteWatchlistApi(apiUrl, headers);
+          if (check.state === 'ok' && check.rawText === jsonStr) {
+            return { skippedPut: false, putOk: true, merged };
+          }
+          if (check.state === 'ok' && check.sha === remote.sha) {
+            putRes = await fetch(apiUrl, {
+              method: 'PUT',
+              headers,
+              body: JSON.stringify(putBody)
+            });
+          } else {
+            throw netErr;
+          }
+        }
+        return { skippedPut: false, putRes, merged };
       };
 
+      let shouldChain = false;
+      let chainOpts = {};
       try {
-        let { putRes, merged } = await attemptPut();
-        if (putRes.status === 409) {
-          ({ putRes, merged } = await attemptPut());
+        let res = await attemptOnce();
+        if (!res.skippedPut && !res.putOk && res.putRes && res.putRes.status === 409) {
+          res = await attemptOnce();
         }
-        if (!putRes.ok) {
-          throw new Error(`저장 실패 (HTTP ${putRes.status})`);
+        if (!res.skippedPut && !res.putOk && (!res.putRes || !res.putRes.ok)) {
+          const st = res.putRes ? res.putRes.status : 'network';
+          throw new Error(`저장 실패 (HTTP ${st})`);
         }
-        state.watchlist = merged;
-        clearWatchlistOps();
+
+        acknowledgeWatchlistOps(opsSnapshot);
+        state.watchlistRemoteState = 'ok';
+        state.watchlistRemoteCodes = new Set(res.merged.map(x => x.code));
+        state.watchlist = mergeWatchlistWithOps(res.merged, state.watchlistOps);
+        state.watchlistStatus = 'ready';
         saveWatchlist();
         applyWatchlistToItems();
         saveItems();
         renderWatchlistModal();
         renderCompareView();
+
         if (fb) {
-          fb.textContent = `다음 수집 대상에 반영됨 (${merged.length}개 품번 · 원격 병합 완료)`;
+          fb.textContent = res.skippedPut
+            ? `원격 watchlist.json과 이미 일치합니다 (${state.watchlist.length}개 상품번호)`
+            : `다음 수집 대상에 반영됨 (${state.watchlist.length}개 상품번호 · 원격 병합 완료)`;
           fb.className = 'text-[11px] font-bold text-[#0f766e]';
         }
-        showToast(`다음 수집 대상에 반영됨 (${merged.length}개 품번)`);
+        if (!opts.silentFeedback && !res.skippedPut) {
+          showToast(`다음 수집 대상에 반영됨 (${state.watchlist.length}개 상품번호)`);
+        }
+        if (hasPendingWatchlistOps(state.watchlistOps) || wlSyncQueued) {
+          shouldChain = true;
+          chainOpts = { silentFeedback: true, allowCreate: Boolean(wlSyncQueuedOpts.allowCreate) };
+        }
         return true;
       } catch (err) {
         if (fb) {
-          fb.textContent = `이 기기에만 저장됨 · 원격 저장 실패(${err.message}). 토큰 권한이나 네트워크를 확인해 주세요.`;
+          fb.textContent = `이 기기에만 저장됨 · ${err.message}`;
           fb.className = 'text-[11px] font-semibold text-[#b91c1c]';
         }
         if (!opts.silentFeedback) showToast(`원격 저장 실패: ${err.message}`);
         return false;
       } finally {
+        wlSyncInFlight = false;
+        wlSyncQueued = false;
+        wlSyncQueuedOpts = {};
         if (btn) {
           btn.disabled = false;
           btn.textContent = 'GitHub watchlist.json에 저장';
+        }
+        if (shouldChain && loadGhToken()) {
+          syncWatchlistToGithub(chainOpts);
         }
       }
     }
 
     async function tryLoadExternalWatchlist() {
+      const myGen = wlExternalLoadGen;
       try {
-        if (!window.location || window.location.protocol !== 'https:') return;
+        if (!window.location || (window.location.protocol !== 'https:' && window.location.protocol !== 'http:')) {
+          state.watchlistStatus = 'ready';
+          renderWatchlistModal();
+          renderCompareView();
+          return;
+        }
         const url = new URL('watchlist' + '.json', window.location.href).toString();
         const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) return;
+        if (res.status === 404) {
+          state.watchlistRemoteState = 'not_found';
+          state.watchlistStatus = 'ready';
+          renderWatchlistModal();
+          renderCompareView();
+          return;
+        }
+        if (!res.ok) {
+          state.watchlistStatus = 'error';
+          renderWatchlistModal();
+          renderCompareView();
+          return;
+        }
         const data = await res.json();
         const parsed = parseWatchlistPayload(data);
-        if (!parsed.recognized) return;
-        const merged = mergeWatchlistWithOps(parsed.items, state.watchlistOps);
-        state.watchlist = merged;
+        if (!parsed.recognized) {
+          state.watchlistRemoteState = 'corrupt';
+          state.watchlistStatus = 'error';
+          renderWatchlistModal();
+          renderCompareView();
+          return;
+        }
+        if (myGen !== wlExternalLoadGen && wlSyncInFlight) {
+          return;
+        }
+        state.watchlistRemoteState = 'ok';
+        state.watchlistRemoteCodes = new Set(parsed.items.map(x => x.code));
+        state.watchlist = mergeWatchlistWithOps(parsed.items, state.watchlistOps);
+        state.watchlistStatus = 'ready';
         saveWatchlist();
         applyWatchlistToItems();
         saveItems();
+        renderWatchlistModal();
         renderCompareView();
-      } catch (e) {}
+      } catch (e) {
+        state.watchlistStatus = 'error';
+        renderWatchlistModal();
+        renderCompareView();
+      }
     }
 
     function renderChart(list) {
@@ -2844,7 +3067,7 @@
         const pool = savingOnly.length ? savingOnly : lastChartList;
         rows = [...pool].sort((a, b) => b.metrics.diff - a.metrics.diff).slice(0, 10);
       } else {
-        if (subEl) subEl.textContent = '가격 차이 큰 TOP 10 · 공홈 역전 품목 포함 (줄을 눌러 상세 확인)';
+        if (subEl) subEl.textContent = '가격 차이 큰 TOP 10 · UNIQLO 유리 품목 포함 (줄을 눌러 상세 확인)';
         rows = [...lastChartList].sort((a, b) => Math.abs(b.metrics.diff) - Math.abs(a.metrics.diff)).slice(0, 10);
       }
 
@@ -2914,120 +3137,27 @@
         const pct = selRow.metrics.uniqloTotal > 0 ? Math.round((Math.abs(diff) / selRow.metrics.uniqloTotal) * 100) : 0;
         const sellerName = (selRow.item.seller && selRow.item.seller.name) || '4910';
         detailEl.innerHTML = `
-          <span class="font-bold text-[#1c1917]">${escapeHtml(cleanName(selRow.item))} <span class="font-normal text-[#8c857b]">(#${escapeHtml(String(selRow.item.code))})</span> · 공홈 ${formatWon(selRow.metrics.uniqloTotal)} → 4910 ${formatWon(selRow.metrics.total4910)}</span>
-          <span class="font-bold ${isSave ? 'text-[#0f766e]' : 'text-[#b91c1c]'}">${isSave ? `4910 ${formatWon(diff)} 절약 (-${pct}%)` : `공홈 ${formatWon(Math.abs(diff))} 유리 (+${pct}%)`} · <span class="font-medium text-[#57534e]">${escapeHtml(sellerName)}</span></span>
+          <span class="font-bold text-[#1c1917]">${escapeHtml(cleanName(selRow.item))} <span class="font-normal text-[#8c857b]">(#${escapeHtml(String(selRow.item.code))})</span> · UNIQLO ${formatWon(selRow.metrics.uniqloTotal)} → 4910 ${formatWon(selRow.metrics.total4910)}</span>
+          <span class="font-bold ${isSave ? 'text-[#0f766e]' : 'text-[#b91c1c]'}">${isSave ? `4910 ${formatWon(diff)} 절약 (-${pct}%)` : `UNIQLO ${formatWon(Math.abs(diff))} 유리 (+${pct}%)`} · <span class="font-medium text-[#57534e]">${escapeHtml(sellerName)}</span></span>
         `;
         detailEl.classList.remove('hidden');
-      }
-    }
-
-    function updateQuickCalc() {
-      const rawCode = document.getElementById('calcRawCode').value;
-      const parsed = extractProductCode(rawCode);
-      const parsedEl = document.getElementById('calcCodeParsed');
-      if (parsed.code) {
-        parsedEl.innerHTML = `인식된 6자리 품번: <strong class="text-[#1c1917]">${escapeHtml(parsed.code)}</strong>${parsed.color ? ` (색상: ${escapeHtml(parsed.color)})` : ''}`;
-      } else {
-        parsedEl.textContent = '6자리 숫자 품번을 입력하면 자동으로 분리됩니다.';
-      }
-
-      const item = {
-        uniqloPrice: Number(document.getElementById('calcUniqloPrice').value) || 0,
-        price4910: Number(document.getElementById('calc4910Price').value) || 0,
-        ship4910: Number(document.getElementById('calc4910Ship').value) || 0
-      };
-      const m = calculateMetrics(item, {
-        qty: Number(document.getElementById('calcQty').value) || 1,
-        exchangeRate: Number(document.getElementById('calcRate').value) || 1342.82,
-        couponPct: Number(document.getElementById('calc4910CouponPct').value) || 0,
-        points4910: Number(document.getElementById('calc4910Points').value) || 0,
-        uniqloCoupon: Number(document.getElementById('calcUniqloCoupon').value) || 0,
-        uniqloShipOverride: Number(document.getElementById('calcUniqloShip').value) || 0
-      });
-
-      document.getElementById('calcUniqloTotal').textContent = formatWon(m.uniqloTotal);
-      document.getElementById('calc4910Total').textContent = formatWon(m.total4910);
-      document.getElementById('calc4910Goods').textContent = formatWon(m.discounted4910Goods);
-      document.getElementById('calc4910ShipDisplay').textContent = formatWon(m.ship4910);
-      document.getElementById('calc4910Tax').textContent = m.isTaxed
-        ? `${formatWon(m.customsTotal)} (관세 ${formatWon(m.duty)} + 부가세 ${formatWon(m.vat)})`
-        : '0원 (면세)';
-
-      const maxVal = Math.max(m.uniqloTotal, m.total4910, 1);
-      document.getElementById('calcUniqloBar').style.width = `${Math.max(10, Math.round((m.uniqloTotal / maxVal) * 100))}%`;
-      document.getElementById('calc4910Bar').style.width = `${Math.max(10, Math.round((m.total4910 / maxVal) * 100))}%`;
-
-      const usdPct = Math.min(100, (m.goodsUsd / 150) * 100);
-      document.getElementById('calcUsdText').textContent = `$${m.goodsUsd.toFixed(2)} / $150`;
-      const bar = document.getElementById('calcUsdBar');
-      bar.style.width = `${usdPct}%`;
-      bar.className = `bar-fill h-full rounded-full ${m.isTaxed ? 'bg-[#b91c1c]' : 'bg-[#0f766e]'}`;
-
-      const customsNote = document.getElementById('calcCustomsNote');
-      if (m.isTaxed) {
-        customsNote.textContent = `면세 한도($150)를 $${(m.goodsUsd - 150).toFixed(2)} 초과해 관부가세 ${formatWon(m.customsTotal)}이 추가됩니다.`;
-        customsNote.className = 'mt-2 text-xs font-semibold text-[#b91c1c]';
-      } else {
-        customsNote.textContent = `면세 범위 이내입니다. 약 $${(150 - m.goodsUsd).toFixed(2)} 여유가 있습니다.`;
-        customsNote.className = 'mt-2 text-xs text-[#8c857b]';
-      }
-
-      const verdictBox = document.getElementById('calcVerdictBox');
-      const verdictTitle = document.getElementById('calcVerdictTitle');
-      const verdictSub = document.getElementById('calcVerdictSub');
-
-      if (m.winner === '4910') {
-        verdictBox.className = 'rounded-xl border border-[#0f766e]/25 bg-[#0f766e]/[0.06] p-4';
-        verdictTitle.textContent = `4910 직구가 ${formatWon(m.diff)} 저렴합니다`;
-        verdictSub.textContent = `공홈 대비 약 ${m.pct.toFixed(1)}% 절약 (판매자 평균 배송일 확인 권장)`;
-      } else if (m.winner === 'uniqlo') {
-        verdictBox.className = 'rounded-xl border border-[#b91c1c]/25 bg-[#b91c1c]/[0.05] p-4';
-        verdictTitle.textContent = `유니클로 공홈이 ${formatWon(Math.abs(m.diff))} 저렴합니다`;
-        verdictSub.textContent = '빠른 배송과 간편한 교환·반품까지 공홈이 유리합니다.';
-      } else {
-        verdictBox.className = 'rounded-xl border border-[#e4dfd5] bg-[#efece6] p-4';
-        verdictTitle.textContent = '가격 차이가 2,000원 미만으로 비슷합니다';
-        verdictSub.textContent = '내 사이즈 재고가 있다면 공홈 구매를 추천합니다.';
       }
     }
 
     function updateMobileNavState() {
       const mFeed = document.getElementById('mNavFeed');
       const mFav = document.getElementById('mNavFav');
-      const mCalc = document.getElementById('mNavCalc');
+      const mManage = document.getElementById('mNavManage');
       const activeCls = 'flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#1c1917] font-bold';
       const inactiveCls = 'flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#8c857b]';
-
-      mFeed.className = (state.activeTab === 'compare' && state.section !== 'favorite') ? activeCls : inactiveCls;
-      mFav.className = (state.activeTab === 'compare' && state.section === 'favorite') ? activeCls : inactiveCls;
-      mCalc.className = state.activeTab === 'calc' ? activeCls : inactiveCls;
-    }
-
-    function switchTab(tab) {
-      state.activeTab = tab;
-      const compareBtn = document.getElementById('tabBtnCompare');
-      const calcBtn = document.getElementById('tabBtnCalc');
-      const compareView = document.getElementById('viewCompare');
-      const calcView = document.getElementById('viewCalc');
-
-      if (tab === 'compare') {
-        compareBtn.className = 'tab-active rounded-lg px-3 py-1.5 transition';
-        calcBtn.className = 'tab-inactive rounded-lg px-3 py-1.5 transition';
-        compareView.classList.remove('hidden');
-        calcView.classList.add('hidden');
-        renderCompareView();
-      } else {
-        calcBtn.className = 'tab-active rounded-lg px-3 py-1.5 transition';
-        compareBtn.className = 'tab-inactive rounded-lg px-3 py-1.5 transition';
-        calcView.classList.remove('hidden');
-        compareView.classList.add('hidden');
-        updateQuickCalc();
-      }
-      updateMobileNavState();
+      if (mFeed) mFeed.className = state.section !== 'favorite' ? activeCls : inactiveCls;
+      if (mFav) mFav.className = state.section === 'favorite' ? activeCls : inactiveCls;
+      if (mManage) mManage.className = 'flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[#57534e]';
     }
 
     function toggleModal(id, show) {
       const el = document.getElementById(id);
+      if (!el) return;
       if (show) {
         el.classList.remove('hidden');
         el.classList.add('flex');
@@ -3037,71 +3167,50 @@
       }
     }
 
-    function openItemModal(editId) {
-      const titleEl = document.getElementById('modalTitle');
-      const form = document.getElementById('itemForm');
-      form.reset();
-
-      if (editId) {
-        const target = state.items.find(x => x.id === editId);
-        if (!target) return;
-        titleEl.textContent = '상품 정보 수정';
-        document.getElementById('formItemId').value = target.id;
-        document.getElementById('formName').value = target.name;
-        document.getElementById('formCode').value = target.code || '';
-        document.getElementById('formCategory').value = target.category || '기타';
-        document.getElementById('formUniqloPrice').value = target.uniqloPrice;
-        document.getElementById('formPriceTag').value = target.priceTag || '정가';
-        document.getElementById('form4910Price').value = target.price4910;
-        document.getElementById('form4910Ship').value = target.ship4910 || 0;
-        document.getElementById('formSellerName').value = (target.seller && target.seller.name) || '';
-        document.getElementById('formSellerDays').value = (target.seller && target.seller.avgDays) || 9;
-        document.getElementById('formSellerSales').value = (target.seller && target.seller.salesCount) || 100;
-        document.getElementById('formNote').value = target.note || '';
-      } else {
-        titleEl.textContent = '새 MEN 상품 추가';
-        document.getElementById('formItemId').value = '';
-        document.getElementById('form4910Ship').value = 0;
-        document.getElementById('formSellerDays').value = 8;
-        document.getElementById('formSellerSales').value = 300;
-      }
-      toggleModal('itemModal', true);
-    }
-
-    function exportJsonFile() {
-      const payload = { version: '1.4.0', updatedAt: state.lastUpdated, items: state.items };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'prices.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('prices.json으로 내보냈습니다.');
-    }
-
     async function tryLoadExternalPrices() {
       try {
-        if (!window.location || window.location.protocol !== 'https:') return;
-        const url = new URL('prices' + '.json', window.location.href).toString();
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : null);
-        if (rows && rows.length > 0) {
-          state.items = rows.map(cloneItem);
-          state.partialSync = Boolean(data && data.partialSync);
-          state.partialSyncReason = String((data && data.partialSyncReason) || '');
-          applyWatchlistToItems();
-          if (data.updatedAt) {
-            state.lastUpdated = data.updatedAt;
-          }
+        if (!window.location || (window.location.protocol !== 'https:' && window.location.protocol !== 'http:')) {
+          if (!state.hasRealPrices) state.pricesStatus = 'error';
+          updateHeaderTimestamp();
+          renderWatchlistModal();
+          renderCompareView();
+          return;
+        }
+        if (!state.hasRealPrices) {
+          state.pricesStatus = 'loading';
           updateHeaderTimestamp();
           renderCompareView();
         }
-      } catch (e) {}
+        const url = new URL('prices' + '.json', window.location.href).toString();
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : null);
+        if (!rows) throw new Error('invalid prices payload');
+        state.items = rows.map(cloneItem);
+        state.hasRealPrices = true;
+        state.pricesStatus = 'ready';
+        state.pricesErrorMsg = '';
+        state.dataVersion = String((data && data.version) || '');
+        state.partialSync = Boolean(data && data.partialSync);
+        state.partialSyncReason = String((data && data.partialSyncReason) || '');
+        if (data && data.updatedAt) {
+          state.lastUpdated = String(data.updatedAt);
+        }
+        applyWatchlistToItems();
+        saveItems();
+        updateHeaderTimestamp();
+        renderWatchlistModal();
+        renderCompareView();
+      } catch (e) {
+        if (!state.hasRealPrices) {
+          state.pricesStatus = 'error';
+          state.pricesErrorMsg = String(e && e.message ? e.message : 'network error');
+        }
+        updateHeaderTimestamp();
+        renderWatchlistModal();
+        renderCompareView();
+      }
     }
 
     // 바텀 시트 열기/닫기
@@ -3114,19 +3223,32 @@
     document.getElementById('applySimSheetBtn').addEventListener('click', () => toggleModal('simSheet', false));
 
     // 배경 클릭 닫기
-    ['sizeSheet', 'simSheet', 'itemModal', 'importModal', 'priceHistoryModal', 'watchlistModal'].forEach(id => {
-      document.getElementById(id).addEventListener('click', e => {
-        if (e.target.id === id) toggleModal(id, false);
-      });
+    ['sizeSheet', 'simSheet', 'priceHistoryModal', 'watchlistModal'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('click', e => {
+          if (e.target.id === id) toggleModal(id, false);
+        });
+      }
     });
 
-    // 탭 & 모바일 메뉴
-    document.getElementById('tabBtnCompare').addEventListener('click', () => switchTab('compare'));
-    document.getElementById('tabBtnCalc').addEventListener('click', () => switchTab('calc'));
-    document.getElementById('mNavFeed').addEventListener('click', () => { state.section = 'all'; switchTab('compare'); });
-    document.getElementById('mNavFav').addEventListener('click', () => { state.section = 'favorite'; switchTab('compare'); });
-    document.getElementById('mNavCalc').addEventListener('click', () => switchTab('calc'));
-    document.getElementById('mNavAdd').addEventListener('click', () => openItemModal(null));
+    // 모바일 하단 3버튼 네비게이션
+    document.getElementById('mNavFeed').addEventListener('click', () => {
+      state.optionCompare = null;
+      state.section = 'all';
+      renderCompareView();
+      updateMobileNavState();
+    });
+    document.getElementById('mNavFav').addEventListener('click', () => {
+      state.optionCompare = null;
+      state.section = 'favorite';
+      renderCompareView();
+      updateMobileNavState();
+    });
+    document.getElementById('mNavManage').addEventListener('click', () => {
+      renderWatchlistModal();
+      toggleModal('watchlistModal', true);
+    });
 
     function focusTodayPick(e) {
       const code = e.currentTarget.dataset.code || '';
@@ -3134,9 +3256,12 @@
       state.section = 'all';
       state.quickFilter = 'none';
       state.search = code;
-      document.getElementById('searchInput').value = code;
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = code;
       renderCompareView();
-      document.getElementById('productList').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      updateMobileNavState();
+      const prodEl = document.getElementById('productList');
+      if (prodEl && prodEl.scrollIntoView) prodEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     document.getElementById('todayPickFocusBtn').addEventListener('click', focusTodayPick);
     document.getElementById('todayPickFocusMobileBtn').addEventListener('click', focusTodayPick);
@@ -3144,13 +3269,16 @@
     document.getElementById('genderTabs').addEventListener('click', e => {
       const btn = e.target.closest('.gender-tab');
       if (!btn) return;
+      state.optionCompare = null;
       state.gender = btn.dataset.gender;
+      saveGenderPref(state.gender);
       renderCompareView();
     });
 
     document.getElementById('sectionTabs').addEventListener('click', e => {
       const btn = e.target.closest('button[data-section]');
       if (!btn) return;
+      state.optionCompare = null;
       state.section = btn.dataset.section;
       renderCompareView();
       updateMobileNavState();
@@ -3159,12 +3287,51 @@
     document.getElementById('quickChips').addEventListener('click', e => {
       const btn = e.target.closest('button[data-quick]');
       if (!btn) return;
+      state.optionCompare = null;
       const q = btn.dataset.quick;
       state.quickFilter = state.quickFilter === q ? 'none' : q;
       renderCompareView();
     });
 
     document.getElementById('exitOptionCompareBtn').addEventListener('click', exitOptionCompare);
+
+    function handleEmptyActionClick(e) {
+      const btn = e.target.closest('button[data-empty-action]');
+      if (!btn) return;
+      const act = btn.dataset.emptyAction;
+      if (act === 'open-watchlist') {
+        renderWatchlistModal();
+        toggleModal('watchlistModal', true);
+      } else if (act === 'show-all-feed') {
+        state.optionCompare = null;
+        state.section = 'all';
+        renderCompareView();
+        updateMobileNavState();
+      } else if (act === 'reset-wl-filters') {
+        state.optionCompare = null;
+        state.quickFilter = 'none';
+        state.search = '';
+        state.category = 'all';
+        state.winner = 'all';
+        state.gender = 'all';
+        state.onlyMySize = false;
+        const searchEl = document.getElementById('searchInput');
+        const catEl = document.getElementById('categoryFilter');
+        const winEl = document.getElementById('winnerFilter');
+        const onlyEl = document.getElementById('onlyMySizeToggle');
+        if (searchEl) searchEl.value = '';
+        if (catEl) catEl.value = 'all';
+        if (winEl) winEl.value = 'all';
+        if (onlyEl) onlyEl.checked = false;
+        saveSizePrefs();
+        renderSizeChips();
+        renderCompareView();
+      } else if (act === 'retry-prices') {
+        tryLoadExternalPrices();
+      }
+    }
+    document.getElementById('emptyState').addEventListener('click', handleEmptyActionClick);
+    document.getElementById('wishlistPartialBanner').addEventListener('click', handleEmptyActionClick);
 
     document.getElementById('onlyMySizeToggle').addEventListener('change', e => {
       state.onlyMySize = e.target.checked;
@@ -3260,7 +3427,9 @@
       showToast('저장된 토큰을 삭제했습니다.');
     });
 
-    document.getElementById('wlSyncGithubBtn').addEventListener('click', syncWatchlistToGithub);
+    document.getElementById('wlSyncGithubBtn').addEventListener('click', () => syncWatchlistToGithub({ silentFeedback: false }));
+    document.getElementById('wlInitCreateBtn').addEventListener('click', () => syncWatchlistToGithub({ silentFeedback: false, allowCreate: true }));
+
     document.getElementById('globalCouponPct').addEventListener('input', e => {
       state.couponPct = Number(e.target.value) || 0;
       document.getElementById('globalCouponPctLabel').textContent = `${state.couponPct}%`;
@@ -3274,7 +3443,6 @@
       const val = Number(e.target.value);
       if (val > 0) {
         state.exchangeRate = val;
-        document.getElementById('calcRate').value = val;
         renderCompareView();
       }
     });
@@ -3303,12 +3471,12 @@
         const id = btn.dataset.id;
         const target = state.items.find(x => x.id === id);
         if (!target) return;
-        const code = extractProductCode(target.code || '').code;
+        const code = strictExtractCode(target.code || '').code;
         if (/^\d{6}$/.test(code)) {
           if (isCodeInWatchlist(code)) {
             removeWatchlistCode(code);
           } else {
-            registerWatchlistCode(code, String(target.name || '').slice(0, 24));
+            registerWatchlistCode(code, '');
           }
         } else {
           state.items = state.items.map(x => x.id === id ? { ...x, favorite: !x.favorite } : x);
@@ -3341,139 +3509,11 @@
       }
     });
 
-    document.getElementById('openAddModalBtn').addEventListener('click', () => openItemModal(null));
-    document.getElementById('closeItemModalBtn').addEventListener('click', () => toggleModal('itemModal', false));
-    document.getElementById('cancelItemModalBtn').addEventListener('click', () => toggleModal('itemModal', false));
-
-    document.getElementById('itemForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const id = document.getElementById('formItemId').value;
-      const parsed = extractProductCode(document.getElementById('formCode').value);
-      const existing = id ? state.items.find(x => x.id === id) : null;
-      const uPrice = Math.max(0, Number(document.getElementById('formUniqloPrice').value) || 0);
-      const cat = document.getElementById('formCategory').value;
-
-      const defaultStock = cat === '팬츠'
-        ? { '95': true, '100': true, '105': false, XL: true, XXL: true, '3XL': false, '4XL': false }
-        : { XL: true, XXL: true, '3XL': true, '4XL': false };
-
-      const record = {
-        id: id || `item-${Date.now()}`,
-        name: document.getElementById('formName').value.trim(),
-        code: parsed.code,
-        category: cat,
-        favorite: existing ? existing.favorite : true,
-        uniqloPrice: uPrice,
-        priceTag: document.getElementById('formPriceTag').value,
-        price4910: Math.max(0, Number(document.getElementById('form4910Price').value) || 0),
-        ship4910: Math.max(0, Number(document.getElementById('form4910Ship').value) || 0),
-        priceHistory: existing ? [...existing.priceHistory.slice(-4), uPrice] : [uPrice],
-        uniqloStock: existing ? existing.uniqloStock : { ...defaultStock },
-        stock4910: existing ? existing.stock4910 : { ...defaultStock, '4XL': true, '105': true },
-        seller: {
-          name: document.getElementById('formSellerName').value.trim() || '4910 직구셀러',
-          avgDays: Math.max(1, Number(document.getElementById('formSellerDays').value) || 9),
-          salesCount: Math.max(0, Number(document.getElementById('formSellerSales').value) || 100)
-        },
-        note: document.getElementById('formNote').value.trim()
-      };
-
-      if (id) {
-        state.items = state.items.map(x => x.id === id ? record : x);
-        showToast('상품 정보가 수정되었습니다.');
-      } else {
-        state.items.unshift(record);
-        showToast('새 MEN 상품이 추가되었습니다.');
-      }
-      saveItems();
-      toggleModal('itemModal', false);
-      switchTab('compare');
-    });
-
-    [
-      'calcName', 'calcRawCode', 'calcUniqloPrice', 'calcUniqloCoupon',
-      'calcUniqloShip', 'calc4910Price', 'calc4910Ship', 'calc4910CouponPct',
-      'calc4910Points', 'calcQty', 'calcRate'
-    ].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateQuickCalc);
-    });
-
-    document.getElementById('addCalcToListBtn').addEventListener('click', () => {
-      const name = document.getElementById('calcName').value.trim();
-      const rawCode = document.getElementById('calcRawCode').value;
-      registerWatchlistCode(rawCode, name);
-    });
-
-    document.getElementById('openImportModalBtn').addEventListener('click', () => toggleModal('importModal', true));
-    document.getElementById('mobileImportBtn').addEventListener('click', () => toggleModal('importModal', true));
-    document.getElementById('closeImportModalBtn').addEventListener('click', () => toggleModal('importModal', false));
-    document.getElementById('cancelImportBtn').addEventListener('click', () => toggleModal('importModal', false));
-
-    document.getElementById('confirmImportBtn').addEventListener('click', () => {
-      const raw = document.getElementById('importJsonArea').value.trim();
-      if (!raw) { showToast('JSON 데이터를 입력해 주세요.'); return; }
-      try {
-        const parsed = JSON.parse(raw);
-        const rows = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
-        if (!rows || rows.length === 0) throw new Error('invalid');
-
-        state.items = rows.map((row, idx) => ({
-          id: row.id || `imp-${Date.now()}-${idx}`,
-          name: String(row.name || '이름 없는 상품'),
-          code: extractProductCode(row.code || '').code,
-          category: row.category || '기타',
-          favorite: Boolean(row.favorite),
-          uniqloPrice: Math.max(0, Number(row.uniqloPrice) || 0),
-          priceTag: row.priceTag || '정가',
-          price4910: Math.max(0, Number(row.price4910) || 0),
-          ship4910: Math.max(0, Number(row.ship4910) || 0),
-          priceHistory: Array.isArray(row.priceHistory) ? row.priceHistory : [Number(row.uniqloPrice) || 0],
-          uniqloStock: row.uniqloStock || { XL: true, XXL: true, '3XL': true, '4XL': false },
-          stock4910: row.stock4910 || { XL: true, XXL: true, '3XL': true, '4XL': true },
-          seller: row.seller || { name: '4910 셀러', avgDays: 9, salesCount: 250 },
-          note: String(row.note || '')
-        }));
-        if (parsed.updatedAt) {
-          state.lastUpdated = parsed.updatedAt;
-          updateHeaderTimestamp();
-        }
-        saveItems();
-        toggleModal('importModal', false);
-        document.getElementById('importJsonArea').value = '';
-        renderCompareView();
-        showToast(`${state.items.length}개 상품을 불러왔습니다.`);
-      } catch (err) {
-        showToast('올바른 JSON 형식이 아닙니다.');
-      }
-    });
-
-    document.getElementById('exportJsonBtn').addEventListener('click', exportJsonFile);
-    document.getElementById('mobileExportBtn').addEventListener('click', exportJsonFile);
-
-    document.getElementById('resetDataBtn').addEventListener('click', () => {
-      state.items = DEFAULT_ITEMS.map(cloneItem);
-      state.hiddenSellers = [];
-      state.section = 'all';
-      state.quickFilter = 'none';
-      state.optionCompare = null;
-      state.onlyMySize = false;
-      state.myTopSizes = [...ALL_TOP_SIZES];
-      state.myBottomSizes = [...ALL_BOTTOM_SIZES];
-      document.getElementById('onlyMySizeToggle').checked = false;
-      applyWatchlistToItems();
-      saveItems();
-      saveHiddenSellers();
-      saveSizePrefs();
-      renderSizeChips();
-      renderCompareView();
-      showToast('v1.4.0 기본 데이터로 초기화했습니다.');
-    });
-
     applyWatchlistToItems();
-    document.getElementById('onlyMySizeToggle').checked = state.onlyMySize;
+    const onlyMyElInit = document.getElementById('onlyMySizeToggle');
+    if (onlyMyElInit) onlyMyElInit.checked = state.onlyMySize;
     renderSizeChips();
     renderCompareView();
-    updateQuickCalc();
     updateMobileNavState();
     tryLoadExternalPrices();
     tryLoadExternalWatchlist();
