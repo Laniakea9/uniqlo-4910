@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="U·49" />
-  <title>U·49 v2.0.0 — UNIQLO vs 4910 직구 비교</title>
+  <title>U·49 v2.0.3 — UNIQLO vs 4910 직구 비교</title>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -409,6 +409,9 @@
     .u49-offer-row.is-best { background: rgba(15, 118, 110, 0.08); border-color: rgba(15, 118, 110, 0.25); color: #1c1917; }
     .u49-offer-row.is-best:hover { background: rgba(15, 118, 110, 0.12); }
     .u49-offer-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+    .u49-offer-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+    .u49-offer-line1 { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .u49-offer-line2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; }
     .u49-offer-badge-best { flex-shrink: 0; border-radius: 5px; background: #0f766e; color: #fffdf9; font-size: 9px; font-weight: 800; padding: 1px 5px; letter-spacing: 0.02em; }
     .u49-offer-ship-warn { flex-shrink: 0; border-radius: 5px; background: #fef3c7; color: #92400e; font-size: 9px; font-weight: 700; padding: 1px 5px; }
     .u49-offer-price { font-weight: 800; color: #0f766e; font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
@@ -461,6 +464,13 @@
     .u49-wl-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-radius: 14px; border: 1px solid #e4dfd5; background: #fffdf9; padding: 10px 14px; font-size: 12px; color: #57534e; }
     .u49-wl-banner.hidden { display: none; }
     .u49-empty-actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .u49-card-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    @media (max-width: 420px) {
+      .u49-offer-row { gap: 6px; padding: 6px 7px; }
+      .u49-offer-link { gap: 6px; }
+      .u49-offer-price { font-size: 11px; }
+      .u49-offer-hide-btn { padding: 2px 4px; font-size: 10px; }
+    }
   </style>
 </head>
 <body class="min-h-screen pb-24 antialiased sm:pb-12">
@@ -474,7 +484,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="truncate text-sm font-extrabold tracking-tight text-[#1c1917] sm:text-base">UNIQLO × 4910</h1>
-            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v2.0.0</span>
+            <span class="shrink-0 rounded-md border border-[#d6d0c4] bg-[#fffdf9] px-1.5 py-0.5 text-[10px] font-bold text-[#57534e]">v2.0.3</span>
           </div>
           <div class="mt-0.5 flex flex-wrap items-center gap-1.5">
             <p id="lastUpdatedBadge" class="truncate text-[11px] text-[#8c857b]">갱신 · 불러오는 중</p>
@@ -887,7 +897,7 @@
   <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-xl bg-[#1c1917] px-4 py-2.5 text-xs font-semibold text-[#fffdf9] opacity-0 shadow-lg transition-opacity duration-200 sm:bottom-6"></div>
 
   <script>
-    const APP_VERSION = '2.0.0';
+    const APP_VERSION = '2.0.3';
     const STORAGE_KEY = 'uniqlo_4910_v140';
     const PRICE_META_KEY = 'uniqlo_4910_meta_v200';
     const GENDER_PREF_KEY = 'uniqlo_4910_gender_v200';
@@ -1181,6 +1191,7 @@
     let wlSyncQueued = false;
     let wlSyncQueuedOpts = {};
     let wlExternalLoadGen = 0;
+    let wlRemoteCommitGen = 0;
 
     let lastChartList = [];
     let toastTimer = null;
@@ -1217,24 +1228,44 @@
       return { code: '', color: '' };
     }
 
-    function parseWatchlistPayload(data) {
+    function strictAscii6Digit(val) {
+      if (typeof val === 'boolean' || val === null || val === undefined) return '';
+      if (typeof val === 'number') {
+        return (Number.isInteger(val) && val >= 100000 && val <= 999999) ? String(val) : '';
+      }
+      if (typeof val === 'string') {
+        const s = val.trim();
+        return /^[0-9]{6}$/.test(s) ? s : '';
+      }
+      return '';
+    }
+
+    function parseWatchlistPayload(data, opts = {}) {
+      const strictRemote = Boolean(opts && opts.strictRemote);
       const normalizeArr = (arr) => {
         const seen = new Set();
         const out = [];
         for (const entry of arr) {
-          let rawCode = '';
+          let code = '';
           let memo = '';
           if (typeof entry === 'string' || typeof entry === 'number') {
-            rawCode = String(entry);
+            code = strictRemote ? strictAscii6Digit(entry) : strictExtractCode(entry).code;
           } else if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
-            if (!Object.prototype.hasOwnProperty.call(entry, 'code')) continue;
-            rawCode = entry.code == null ? '' : String(entry.code);
+            if (!Object.prototype.hasOwnProperty.call(entry, 'code')) {
+              if (strictRemote) return null;
+              continue;
+            }
+            code = strictRemote ? strictAscii6Digit(entry.code) : strictExtractCode(entry.code).code;
             memo = entry.memo == null ? '' : String(entry.memo);
           } else {
+            if (strictRemote) return null;
             continue;
           }
-          const code = strictExtractCode(rawCode).code;
-          if (/^\d{6}$/.test(code) && !seen.has(code)) {
+          if (!/^[0-9]{6}$/.test(code)) {
+            if (strictRemote) return null;
+            continue;
+          }
+          if (!seen.has(code)) {
             seen.add(code);
             out.push({ code, memo });
           }
@@ -1242,20 +1273,24 @@
         return out;
       };
 
+      let rawArr = null;
       if (Array.isArray(data)) {
-        return { recognized: true, items: normalizeArr(data) };
-      }
-      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        rawArr = data;
+      } else if (data && typeof data === 'object' && !Array.isArray(data)) {
         for (const key of ['items', 'codes', 'product_codes']) {
           if (Object.prototype.hasOwnProperty.call(data, key)) {
             if (Array.isArray(data[key])) {
-              return { recognized: true, items: normalizeArr(data[key]) };
+              rawArr = data[key];
+              break;
             }
             return { recognized: false, items: [] };
           }
         }
       }
-      return { recognized: false, items: [] };
+      if (!rawArr) return { recognized: false, items: [] };
+      const normalized = normalizeArr(rawArr);
+      if (normalized === null) return { recognized: false, items: [] };
+      return { recognized: true, items: normalized };
     }
 
     function nextWatchlistSeq() {
@@ -1556,6 +1591,17 @@
       }
     }
 
+    const LEGACY_SAMPLE_IDS = new Set(DEFAULT_ITEMS.map(x => String(x.id || '')));
+
+    function isLegacySampleCache(arr, meta) {
+      if (!Array.isArray(arr) || arr.length === 0) return false;
+      if (meta && meta.updatedAt) return false;
+      if (arr.length <= LEGACY_SAMPLE_IDS.size && arr.every(x => LEGACY_SAMPLE_IDS.has(String((x && x.id) || '')))) {
+        return true;
+      }
+      return false;
+    }
+
     function loadCachedPrices() {
       try {
         const raw = safeStorageGet(STORAGE_KEY);
@@ -1567,6 +1613,9 @@
               const mRaw = safeStorageGet(PRICE_META_KEY);
               if (mRaw) meta = JSON.parse(mRaw) || {};
             } catch (e2) {}
+            if (isLegacySampleCache(parsed, meta)) {
+              return { items: [], hasRealPrices: false, updatedAt: '', version: '', partialSync: false, partialSyncReason: '' };
+            }
             return {
               items: parsed.map(cloneItem),
               hasRealPrices: true,
@@ -1872,6 +1921,17 @@
       document.getElementById('sizePillLabel').textContent = `${prefix}${summaryText}`;
     }
 
+    function isOfferShipConfirmed(o) {
+      return Boolean(o && (o.freeShipping === true || Number(o.ship4910) > 0));
+    }
+
+    function getOfferEffectiveTotal(o) {
+      const raw = Number(o && o.price4910) || 0;
+      const ship = Math.max(0, Number(o && o.ship4910) || 0);
+      const discounted = Math.max(0, Math.round(raw * (1 - state.couponPct / 100)) - state.points4910);
+      return discounted + ship;
+    }
+
     function resolveEffectiveItem(item) {
       const rawOffers = Array.isArray(item.offers4910) && item.offers4910.length > 0 ? item.offers4910 : null;
       let effItem = item;
@@ -1881,7 +1941,11 @@
       if (rawOffers) {
         const visible = rawOffers
           .filter(o => o && o.sellerName && !state.hiddenSellers.includes(o.sellerName) && Number(o.price4910) > 0)
-          .sort((a, b) => ((Number(a.price4910) || 0) + (Number(a.ship4910) || 0)) - ((Number(b.price4910) || 0) + (Number(b.ship4910) || 0)) || (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0));
+          .sort((a, b) =>
+            (isOfferShipConfirmed(a) ? 0 : 1) - (isOfferShipConfirmed(b) ? 0 : 1) ||
+            getOfferEffectiveTotal(a) - getOfferEffectiveTotal(b) ||
+            (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0)
+          );
         if (visible.length === 0) {
           allSellersHidden = true;
         } else {
@@ -1891,6 +1955,7 @@
             ...item,
             price4910: Number(best.price4910),
             ship4910: Number(best.ship4910) || 0,
+            freeShipping4910: best.freeShipping === true,
             url4910: best.url4910 || item.url4910 || '',
             seller: {
               name: best.sellerName,
@@ -1908,7 +1973,7 @@
             sellerName,
             price4910: Number(item.price4910),
             ship4910: Number(item.ship4910) || 0,
-            freeShipping: true,
+            freeShipping: item.freeShipping4910 === true,
             reviewCount: (item.seller && item.seller.salesCount) || 0,
             url4910: item.url4910 || ''
           }];
@@ -1961,8 +2026,16 @@
           points4910: state.points4910,
           exchangeRate: state.exchangeRate
         });
+        const topOffer = visibleOffers[0] || null;
+        const isShipUncertain = Boolean(
+          metrics.has4910 && (
+            topOffer
+              ? !isOfferShipConfirmed(topOffer)
+              : !(effItem.freeShipping4910 === true || Number(effItem.ship4910) > 0)
+          )
+        );
         const isConfirmed4910 = Boolean(
-          metrics.has4910 && !isStale4910 && !isStaleUniqlo && !isOptionShared && !allSellersHidden
+          metrics.has4910 && !isStale4910 && !isStaleUniqlo && !isOptionShared && !isShipUncertain && !allSellersHidden
         );
         return {
           item: effItem,
@@ -1976,6 +2049,7 @@
           isStale4910,
           isStaleUniqlo,
           isOptionShared,
+          isShipUncertain,
           isConfirmed4910,
           metrics,
           stock: analyzeStock(effItem),
@@ -2063,7 +2137,7 @@
         if (!matchesGenderFilter(item, state.gender)) return false;
         if (state.section === 'favorite' && !item.favorite) return false;
         if (state.section === '기간한정' && item.priceTag !== '기간한정') return false;
-        if (state.section === '가격인하' && item.priceTag !== '가격인하') return false;
+        if (state.section === '가격인하' && item.priceTag !== '가격인하' && item.priceTag !== '옵션할인') return false;
 
         if (state.onlyMySize && !stock.hasAnyMySize) return false;
 
@@ -2083,20 +2157,25 @@
         return true;
       });
 
+      const getSortTier = (x) => {
+        if (x.isConfirmed4910) return 0;
+        if (x.metrics.has4910 && !x.isStale4910 && !x.isStaleUniqlo) return 1;
+        if (x.metrics.has4910) return 2;
+        return 3;
+      };
+
       filtered.sort((a, b) => {
         if (state.section === 'all' && a.item.favorite !== b.item.favorite) {
           return a.item.favorite ? -1 : 1;
         }
-        const aLive = a.metrics.has4910 && !a.isStale4910;
-        const bLive = b.metrics.has4910 && !b.isStale4910;
+        const aTier = getSortTier(a);
+        const bTier = getSortTier(b);
         if (state.sort === 'diffDesc') {
-          if (aLive !== bLive) return aLive ? -1 : 1;
-          if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
+          if (aTier !== bTier) return aTier - bTier;
           return (b.metrics.diff ?? -1e12) - (a.metrics.diff ?? -1e12);
         }
         if (state.sort === 'pctDesc') {
-          if (aLive !== bLive) return aLive ? -1 : 1;
-          if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
+          if (aTier !== bTier) return aTier - bTier;
           return (b.metrics.pct ?? -1e12) - (a.metrics.pct ?? -1e12);
         }
         if (state.sort === 'fastShip') {
@@ -2104,8 +2183,7 @@
         }
         if (state.sort === 'uniqloAsc') return a.metrics.uniqloTotal - b.metrics.uniqloTotal;
         if (state.sort === 'p4910Asc') {
-          if (aLive !== bLive) return aLive ? -1 : 1;
-          if (a.metrics.has4910 !== b.metrics.has4910) return a.metrics.has4910 ? -1 : 1;
+          if (aTier !== bTier) return aTier - bTier;
           return (a.metrics.total4910 ?? 1e12) - (b.metrics.total4910 ?? 1e12);
         }
         return 0;
@@ -2292,6 +2370,15 @@
               <p class="text-sm font-bold text-[#1c1917]">위시리스트를 불러오는 중입니다...</p>
               <p class="mt-1 text-xs text-[#8c857b]">등록한 상품번호를 확인하고 있습니다.</p>
             `;
+          } else if (state.watchlistStatus === 'error' && state.watchlist.length === 0) {
+            emptyEl.innerHTML = `
+              <p class="text-sm font-bold text-[#1c1917]">위시리스트를 불러오지 못했습니다.</p>
+              <p class="mt-1 text-xs text-[#8c857b]">원격 목록 조회에 일시 오류가 발생했습니다. 다시 시도해 주세요.</p>
+              <div class="u49-empty-actions">
+                <button type="button" data-empty-action="retry-watchlist" class="rounded-xl bg-[#1c1917] px-4 py-2 text-xs font-bold text-[#fffdf9]">다시 불러오기</button>
+                <button type="button" data-empty-action="open-watchlist" class="rounded-xl border border-[#d6d0c4] bg-[#fffdf9] px-4 py-2 text-xs font-bold text-[#57534e]">번호 관리</button>
+              </div>
+            `;
           } else if (state.watchlist.length === 0) {
             emptyEl.innerHTML = `
               <p class="text-sm font-bold text-[#1c1917]">위시리스트가 비어 있습니다.</p>
@@ -2331,7 +2418,7 @@
         }
       } else {
         emptyEl.classList.add('hidden');
-        container.innerHTML = list.map(({ item, visibleOffers, variants, activeColorIdx, activeColor, siblings, isStale4910, isOptionShared, metrics, stock, trend }) => {
+        container.innerHTML = list.map(({ item, visibleOffers, variants, activeColorIdx, activeColor, siblings, isStale4910, isStaleUniqlo, isOptionShared, isShipUncertain, metrics, stock, trend }) => {
           const thumbSrc = getThumbSrc(item);
           const fallbackThumb = getFallbackThumb(item.category);
           const swatches = CATEGORY_SWATCHES[item.category] || CATEGORY_SWATCHES['기타'];
@@ -2341,15 +2428,18 @@
           const uniqloPctBar = Math.max(14, Math.round((metrics.uniqloTotal / maxPrice) * 100));
           const p4910PctBar = metrics.has4910 ? Math.max(14, Math.round((metrics.total4910 / maxPrice) * 100)) : 0;
 
-          const bestPrice = (metrics.has4910 && !isStale4910) ? Math.min(metrics.uniqloTotal, metrics.total4910) : metrics.uniqloTotal;
+          const isStaleAny = Boolean(isStale4910 || isStaleUniqlo);
+          const bestPrice = (metrics.has4910 && !isStaleAny) ? Math.min(metrics.uniqloTotal, metrics.total4910) : metrics.uniqloTotal;
           let bestLabel;
           let bestColor;
-          if (!metrics.has4910) {
+          if (isStaleAny) {
+            bestLabel = metrics.has4910
+              ? `이전 가격 · 비교 보류 (UNIQLO ${formatWon(metrics.uniqloTotal)} / 4910 ${formatWon(metrics.total4910)})`
+              : '이전 가격 · 비교 보류 (이번 수집에서 미확인)';
+            bestColor = 'text-[#92400e]';
+          } else if (!metrics.has4910) {
             bestLabel = '4910 미등록 · UNIQLO 기준';
             bestColor = 'text-[#8c857b]';
-          } else if (isStale4910) {
-            bestLabel = `이전 4910가(${formatWon(metrics.total4910)}) 유지 · 일시 장애로 보존`;
-            bestColor = 'text-[#92400e]';
           } else if (isOptionShared) {
             if (metrics.winner === '4910') {
               bestLabel = `표시가 기준 4910이 ${formatWon(metrics.diff)} 저렴 (예상)`;
@@ -2361,6 +2451,13 @@
               bestLabel = '표시가 기준 가격 비슷 (예상)';
               bestColor = 'text-[#57534e]';
             }
+          } else if (isShipUncertain) {
+            bestLabel = metrics.winner === '4910'
+              ? `4910 약 ${formatWon(metrics.diff)} 절약 (배송비 확인 필요 · 예상)`
+              : metrics.winner === 'uniqlo'
+                ? `UNIQLO 약 ${formatWon(Math.abs(metrics.diff))} 저렴 (배송비 확인 필요 · 예상)`
+                : '가격 비슷 (배송비 확인 필요 · 예상)';
+            bestColor = 'text-[#92400e]';
           } else {
             bestLabel = metrics.winner === '4910'
               ? `4910 최저 · ${formatWon(metrics.diff)} 절약 (-${metrics.pct.toFixed(1)}%)`
@@ -2374,15 +2471,17 @@
                 : 'text-[#57534e]';
           }
 
-          const priceStatusBadgeHtml = metrics.has4910
-            ? (isStale4910
-              ? '<span class="u49-stale-badge" title="4910 일시 장애로 직전 가격을 유지 중입니다">이전 가격</span>'
-              : (isOptionShared
+          const priceStatusBadgeHtml = isStaleAny
+            ? '<span class="u49-stale-badge" title="일시 미조회로 직전 가격을 유지 중입니다">이전 가격</span>'
+            : (metrics.has4910
+              ? (isOptionShared
                 ? '<span class="u49-ref-badge" title="옵션별 4910 가격·재고는 상품번호 단위 참고가입니다">참고가</span>'
-                : ''))
-            : '';
+                : (isShipUncertain
+                  ? '<span class="u49-ref-badge" title="4910 배송비가 별도 확인 필요해 예상 비교로 표시합니다">배송비 확인</span>'
+                  : ''))
+              : '');
 
-          const optionDiscountBadgeHtml = item.isOptionDiscount
+          const optionDiscountBadgeHtml = (item.isOptionDiscount && item.priceTag !== '옵션할인')
             ? '<span class="u49-opt-badge">옵션할인</span>'
             : '';
 
@@ -2426,19 +2525,28 @@
           const offersHtml = visibleOffers.length > 0 ? `
             <div class="u49-offers-box" aria-label="4910 판매자 목록">
               ${shownOffers.map((of, idx) => {
-                const isBest = idx === 0;
-                const offerEffPrice = Math.max(0, Math.round((Number(of.price4910) || 0) * (1 - state.couponPct / 100) - state.points4910)) + (Number(of.ship4910) || 0);
+                const offerConfirmed = isOfferShipConfirmed(of);
+                const isBest = idx === 0 && offerConfirmed;
+                const offerEffPrice = getOfferEffectiveTotal(of);
                 const offerUrl = (of.url4910 && of.url4910.startsWith('http')) ? of.url4910 : p4910AllSearchUrl;
-                const revText = Number(of.reviewCount) > 0 ? `· 리뷰 ${Number(of.reviewCount).toLocaleString('ko-KR')}` : '';
-                const shipWarn = of.freeShipping === false ? '<span class="u49-offer-ship-warn">배송비 확인</span>' : '';
+                const revText = Number(of.reviewCount) > 0 ? `리뷰 ${Number(of.reviewCount).toLocaleString('ko-KR')}` : '';
+                const shipInfo = !offerConfirmed
+                  ? '<span class="u49-offer-ship-warn">배송비 확인</span>'
+                  : (Number(of.ship4910) > 0 ? `<span class="text-[10px] text-[#8c857b]">배송비 ${formatWon(of.ship4910)} 포함</span>` : '');
                 return `
                   <div class="u49-offer-row ${isBest ? 'is-best' : ''}">
                     <a href="${escapeHtml(offerUrl)}" target="_blank" rel="noopener noreferrer" class="u49-offer-link">
-                      <span class="flex min-w-0 items-center gap-1.5">
-                        ${isBest ? '<span class="u49-offer-badge-best">최저</span>' : ''}
-                        <span class="truncate ${isBest ? 'font-bold text-[#1c1917]' : 'font-semibold'}">${escapeHtml(of.sellerName)}</span>
-                        ${revText ? `<span class="shrink-0 text-[10px] font-normal text-[#8c857b]">${revText}</span>` : ''}
-                        ${shipWarn}
+                      <span class="u49-offer-main">
+                        <span class="u49-offer-line1">
+                          ${isBest ? '<span class="u49-offer-badge-best">최저</span>' : ''}
+                          <span class="u49-offer-seller truncate ${isBest ? 'font-bold text-[#1c1917]' : 'font-semibold'}">${escapeHtml(of.sellerName)}</span>
+                        </span>
+                        ${(revText || shipInfo) ? `
+                          <span class="u49-offer-line2">
+                            ${revText ? `<span class="text-[10px] font-normal text-[#8c857b]">${revText}</span>` : ''}
+                            ${shipInfo}
+                          </span>
+                        ` : ''}
                       </span>
                       <span class="u49-offer-price">${formatWon(offerEffPrice)} ↗</span>
                     </a>
@@ -2470,8 +2578,8 @@
                   </div>
 
                   <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <div class="flex min-w-0 items-center gap-1.5 overflow-hidden">
+                    <div class="u49-card-meta-row">
+                      <div class="flex min-w-0 flex-wrap items-center gap-1.5">
                         ${renderGenderBadge(getItemGender(item))}
                         ${optionDiscountBadgeHtml}
                         <span class="truncate text-[11px] font-bold text-[#8c857b]">${escapeHtml(item.category)}</span>
@@ -2803,7 +2911,7 @@
       const sha = info && info.sha ? String(info.sha) : null;
       const rawText = info && info.content ? decodeGithubContent(info.content) : '';
       try {
-        const parsed = parseWatchlistPayload(JSON.parse(rawText));
+        const parsed = parseWatchlistPayload(JSON.parse(rawText), { strictRemote: true });
         if (!parsed.recognized) {
           return { state: 'corrupt', sha, items: [], rawText };
         }
@@ -2933,6 +3041,7 @@
         }
 
         acknowledgeWatchlistOps(opsSnapshot);
+        wlRemoteCommitGen += 1;
         state.watchlistRemoteState = 'ok';
         state.watchlistRemoteCodes = new Set(res.merged.map(x => x.code));
         state.watchlist = mergeWatchlistWithOps(res.merged, state.watchlistOps);
@@ -2979,9 +3088,10 @@
     }
 
     async function tryLoadExternalWatchlist() {
-      const myGen = wlExternalLoadGen;
+      const startCommitGen = wlRemoteCommitGen;
       try {
         if (!window.location || (window.location.protocol !== 'https:' && window.location.protocol !== 'http:')) {
+          if (wlRemoteCommitGen !== startCommitGen) return;
           state.watchlistStatus = 'ready';
           renderWatchlistModal();
           renderCompareView();
@@ -2989,6 +3099,7 @@
         }
         const url = new URL('watchlist' + '.json', window.location.href).toString();
         const res = await fetch(url, { cache: 'no-store' });
+        if (wlRemoteCommitGen !== startCommitGen) return;
         if (res.status === 404) {
           state.watchlistRemoteState = 'not_found';
           state.watchlistStatus = 'ready';
@@ -3003,7 +3114,8 @@
           return;
         }
         const data = await res.json();
-        const parsed = parseWatchlistPayload(data);
+        if (wlRemoteCommitGen !== startCommitGen) return;
+        const parsed = parseWatchlistPayload(data, { strictRemote: true });
         if (!parsed.recognized) {
           state.watchlistRemoteState = 'corrupt';
           state.watchlistStatus = 'error';
@@ -3011,9 +3123,7 @@
           renderCompareView();
           return;
         }
-        if (myGen !== wlExternalLoadGen && wlSyncInFlight) {
-          return;
-        }
+        if (wlSyncInFlight) return;
         state.watchlistRemoteState = 'ok';
         state.watchlistRemoteCodes = new Set(parsed.items.map(x => x.code));
         state.watchlist = mergeWatchlistWithOps(parsed.items, state.watchlistOps);
@@ -3024,6 +3134,7 @@
         renderWatchlistModal();
         renderCompareView();
       } catch (e) {
+        if (wlRemoteCommitGen !== startCommitGen) return;
         state.watchlistStatus = 'error';
         renderWatchlistModal();
         renderCompareView();
@@ -3323,11 +3434,16 @@
         if (catEl) catEl.value = 'all';
         if (winEl) winEl.value = 'all';
         if (onlyEl) onlyEl.checked = false;
+        saveGenderPref('all');
         saveSizePrefs();
         renderSizeChips();
         renderCompareView();
       } else if (act === 'retry-prices') {
         tryLoadExternalPrices();
+      } else if (act === 'retry-watchlist') {
+        state.watchlistStatus = 'loading';
+        renderCompareView();
+        tryLoadExternalWatchlist();
       }
     }
     document.getElementById('emptyState').addEventListener('click', handleEmptyActionClick);
